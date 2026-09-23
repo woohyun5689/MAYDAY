@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 910d1202f53b02043ad47a436e5fee7b, type: 3}
+  m_Name: ExperimentalBalance
+  m_EditorClassIdentifier: Assembly-CSharp::Mayday.MaydayBalance
+  profile: "EXPERIMENTAL 0.1 \u2014 \uC0AC\uC6A9\uC790 \uC2B9\uC778 \uC2DC\uD5D8\uC548"
+  fuelBaseLitersPerSecond: 0.04
+  fuelThrottleLitersPerSecond: 0.1
+  leakLitersPerSecond: 0.12
+  assistRechargeCap: 7
+  hungerPerMinute: 1.6
+  thirstPerMinute: 2.4
+  flareDamage: 35
+  enemyDamage: 8
+  enemyAttackInterval: 1.5

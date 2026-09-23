@@ -13,6 +13,8 @@
 /[Bb]uilds/
 /[Ll]ogs/
 /[Uu]ser[Ss]ettings/
+/Artifacts/
+/MaydayReady.flag
 *.log
 
 # By default unity supports Blender asset imports, *.blend1 blender files do not need to be commited to version control.
@@ -104,3 +106,20 @@ InitTestScene*.unity*
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# Superseded prototype model generations. The current scene and prefabs use
+# Generated-20260922-123906 and the "2" prefab generation.
+/Assets/MaydayIslands/Art/Generated-20260922-122614*
+/Assets/MaydayIslands/Art/Generated-20260922-122702*
+/Assets/MaydayIslands/Art/Generated-20260922-123440*
+/Assets/MaydayIslands/Prefabs/* 1.prefab*
+/Assets/MaydayIslands/Prefabs/Electronics.prefab*
+/Assets/MaydayIslands/Prefabs/Extinguisher.prefab*
+/Assets/MaydayIslands/Prefabs/FlareGun.prefab*
+/Assets/MaydayIslands/Prefabs/Fuel.prefab*
+/Assets/MaydayIslands/Prefabs/MD09-Wayfarer.prefab*
+/Assets/MaydayIslands/Prefabs/Metal.prefab*
+/Assets/MaydayIslands/Prefabs/Ration.prefab*
+/Assets/MaydayIslands/Prefabs/Sealant.prefab*
+/Assets/MaydayIslands/Prefabs/Tool.prefab*
+/Assets/MaydayIslands/Prefabs/Water.prefab*
