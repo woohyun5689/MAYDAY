@@ -1,0 +1,15 @@
+{
+    "unityVersion": "6000.3.15f1",
+    "characterCount": 4,
+    "characterClipCount": 95,
+    "planeCount": 1,
+    "planeClipCount": 1,
+    "checkedAssets": [
+        "Assets/MAYDAY/Models/Characters/Cargo/Cargo.fbx",
+        "Assets/MAYDAY/Models/Characters/Forager/Forager.fbx",
+        "Assets/MAYDAY/Models/Characters/Mechanic/Mechanic.fbx",
+        "Assets/MAYDAY/Models/Characters/Pilot/Pilot.fbx",
+        "Assets/MAYDAY/Models/Plane/MAYDAY_Plane.fbx"
+    ],
+    "errors": []
+}

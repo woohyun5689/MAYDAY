@@ -1,0 +1,471 @@
+{
+  "role": "Forager",
+  "model": "Assets/MAYDAY/Models/Characters/Forager/Forager.fbx",
+  "rootBone": "Root",
+  "propBone": "Prop",
+  "fps": 30,
+  "clips": [
+    {
+      "name": "Forager_CarryIdle",
+      "motion": "CarryIdle",
+      "firstFrame": 1,
+      "lastFrame": 61,
+      "loop": true,
+      "inPlace": true,
+      "speed": 0,
+      "propMode": 1,
+      "rootMotion": "none; controller supplies locomotion",
+      "duration": 2.0
+    },
+    {
+      "name": "Forager_CarryWalk",
+      "motion": "CarryWalk",
+      "firstFrame": 1,
+      "lastFrame": 37,
+      "loop": true,
+      "inPlace": true,
+      "speed": 0.43,
+      "propMode": 1,
+      "rootMotion": "none; controller supplies locomotion",
+      "duration": 1.2
+    },
+    {
+      "name": "Forager_Celebrate",
+      "motion": "Celebrate",
+      "firstFrame": 1,
+      "lastFrame": 73,
+      "loop": false,
+      "inPlace": true,
+      "speed": 0,
+      "propMode": 0,
+      "rootMotion": "includes 0.04 m vertical hop",
+      "duration": 2.4
+    },
+    {
+      "name": "Forager_ClimbStep",
+      "motion": "ClimbStep",
+      "firstFrame": 1,
+      "lastFrame": 73,
+      "loop": false,
+      "inPlace": false,
+      "speed": 0,
+      "propMode": 0,
+      "rootMotion": "vertical ledge displacement",
+      "duration": 2.4
+    },
+    {
+      "name": "Forager_CrouchIdle",
+      "motion": "CrouchIdle",
+      "firstFrame": 1,
+      "lastFrame": 61,
+      "loop": true,
+      "inPlace": true,
+      "speed": 0,
+      "propMode": 0,
+      "rootMotion": "none; controller supplies locomotion",
+      "duration": 2.0
+    },
+    {
+      "name": "Forager_CrouchWalk",
+      "motion": "CrouchWalk",
+      "firstFrame": 1,
+      "lastFrame": 41,
+      "loop": true,
+      "inPlace": true,
+      "speed": 0.3,
+      "propMode": 0,
+      "rootMotion": "none; controller supplies locomotion",
+      "duration": 1.3333333333333333
+    },
+    {
+      "name": "Forager_Gather",
+      "motion": "Gather",
+      "firstFrame": 1,
+      "lastFrame": 67,
+      "loop": false,
+      "inPlace": true,
+      "speed": 0,
+      "propMode": 0,
+      "rootMotion": "none; controller supplies locomotion",
+      "duration": 2.2
+    },
+    {
+      "name": "Forager_Idle",
+      "motion": "Idle",
+      "firstFrame": 1,
+      "lastFrame": 91,
+      "loop": true,
+      "inPlace": true,
+      "speed": 0,
+      "propMode": 0,
+      "rootMotion": "none; controller supplies locomotion",
+      "duration": 3.0
+    },
+    {
+      "name": "Forager_Interact",
+      "motion": "Interact",
+      "firstFrame": 1,
+      "lastFrame": 45,
+      "loop": false,
+      "inPlace": true,
+      "speed": 0,
+      "propMode": 0,
+      "rootMotion": "none; controller supplies locomotion",
+      "duration": 1.4666666666666666
+    },
+    {
+      "name": "Forager_Jump",
+      "motion": "Jump",
+      "firstFrame": 1,
+      "lastFrame": 61,
+      "loop": false,
+      "inPlace": false,
+      "speed": 0,
+      "propMode": 0,
+      "rootMotion": "vertical jump arc",
+      "duration": 2.0
+    },
+    {
+      "name": "Forager_JumpAir",
+      "motion": "JumpAir",
+      "firstFrame": 1,
+      "lastFrame": 25,
+      "loop": true,
+      "inPlace": false,
+      "speed": 0,
+      "propMode": 0,
+      "rootMotion": "held airborne root height 0.26 m",
+      "duration": 0.8
+    },
+    {
+      "name": "Forager_JumpStart",
+      "motion": "JumpStart",
+      "firstFrame": 1,
+      "lastFrame": 17,
+      "loop": false,
+      "inPlace": true,
+      "speed": 0,
+      "propMode": 0,
+      "rootMotion": "vertical takeoff 0 to 0.26 m",
+      "duration": 0.5333333333333333
+    },
+    {
+      "name": "Forager_Land",
+      "motion": "Land",
+      "firstFrame": 1,
+      "lastFrame": 23,
+      "loop": false,
+      "inPlace": true,
+      "speed": 0,
+      "propMode": 0,
+      "rootMotion": "vertical landing 0.26 to 0 m",
+      "duration": 0.7333333333333333
+    },
+    {
+      "name": "Forager_Lift",
+      "motion": "Lift",
+      "firstFrame": 1,
+      "lastFrame": 61,
+      "loop": false,
+      "inPlace": true,
+      "speed": 0,
+      "propMode": 1,
+      "rootMotion": "none; controller supplies locomotion",
+      "duration": 2.0
+    },
+    {
+      "name": "Forager_Point",
+      "motion": "Point",
+      "firstFrame": 1,
+      "lastFrame": 43,
+      "loop": false,
+      "inPlace": true,
+      "speed": 0,
+      "propMode": 0,
+      "rootMotion": "none; controller supplies locomotion",
+      "duration": 1.4
+    },
+    {
+      "name": "Forager_PushCart",
+      "motion": "PushCart",
+      "firstFrame": 1,
+      "lastFrame": 41,
+      "loop": true,
+      "inPlace": true,
+      "speed": 0.35,
+      "propMode": 0,
+      "rootMotion": "none; controller supplies locomotion",
+      "duration": 1.3333333333333333
+    },
+    {
+      "name": "Forager_PutDown",
+      "motion": "PutDown",
+      "firstFrame": 1,
+      "lastFrame": 61,
+      "loop": false,
+      "inPlace": true,
+      "speed": 0,
+      "propMode": 1,
+      "rootMotion": "none; controller supplies locomotion",
+      "duration": 2.0
+    },
+    {
+      "name": "Forager_ReadMap",
+      "motion": "ReadMap",
+      "firstFrame": 1,
+      "lastFrame": 91,
+      "loop": true,
+      "inPlace": true,
+      "speed": 0,
+      "propMode": 3,
+      "rootMotion": "none; controller supplies locomotion",
+      "duration": 3.0
+    },
+    {
+      "name": "Forager_Run",
+      "motion": "Run",
+      "firstFrame": 1,
+      "lastFrame": 25,
+      "loop": true,
+      "inPlace": true,
+      "speed": 1.55,
+      "propMode": 0,
+      "rootMotion": "none; controller supplies locomotion",
+      "duration": 0.8
+    },
+    {
+      "name": "Forager_StrafeLeft",
+      "motion": "StrafeLeft",
+      "firstFrame": 1,
+      "lastFrame": 33,
+      "loop": true,
+      "inPlace": true,
+      "speed": 0.38,
+      "propMode": 0,
+      "rootMotion": "none; controller supplies locomotion",
+      "duration": 1.0666666666666667
+    },
+    {
+      "name": "Forager_StrafeRight",
+      "motion": "StrafeRight",
+      "firstFrame": 1,
+      "lastFrame": 33,
+      "loop": true,
+      "inPlace": true,
+      "speed": 0.38,
+      "propMode": 0,
+      "rootMotion": "none; controller supplies locomotion",
+      "duration": 1.0666666666666667
+    },
+    {
+      "name": "Forager_TurnLeft",
+      "motion": "TurnLeft",
+      "firstFrame": 1,
+      "lastFrame": 31,
+      "loop": false,
+      "inPlace": true,
+      "speed": 0,
+      "propMode": 0,
+      "rootMotion": "90 degree yaw",
+      "duration": 1.0
+    },
+    {
+      "name": "Forager_TurnRight",
+      "motion": "TurnRight",
+      "firstFrame": 1,
+      "lastFrame": 31,
+      "loop": false,
+      "inPlace": true,
+      "speed": 0,
+      "propMode": 0,
+      "rootMotion": "90 degree yaw",
+      "duration": 1.0
+    },
+    {
+      "name": "Forager_Walk",
+      "motion": "Walk",
+      "firstFrame": 1,
+      "lastFrame": 33,
+      "loop": true,
+      "inPlace": true,
+      "speed": 0.6,
+      "propMode": 0,
+      "rootMotion": "none; controller supplies locomotion",
+      "duration": 1.0666666666666667
+    },
+    {
+      "name": "Forager_WalkBackward",
+      "motion": "WalkBackward",
+      "firstFrame": 1,
+      "lastFrame": 37,
+      "loop": true,
+      "inPlace": true,
+      "speed": -0.4,
+      "propMode": 0,
+      "rootMotion": "none; controller supplies locomotion",
+      "duration": 1.2
+    }
+  ],
+  "props": [
+    {
+      "key": "crate",
+      "mode": 1,
+      "model": "Assets/MAYDAY/Models/Props/Forager_crate.fbx"
+    },
+    {
+      "key": "map",
+      "mode": 3,
+      "model": "Assets/MAYDAY/Models/Props/Forager_map.fbx"
+    }
+  ],
+  "materials": [
+    {
+      "name": "Crate_Frame_Wood.002",
+      "color": [
+        0.5520114302635193,
+        0.2917706370353699,
+        0.09758734703063965,
+        1.0
+      ],
+      "roughness": 0.7599999904632568,
+      "metallic": 0.0
+    },
+    {
+      "name": "Crate_Wood.002",
+      "color": [
+        0.3967552185058594,
+        0.19120168685913086,
+        0.05612849071621895,
+        1.0
+      ],
+      "roughness": 0.7900000214576721,
+      "metallic": 0.0
+    },
+    {
+      "name": "accent.001",
+      "color": [
+        0.06301001459360123,
+        0.18782077729701996,
+        0.04373503103852272,
+        1.0
+      ],
+      "roughness": 0.6700000166893005,
+      "metallic": 0.0
+    },
+    {
+      "name": "cream.003",
+      "color": [
+        0.8549926280975342,
+        0.68668532371521,
+        0.3967552185058594,
+        1.0
+      ],
+      "roughness": 0.6700000166893005,
+      "metallic": 0.0
+    },
+    {
+      "name": "trim.003",
+      "color": [
+        0.3915724754333496,
+        0.32314321398735046,
+        0.109461709856987,
+        1.0
+      ],
+      "roughness": 0.6700000166893005,
+      "metallic": 0.0
+    },
+    {
+      "name": "cloth.002",
+      "color": [
+        0.2015562504529953,
+        0.24228112399578094,
+        0.0802198201417923,
+        1.0
+      ],
+      "roughness": 0.6700000166893005,
+      "metallic": 0.0
+    },
+    {
+      "name": "dark.002",
+      "color": [
+        0.03433980792760849,
+        0.03688944876194,
+        0.039546236395835876,
+        1.0
+      ],
+      "roughness": 0.6200000047683716,
+      "metallic": 0.0
+    },
+    {
+      "name": "hair.002",
+      "color": [
+        0.17144110798835754,
+        0.0802198201417923,
+        0.0423114113509655,
+        1.0
+      ],
+      "roughness": 0.6700000166893005,
+      "metallic": 0.0
+    },
+    {
+      "name": "leather.002",
+      "color": [
+        0.19120168685913086,
+        0.09530746936798096,
+        0.040915198624134064,
+        1.0
+      ],
+      "roughness": 0.6700000166893005,
+      "metallic": 0.0
+    },
+    {
+      "name": "metal.002",
+      "color": [
+        0.40724021196365356,
+        0.4125426113605499,
+        0.4019777774810791,
+        1.0
+      ],
+      "roughness": 0.6700000166893005,
+      "metallic": 0.11999999731779099
+    },
+    {
+      "name": "pack.002",
+      "color": [
+        0.13013647496700287,
+        0.16202937066555023,
+        0.05780543014407158,
+        1.0
+      ],
+      "roughness": 0.6700000166893005,
+      "metallic": 0.0
+    },
+    {
+      "name": "skin.002",
+      "color": [
+        0.8631572127342224,
+        0.4969329833984375,
+        0.25015828013420105,
+        1.0
+      ],
+      "roughness": 0.6700000166893005,
+      "metallic": 0.0
+    }
+  ],
+  "source": "MAYDAY_Forager_RigAnimation.blend",
+  "sourceSha256": "c2fb62da4894be371e97eabb65bda45acc389bb744d7d53dcbf034ba54ce2995",
+  "export": {
+    "boneCount": 23,
+    "meshCount": 1,
+    "vertices": 10471,
+    "triangles": 20412,
+    "bakedFrames": 1195,
+    "maxRestMatrixError": 1.0184943675994873e-05,
+    "maxPoseMatrixError": 1.3768672943115234e-05,
+    "skinning": "Linear FBX weights plus runtime DQ component",
+    "sourceSkinning": "Dual quaternion (Blender)",
+    "sourceForward": "+Y",
+    "fbxAxisForward": "-Z",
+    "fbxAxisUp": "Y"
+  }
+}

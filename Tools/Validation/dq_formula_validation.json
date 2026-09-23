@@ -1,0 +1,482 @@
+[
+  {
+    "kind": "Pilot",
+    "action": "Celebrate",
+    "frame": 55,
+    "parts": [
+      {
+        "name": "Body_Base",
+        "vertices": 64,
+        "max_error_m": 1.1978995197127407e-07,
+        "rms_error_m": 6.314667400625727e-08
+      },
+      {
+        "name": "Outfit_Top",
+        "vertices": 1642,
+        "max_error_m": 8.886203499046388e-07,
+        "rms_error_m": 3.1445976106452904e-07
+      },
+      {
+        "name": "Forearm_L",
+        "vertices": 128,
+        "max_error_m": 5.365743707146947e-07,
+        "rms_error_m": 2.9812773406575085e-07
+      },
+      {
+        "name": "Forearm_R",
+        "vertices": 128,
+        "max_error_m": 3.993539000528275e-07,
+        "rms_error_m": 2.444080716903616e-07
+      },
+      {
+        "name": "Outfit_Pants",
+        "vertices": 739,
+        "max_error_m": 3.496855328696876e-06,
+        "rms_error_m": 1.3246303736990346e-06
+      },
+      {
+        "name": "Pants_Cuff_L",
+        "vertices": 32,
+        "max_error_m": 2.0557240032992076e-06,
+        "rms_error_m": 1.0282436011116496e-06
+      },
+      {
+        "name": "Pants_Cuff_R",
+        "vertices": 32,
+        "max_error_m": 2.046898384103462e-06,
+        "rms_error_m": 1.0225464170481035e-06
+      },
+      {
+        "name": "Collar_L",
+        "vertices": 4,
+        "max_error_m": 1.2013700229374393e-07,
+        "rms_error_m": 8.966890738598251e-08
+      },
+      {
+        "name": "Chest_Pocket_L",
+        "vertices": 24,
+        "max_error_m": 1.0544275720388077e-07,
+        "rms_error_m": 6.682805923775663e-08
+      },
+      {
+        "name": "Pocket_Flap_L",
+        "vertices": 24,
+        "max_error_m": 7.781466095709344e-08,
+        "rms_error_m": 4.3334296779805495e-08
+      },
+      {
+        "name": "Pocket_Snap_L",
+        "vertices": 52,
+        "max_error_m": 1.5955908152784699e-07,
+        "rms_error_m": 9.885714912058302e-08
+      },
+      {
+        "name": "Collar_R",
+        "vertices": 4,
+        "max_error_m": 1.2036781326982014e-07,
+        "rms_error_m": 8.985859701338939e-08
+      },
+      {
+        "name": "Chest_Pocket_R",
+        "vertices": 24,
+        "max_error_m": 1.05442980591277e-07,
+        "rms_error_m": 6.725927001782781e-08
+      },
+      {
+        "name": "Pocket_Flap_R",
+        "vertices": 24,
+        "max_error_m": 7.784321411228049e-08,
+        "rms_error_m": 4.29442764008225e-08
+      },
+      {
+        "name": "Pocket_Snap_R",
+        "vertices": 52,
+        "max_error_m": 1.595757651562756e-07,
+        "rms_error_m": 9.898219561438002e-08
+      },
+      {
+        "name": "Front_Placket",
+        "vertices": 24,
+        "max_error_m": 9.423072557398429e-08,
+        "rms_error_m": 6.132596713914116e-08
+      },
+      {
+        "name": "Shirt_Button",
+        "vertices": 42,
+        "max_error_m": 1.3581326926798807e-07,
+        "rms_error_m": 6.4503343626343e-08
+      },
+      {
+        "name": "Shirt_Button.002",
+        "vertices": 42,
+        "max_error_m": 1.592785949991584e-07,
+        "rms_error_m": 9.142520338707544e-08
+      },
+      {
+        "name": "ShoulderStraps",
+        "vertices": 45,
+        "max_error_m": 1.5165095091550645e-07,
+        "rms_error_m": 8.768284492764093e-08
+      },
+      {
+        "name": "Strap_Slider",
+        "vertices": 24,
+        "max_error_m": 3.972134453300304e-08,
+        "rms_error_m": 2.5915846951452256e-08
+      },
+      {
+        "name": "Strap_Slider_Inset",
+        "vertices": 24,
+        "max_error_m": 6.709039934363639e-08,
+        "rms_error_m": 4.632119948069626e-08
+      },
+      {
+        "name": "ShoulderStraps.001",
+        "vertices": 45,
+        "max_error_m": 1.5165095091550645e-07,
+        "rms_error_m": 8.795015102514819e-08
+      },
+      {
+        "name": "Strap_Slider.001",
+        "vertices": 24,
+        "max_error_m": 3.972134453300304e-08,
+        "rms_error_m": 2.5099883505325952e-08
+      },
+      {
+        "name": "Strap_Slider_Inset.001",
+        "vertices": 24,
+        "max_error_m": 6.709039934363639e-08,
+        "rms_error_m": 4.637070881782384e-08
+      },
+      {
+        "name": "ChestPatch",
+        "vertices": 24,
+        "max_error_m": 7.675287441636985e-08,
+        "rms_error_m": 4.367326782961557e-08
+      },
+      {
+        "name": "Patch_Airplane",
+        "vertices": 12,
+        "max_error_m": 6.143906154658885e-08,
+        "rms_error_m": 2.979822466102827e-08
+      }
+    ],
+    "max_error_m": 3.496855328696876e-06
+  },
+  {
+    "kind": "Forager",
+    "action": "ClimbStep",
+    "frame": 19,
+    "parts": [
+      {
+        "name": "Body_Base.002",
+        "vertices": 64,
+        "max_error_m": 3.003656081155128e-07,
+        "rms_error_m": 1.8785799328824961e-07
+      },
+      {
+        "name": "Outfit_Shirt",
+        "vertices": 1642,
+        "max_error_m": 6.099274132413022e-07,
+        "rms_error_m": 1.7295071359672173e-07
+      },
+      {
+        "name": "Forearm_L.002",
+        "vertices": 128,
+        "max_error_m": 7.226679118264997e-07,
+        "rms_error_m": 4.117044578971633e-07
+      },
+      {
+        "name": "Forearm_R.002",
+        "vertices": 128,
+        "max_error_m": 4.3800289799866286e-07,
+        "rms_error_m": 2.4131704509156815e-07
+      },
+      {
+        "name": "Outfit_Shorts",
+        "vertices": 547,
+        "max_error_m": 6.514185985247645e-06,
+        "rms_error_m": 2.1501368859950264e-06
+      },
+      {
+        "name": "Calf_L",
+        "vertices": 112,
+        "max_error_m": 3.0295086235112716e-06,
+        "rms_error_m": 1.2057341329229382e-06
+      },
+      {
+        "name": "Calf_R",
+        "vertices": 112,
+        "max_error_m": 2.1480038074660057e-06,
+        "rms_error_m": 9.545796754006557e-07
+      },
+      {
+        "name": "Collar_L.002",
+        "vertices": 4,
+        "max_error_m": 1.251165242772301e-07,
+        "rms_error_m": 9.337467282784748e-08
+      },
+      {
+        "name": "Chest_Pocket_L.002",
+        "vertices": 24,
+        "max_error_m": 8.456080751729136e-08,
+        "rms_error_m": 5.310880383555731e-08
+      },
+      {
+        "name": "Pocket_Flap_L.002",
+        "vertices": 24,
+        "max_error_m": 1.1037598297267002e-07,
+        "rms_error_m": 5.806744504757079e-08
+      },
+      {
+        "name": "Pocket_Snap_L.002",
+        "vertices": 52,
+        "max_error_m": 1.915671740908848e-07,
+        "rms_error_m": 9.596863311352488e-08
+      },
+      {
+        "name": "Collar_R.002",
+        "vertices": 4,
+        "max_error_m": 1.251165242772301e-07,
+        "rms_error_m": 9.230464690374854e-08
+      },
+      {
+        "name": "Chest_Pocket_R.002",
+        "vertices": 24,
+        "max_error_m": 8.412889980253737e-08,
+        "rms_error_m": 5.378370100810125e-08
+      },
+      {
+        "name": "Pocket_Flap_R.002",
+        "vertices": 24,
+        "max_error_m": 1.209776084664561e-07,
+        "rms_error_m": 6.258674241466128e-08
+      },
+      {
+        "name": "Pocket_Snap_R.002",
+        "vertices": 52,
+        "max_error_m": 1.7817710752975967e-07,
+        "rms_error_m": 9.337816260854138e-08
+      },
+      {
+        "name": "Front_Placket.002",
+        "vertices": 24,
+        "max_error_m": 1.852206961426411e-07,
+        "rms_error_m": 1.0068513003831171e-07
+      },
+      {
+        "name": "Shirt_Button.006",
+        "vertices": 42,
+        "max_error_m": 1.6476623341401232e-07,
+        "rms_error_m": 8.745822615883805e-08
+      },
+      {
+        "name": "Shirt_Button.008",
+        "vertices": 42,
+        "max_error_m": 2.2870340332667738e-07,
+        "rms_error_m": 1.264490100026496e-07
+      },
+      {
+        "name": "ShoulderStraps.004",
+        "vertices": 45,
+        "max_error_m": 2.407356265396403e-07,
+        "rms_error_m": 1.391154593834981e-07
+      },
+      {
+        "name": "Strap_Slider.004",
+        "vertices": 24,
+        "max_error_m": 9.957750443088755e-08,
+        "rms_error_m": 6.578816341133105e-08
+      },
+      {
+        "name": "Strap_Slider_Inset.004",
+        "vertices": 24,
+        "max_error_m": 1.1660374379429387e-07,
+        "rms_error_m": 5.8987375166792706e-08
+      },
+      {
+        "name": "ShoulderStraps.005",
+        "vertices": 45,
+        "max_error_m": 2.407356265396403e-07,
+        "rms_error_m": 1.1913206202765196e-07
+      },
+      {
+        "name": "Strap_Slider.005",
+        "vertices": 24,
+        "max_error_m": 1.0176590367889207e-07,
+        "rms_error_m": 6.703760155849929e-08
+      },
+      {
+        "name": "Strap_Slider_Inset.005",
+        "vertices": 24,
+        "max_error_m": 1.1235010373210484e-07,
+        "rms_error_m": 5.4390244301833717e-08
+      }
+    ],
+    "max_error_m": 6.514185985247645e-06
+  },
+  {
+    "kind": "Pilot",
+    "action": "Lift",
+    "frame": 16,
+    "parts": [
+      {
+        "name": "Body_Base",
+        "vertices": 64,
+        "max_error_m": 1.0745380149674383e-07,
+        "rms_error_m": 7.792158224939809e-08
+      },
+      {
+        "name": "Outfit_Top",
+        "vertices": 1642,
+        "max_error_m": 5.877936757599122e-07,
+        "rms_error_m": 2.2919871936523452e-07
+      },
+      {
+        "name": "Forearm_L",
+        "vertices": 128,
+        "max_error_m": 2.6077123579037354e-07,
+        "rms_error_m": 1.420969618439689e-07
+      },
+      {
+        "name": "Forearm_R",
+        "vertices": 128,
+        "max_error_m": 2.4285458070867453e-07,
+        "rms_error_m": 1.308619230895539e-07
+      },
+      {
+        "name": "Outfit_Pants",
+        "vertices": 739,
+        "max_error_m": 4.7765296102879094e-06,
+        "rms_error_m": 1.6884120132268234e-06
+      },
+      {
+        "name": "Pants_Cuff_L",
+        "vertices": 32,
+        "max_error_m": 5.330090020908384e-08,
+        "rms_error_m": 3.651372729599454e-08
+      },
+      {
+        "name": "Pants_Cuff_R",
+        "vertices": 32,
+        "max_error_m": 5.7857357680617666e-08,
+        "rms_error_m": 3.704514165883037e-08
+      },
+      {
+        "name": "Collar_L",
+        "vertices": 4,
+        "max_error_m": 1.4856510644670643e-07,
+        "rms_error_m": 1.1742457757389855e-07
+      },
+      {
+        "name": "Chest_Pocket_L",
+        "vertices": 24,
+        "max_error_m": 1.8614432412466235e-07,
+        "rms_error_m": 1.5369875979337842e-07
+      },
+      {
+        "name": "Pocket_Flap_L",
+        "vertices": 24,
+        "max_error_m": 2.15657130220412e-07,
+        "rms_error_m": 1.4186006639364218e-07
+      },
+      {
+        "name": "Pocket_Snap_L",
+        "vertices": 52,
+        "max_error_m": 2.2909088910808955e-07,
+        "rms_error_m": 1.387007362490894e-07
+      },
+      {
+        "name": "Collar_R",
+        "vertices": 4,
+        "max_error_m": 1.4856510644670643e-07,
+        "rms_error_m": 1.1742457757389855e-07
+      },
+      {
+        "name": "Chest_Pocket_R",
+        "vertices": 24,
+        "max_error_m": 1.8614432412466235e-07,
+        "rms_error_m": 1.5369875979337842e-07
+      },
+      {
+        "name": "Pocket_Flap_R",
+        "vertices": 24,
+        "max_error_m": 2.1568930340355673e-07,
+        "rms_error_m": 1.4186006639364218e-07
+      },
+      {
+        "name": "Pocket_Snap_R",
+        "vertices": 52,
+        "max_error_m": 2.2909088910808955e-07,
+        "rms_error_m": 1.387001436107077e-07
+      },
+      {
+        "name": "Front_Placket",
+        "vertices": 24,
+        "max_error_m": 1.5499129606387902e-07,
+        "rms_error_m": 1.0440156271883426e-07
+      },
+      {
+        "name": "Shirt_Button",
+        "vertices": 42,
+        "max_error_m": 1.3542248691441317e-07,
+        "rms_error_m": 8.647933584214186e-08
+      },
+      {
+        "name": "Shirt_Button.002",
+        "vertices": 42,
+        "max_error_m": 1.656354435485985e-07,
+        "rms_error_m": 1.157006541006008e-07
+      },
+      {
+        "name": "ShoulderStraps",
+        "vertices": 45,
+        "max_error_m": 1.6049041769309353e-07,
+        "rms_error_m": 9.579844249226341e-08
+      },
+      {
+        "name": "Strap_Slider",
+        "vertices": 24,
+        "max_error_m": 1.5200827839302395e-07,
+        "rms_error_m": 1.096316309591732e-07
+      },
+      {
+        "name": "Strap_Slider_Inset",
+        "vertices": 24,
+        "max_error_m": 9.100271754619436e-08,
+        "rms_error_m": 5.5456632701930546e-08
+      },
+      {
+        "name": "ShoulderStraps.001",
+        "vertices": 45,
+        "max_error_m": 1.6049041769309353e-07,
+        "rms_error_m": 9.579844249226341e-08
+      },
+      {
+        "name": "Strap_Slider.001",
+        "vertices": 24,
+        "max_error_m": 1.5200827839302395e-07,
+        "rms_error_m": 1.096316309591732e-07
+      },
+      {
+        "name": "Strap_Slider_Inset.001",
+        "vertices": 24,
+        "max_error_m": 9.100271754619436e-08,
+        "rms_error_m": 5.5456632701930546e-08
+      },
+      {
+        "name": "ChestPatch",
+        "vertices": 24,
+        "max_error_m": 1.7442356584384245e-07,
+        "rms_error_m": 1.1506203558733086e-07
+      },
+      {
+        "name": "Patch_Airplane",
+        "vertices": 12,
+        "max_error_m": 1.3328003749250113e-07,
+        "rms_error_m": 1.033910055333597e-07
+      }
+    ],
+    "max_error_m": 4.7765296102879094e-06
+  }
+]

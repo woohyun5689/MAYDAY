@@ -1,0 +1,1191 @@
+{
+  "role": "Plane",
+  "assetType": "plane",
+  "model": "Assets/MAYDAY/Models/Plane/MAYDAY_Plane.fbx",
+  "fps": 30,
+  "clips": [
+    {
+      "name": "PropellerLoop",
+      "motion": "PropellerLoop",
+      "takeName": "PropellerLoop",
+      "firstFrame": 1,
+      "lastFrame": 61,
+      "importFirstFrame": 1,
+      "importLastFrame": 61,
+      "loop": true,
+      "inPlace": true,
+      "propMode": 0,
+      "durationSeconds": 2.0,
+      "duplicateLoopEndpoint": true
+    }
+  ],
+  "materials": [
+    {
+      "name": "MAYDAY_Blue",
+      "color": [
+        0.052860647439956665,
+        0.14995978772640228,
+        0.2961382567882538,
+        1.0
+      ],
+      "baseColor": [
+        0.052860647439956665,
+        0.14995978772640228,
+        0.2961382567882538,
+        1.0
+      ],
+      "colorSpace": "linear",
+      "roughness": 0.6399999856948853,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "emissionColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissionStrength": 0.0,
+      "transmission": 0.0
+    },
+    {
+      "name": "MAYDAY_Blue_Dark",
+      "color": [
+        0.03560131415724754,
+        0.09758734703063965,
+        0.18116424977779388,
+        1.0
+      ],
+      "baseColor": [
+        0.03560131415724754,
+        0.09758734703063965,
+        0.18116424977779388,
+        1.0
+      ],
+      "colorSpace": "linear",
+      "roughness": 0.6399999856948853,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "emissionColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissionStrength": 0.0,
+      "transmission": 0.0
+    },
+    {
+      "name": "MAYDAY_Cream",
+      "color": [
+        0.8069522380828857,
+        0.715693473815918,
+        0.5583403706550598,
+        1.0
+      ],
+      "baseColor": [
+        0.8069522380828857,
+        0.715693473815918,
+        0.5583403706550598,
+        1.0
+      ],
+      "colorSpace": "linear",
+      "roughness": 0.6399999856948853,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "emissionColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissionStrength": 0.0,
+      "transmission": 0.0
+    },
+    {
+      "name": "MAYDAY_Floor",
+      "color": [
+        0.2015562504529953,
+        0.2345505803823471,
+        0.2462013214826584,
+        1.0
+      ],
+      "baseColor": [
+        0.2015562504529953,
+        0.2345505803823471,
+        0.2462013214826584,
+        1.0
+      ],
+      "colorSpace": "linear",
+      "roughness": 0.699999988079071,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "emissionColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissionStrength": 0.0,
+      "transmission": 0.0
+    },
+    {
+      "name": "MAYDAY_Floor_Edge",
+      "color": [
+        0.09989872574806213,
+        0.13563333451747894,
+        0.14995978772640228,
+        1.0
+      ],
+      "baseColor": [
+        0.09989872574806213,
+        0.13563333451747894,
+        0.14995978772640228,
+        1.0
+      ],
+      "colorSpace": "linear",
+      "roughness": 0.699999988079071,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "emissionColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissionStrength": 0.0,
+      "transmission": 0.0
+    },
+    {
+      "name": "MAYDAY_Glass",
+      "color": [
+        0.020288562402129173,
+        0.061246052384376526,
+        0.09989872574806213,
+        1.0
+      ],
+      "baseColor": [
+        0.020288562402129173,
+        0.061246052384376526,
+        0.09989872574806213,
+        1.0
+      ],
+      "colorSpace": "linear",
+      "roughness": 0.23999999463558197,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "emissionColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissionStrength": 0.0,
+      "transmission": 0.3499999940395355
+    },
+    {
+      "name": "MAYDAY_Interior_Panel",
+      "color": [
+        0.6938717365264893,
+        0.6172065734863281,
+        0.4793201684951782,
+        1.0
+      ],
+      "baseColor": [
+        0.6938717365264893,
+        0.6172065734863281,
+        0.4793201684951782,
+        1.0
+      ],
+      "colorSpace": "linear",
+      "roughness": 0.699999988079071,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "emissionColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissionStrength": 0.0,
+      "transmission": 0.0
+    },
+    {
+      "name": "MAYDAY_Lamp",
+      "color": [
+        0.9215818643569946,
+        0.8227857351303101,
+        0.5906188488006592,
+        1.0
+      ],
+      "baseColor": [
+        0.9215818643569946,
+        0.8227857351303101,
+        0.5906188488006592,
+        1.0
+      ],
+      "colorSpace": "linear",
+      "roughness": 0.699999988079071,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "emissionColor": [
+        1.0,
+        0.800000011920929,
+        0.4699999988079071,
+        1.0
+      ],
+      "emissionStrength": 1.2000000476837158,
+      "transmission": 0.0
+    },
+    {
+      "name": "MAYDAY_Mechanism",
+      "color": [
+        0.06480326503515244,
+        0.08437620848417282,
+        0.109461709856987,
+        1.0
+      ],
+      "baseColor": [
+        0.06480326503515244,
+        0.08437620848417282,
+        0.109461709856987,
+        1.0
+      ],
+      "colorSpace": "linear",
+      "roughness": 0.6399999856948853,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "emissionColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissionStrength": 0.0,
+      "transmission": 0.0
+    },
+    {
+      "name": "MAYDAY_Metal",
+      "color": [
+        0.3277781009674072,
+        0.3967552185058594,
+        0.41788506507873535,
+        1.0
+      ],
+      "baseColor": [
+        0.3277781009674072,
+        0.3967552185058594,
+        0.41788506507873535,
+        1.0
+      ],
+      "colorSpace": "linear",
+      "roughness": 0.6399999856948853,
+      "metallic": 0.18000000715255737,
+      "alpha": 1.0,
+      "emissionColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissionStrength": 0.0,
+      "transmission": 0.0
+    },
+    {
+      "name": "MAYDAY_Orange",
+      "color": [
+        0.8227857351303101,
+        0.2462013214826584,
+        0.06480326503515244,
+        1.0
+      ],
+      "baseColor": [
+        0.8227857351303101,
+        0.2462013214826584,
+        0.06480326503515244,
+        1.0
+      ],
+      "colorSpace": "linear",
+      "roughness": 0.6399999856948853,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "emissionColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissionStrength": 0.0,
+      "transmission": 0.0
+    },
+    {
+      "name": "MAYDAY_Rubber",
+      "color": [
+        0.022173885256052017,
+        0.028426039963960648,
+        0.039546236395835876,
+        1.0
+      ],
+      "baseColor": [
+        0.022173885256052017,
+        0.028426039963960648,
+        0.039546236395835876,
+        1.0
+      ],
+      "colorSpace": "linear",
+      "roughness": 0.6399999856948853,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "emissionColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissionStrength": 0.0,
+      "transmission": 0.0
+    },
+    {
+      "name": "MAYDAY_Screen",
+      "color": [
+        0.10224173218011856,
+        0.34670406579971313,
+        0.42869049310684204,
+        1.0
+      ],
+      "baseColor": [
+        0.10224173218011856,
+        0.34670406579971313,
+        0.42869049310684204,
+        1.0
+      ],
+      "colorSpace": "linear",
+      "roughness": 0.699999988079071,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "emissionColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissionStrength": 0.0,
+      "transmission": 0.0
+    },
+    {
+      "name": "MAYDAY_Seat_Fabric",
+      "color": [
+        0.05951123684644699,
+        0.14126329123973846,
+        0.22322796285152435,
+        1.0
+      ],
+      "baseColor": [
+        0.05951123684644699,
+        0.14126329123973846,
+        0.22322796285152435,
+        1.0
+      ],
+      "colorSpace": "linear",
+      "roughness": 0.699999988079071,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "emissionColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissionStrength": 0.0,
+      "transmission": 0.0
+    },
+    {
+      "name": "MAYDAY_Stencil",
+      "color": [
+        0.6583748459815979,
+        0.6938717365264893,
+        0.6514056324958801,
+        1.0
+      ],
+      "baseColor": [
+        0.6583748459815979,
+        0.6938717365264893,
+        0.6514056324958801,
+        1.0
+      ],
+      "colorSpace": "linear",
+      "roughness": 0.699999988079071,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "emissionColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissionStrength": 0.0,
+      "transmission": 0.0
+    },
+    {
+      "name": "MAYDAY_Window_Frame",
+      "color": [
+        0.48514994978904724,
+        0.44520118832588196,
+        0.34191441535949707,
+        1.0
+      ],
+      "baseColor": [
+        0.48514994978904724,
+        0.44520118832588196,
+        0.34191441535949707,
+        1.0
+      ],
+      "colorSpace": "linear",
+      "roughness": 0.6399999856948853,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "emissionColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissionStrength": 0.0,
+      "transmission": 0.0
+    },
+    {
+      "name": "MAYDAY_Wood",
+      "color": [
+        0.4793201684951782,
+        0.2581828534603119,
+        0.08228270709514618,
+        1.0
+      ],
+      "baseColor": [
+        0.4793201684951782,
+        0.2581828534603119,
+        0.08228270709514618,
+        1.0
+      ],
+      "colorSpace": "linear",
+      "roughness": 0.699999988079071,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "emissionColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissionStrength": 0.0,
+      "transmission": 0.0
+    },
+    {
+      "name": "MAYDAY_Wood_Dark",
+      "color": [
+        0.2158605009317398,
+        0.1119324266910553,
+        0.040915198624134064,
+        1.0
+      ],
+      "baseColor": [
+        0.2158605009317398,
+        0.1119324266910553,
+        0.040915198624134064,
+        1.0
+      ],
+      "colorSpace": "linear",
+      "roughness": 0.699999988079071,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "emissionColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissionStrength": 0.0,
+      "transmission": 0.0
+    }
+  ],
+  "props": [],
+  "source": {
+    "path": "C:\\Users\\admin\\Desktop\\MAYDAY\\ArtSource\\Blender\\Plane_Phase4_Propeller_Animation\\MAYDAY_Plane_Propeller_Animation.blend",
+    "sha256": "5243d0b8a74c70387c0d4efc8a099760629b70801911d37f04820f5a6813f822",
+    "collection": "00_MAYDAY_Model",
+    "originalScene": "01_Assembly"
+  },
+  "export": {
+    "fileSha256": "dda21cd4c93fd08215eeca24349c1032fad65221eaf8ecf0d8f053570cc83c5d",
+    "bytes": 1646044,
+    "blenderVersion": "5.1.2",
+    "generatedAtUtc": "2026-09-23T17:07:19.745163+09:00",
+    "axisForward": "-Z",
+    "axisUp": "Y",
+    "sourceNoseAxis": "+Y",
+    "sourceUpAxis": "+Z",
+    "unit": "metre",
+    "applyScaleOptions": "FBX_SCALE_UNITS",
+    "bakeSpaceTransform": false,
+    "triangulation": "explicit evaluated loop triangles, preserving split normals/material indices/UVs",
+    "unityNoseVerification": "Unity 6000.3.15f1 probe confirmed canonical +Z nose: Nose renderer center Z=8.217m, Tail center Z=-7.226m. Probe used pre-consolidation layout; optimized mesh world geometry and structural transforms match by independent FBX roundtrip.",
+    "unityNoseAxis": "+Z",
+    "unityUpAxis": "+Y"
+  },
+  "structure": {
+    "meshNodes": 50,
+    "sourceMeshNodes": 433,
+    "structuralEmptyNodes": 52,
+    "rootNode": "MAYDAY_Plane_Root",
+    "sourceIndependentRoots": [
+      "MAYDAY_Plane_Root",
+      "Entry_Steps"
+    ],
+    "rootConsolidation": "Entry_Steps parented to MAYDAY_Plane_Root with world transform preserved",
+    "partCollections": 50,
+    "triangles": 29826,
+    "sourceTriangles": 29826,
+    "redundantSameFacingTrianglesRemoved": 0,
+    "animatedNodes": [
+      "Propeller_L",
+      "Propeller_R"
+    ],
+    "animationType": "object transform rotation; no skeleton",
+    "propellerRpm": 120.0,
+    "sourceRotationAxis": "local +Y",
+    "excludedCollections": [
+      "90_Studio",
+      "91_Cutaway_Preview",
+      "92_Exploded_Preview",
+      "93_Interior_Parts_Preview"
+    ],
+    "cameras": 0,
+    "lights": 0,
+    "armatures": 0,
+    "controllers": 0
+  },
+  "validation": {
+    "fbx": "C:\\Users\\admin\\Desktop\\MAYDAY\\UnityDelivery\\Assets\\MAYDAY\\Models\\Plane\\MAYDAY_Plane.fbx",
+    "fbx_sha256": "dda21cd4c93fd08215eeca24349c1032fad65221eaf8ecf0d8f053570cc83c5d",
+    "fbx_version": 7400,
+    "blender_version": "5.1.2",
+    "source_sha256_unchanged": "5243d0b8a74c70387c0d4efc8a099760629b70801911d37f04820f5a6813f822",
+    "source_mesh_count": 433,
+    "imported_mesh_count": 50,
+    "source_triangles": 29826,
+    "export_triangles": 29826,
+    "imported_triangles": 29826,
+    "topology_cleanup": {
+      "same_winding_same_material_faces_removed": {},
+      "opposite_facing_or_distinct_material_faces_preserved": {
+        "Fuselage_Upper": 64,
+        "Fuselage_Lower": 1,
+        "Tail_Vertical": 4,
+        "Tail_Horizontal_L": 1,
+        "Tail_Horizontal_R": 1,
+        "Cabin_Lining_Upper": 59,
+        "Cabin_Lining_Lower": 1
+      }
+    },
+    "export_node_names_and_count_preserved_on_reimport": true,
+    "source_nodes": 485,
+    "export_nodes": 102,
+    "source_meshes_combined_by_structural_part": {
+      "Fuselage_Upper": [
+        "Fuselage_Upper",
+        "MAYDAY_Livery_L_1",
+        "MAYDAY_Livery_L_2",
+        "MAYDAY_Livery_L_3",
+        "MAYDAY_Livery_L_4",
+        "MAYDAY_Livery_L_5",
+        "MAYDAY_Livery_L_6",
+        "MAYDAY_Livery_R_1",
+        "MAYDAY_Livery_R_2",
+        "MAYDAY_Livery_R_3",
+        "MAYDAY_Livery_R_4",
+        "MAYDAY_Livery_R_5",
+        "MAYDAY_Livery_R_6"
+      ],
+      "Fuselage_Lower": [
+        "Fuselage_Lower"
+      ],
+      "Nose": [
+        "Nose"
+      ],
+      "Cockpit_Windows_Mesh": [
+        "Cockpit_Side_L_Frame",
+        "Cockpit_Side_L_Glass",
+        "Cockpit_Side_R_Frame",
+        "Cockpit_Side_R_Glass",
+        "Windshield_L_Frame",
+        "Windshield_L_Glass",
+        "Windshield_R_Frame",
+        "Windshield_R_Glass"
+      ],
+      "Cabin_Windows_Mesh": [
+        "Cabin_L_01_Frame",
+        "Cabin_L_01_Glass",
+        "Cabin_L_02_Frame",
+        "Cabin_L_02_Glass",
+        "Cabin_L_03_Frame",
+        "Cabin_L_03_Glass",
+        "Cabin_L_04_Frame",
+        "Cabin_L_04_Glass",
+        "Cabin_L_05_Frame",
+        "Cabin_L_05_Glass",
+        "Cabin_L_06_Frame",
+        "Cabin_L_06_Glass",
+        "Cabin_R_01_Frame",
+        "Cabin_R_01_Glass",
+        "Cabin_R_02_Frame",
+        "Cabin_R_02_Glass",
+        "Cabin_R_03_Frame",
+        "Cabin_R_03_Glass",
+        "Cabin_R_04_Frame",
+        "Cabin_R_04_Glass",
+        "Cabin_R_05_Frame",
+        "Cabin_R_05_Glass",
+        "Cabin_R_06_Frame",
+        "Cabin_R_06_Glass"
+      ],
+      "Wing_L": [
+        "Wing_L"
+      ],
+      "Wing_R": [
+        "Wing_R"
+      ],
+      "Tail_Vertical": [
+        "Tail_Emblem_L",
+        "Tail_Emblem_R",
+        "Tail_Vertical"
+      ],
+      "Tail_Horizontal_L": [
+        "Tail_Horizontal_L"
+      ],
+      "Tail_Horizontal_R": [
+        "Tail_Horizontal_R"
+      ],
+      "Engine_L_Mesh": [
+        "Engine_L_Front_Inset",
+        "Engine_L_Nacelle",
+        "Engine_L_Shaft_Sleeve"
+      ],
+      "Engine_R_Mesh": [
+        "Engine_R_Front_Inset",
+        "Engine_R_Nacelle",
+        "Engine_R_Shaft_Sleeve"
+      ],
+      "Propeller_L_Mesh": [
+        "Propeller_L_Blade_1",
+        "Propeller_L_Blade_2",
+        "Propeller_L_Blade_3",
+        "Propeller_L_Blade_4",
+        "Propeller_L_Hub",
+        "Propeller_L_Shaft",
+        "Propeller_L_Spinner"
+      ],
+      "Propeller_R_Mesh": [
+        "Propeller_R_Blade_1",
+        "Propeller_R_Blade_2",
+        "Propeller_R_Blade_3",
+        "Propeller_R_Blade_4",
+        "Propeller_R_Hub",
+        "Propeller_R_Shaft",
+        "Propeller_R_Spinner"
+      ],
+      "LandingGear_Front_Mesh": [
+        "Front_Fork",
+        "Front_Fork.001",
+        "Front_HubCap",
+        "Front_HubCap.001",
+        "Front_Strut_Piston",
+        "Front_Strut_Upper",
+        "Front_Tire",
+        "Front_Wheel"
+      ],
+      "LandingGear_L_Mesh": [
+        "Main_L_Brace",
+        "Main_L_HubCap",
+        "Main_L_HubCap.001",
+        "Main_L_Mount",
+        "Main_L_Spindle",
+        "Main_L_Strut",
+        "Main_L_Tire",
+        "Main_L_Wheel"
+      ],
+      "LandingGear_R_Mesh": [
+        "Main_R_Brace",
+        "Main_R_HubCap",
+        "Main_R_HubCap.001",
+        "Main_R_Mount",
+        "Main_R_Spindle",
+        "Main_R_Strut",
+        "Main_R_Tire",
+        "Main_R_Wheel"
+      ],
+      "Cabin_Door_Mesh": [
+        "Cabin_Door_Handle",
+        "Cabin_Door_Hinge",
+        "Cabin_Door_Hinge.001",
+        "Cabin_Door_Panel",
+        "Cabin_Door_Seal",
+        "Door_Window_Frame",
+        "Door_Window_Glass"
+      ],
+      "Rear_Ramp_Mesh": [
+        "Ramp_Grip_Bar",
+        "Ramp_Grip_Bar.001",
+        "Ramp_Grip_Bar.002",
+        "Ramp_Grip_Bar.003",
+        "Ramp_Grip_Bar.004",
+        "Ramp_Grip_Bar.005",
+        "Ramp_Grip_Bar.006",
+        "Ramp_Inner_Deck",
+        "Rear_Ramp_Hinge",
+        "Rear_Ramp_Hinge.001",
+        "Rear_Ramp_Panel",
+        "Rear_Ramp_Seal"
+      ],
+      "Cabin_Floor_Mesh": [
+        "Aft_Transition_Deck",
+        "Aisle_Safety_Line",
+        "Aisle_Safety_Line.001",
+        "Cockpit_Aisle_Step",
+        "Floor_Label_CARGO",
+        "Floor_Label_CREW",
+        "Floor_Section_Join",
+        "Floor_Section_Join.001",
+        "Floor_Section_Join.002",
+        "Main_Cabin_Deck",
+        "Raised_Cockpit_Deck",
+        "Ramp_Sill_Bridge"
+      ],
+      "Cabin_Lining_Upper": [
+        "Cabin_Lining_Upper"
+      ],
+      "Cabin_Lining_Lower": [
+        "Cabin_Lining_Lower"
+      ],
+      "Cabin_Frames_Mesh": [
+        "Rib_Frame_01",
+        "Rib_Frame_02",
+        "Rib_Frame_03",
+        "Rib_Frame_04",
+        "Rib_Frame_05",
+        "Rib_Frame_06",
+        "Rib_Frame_07",
+        "Rib_Frame_08"
+      ],
+      "Cabin_Ceiling_Lights_Mesh": [
+        "Ceiling_Lamp_Diffuser",
+        "Ceiling_Lamp_Diffuser.001",
+        "Ceiling_Lamp_Diffuser.002",
+        "Ceiling_Lamp_Diffuser.003",
+        "Ceiling_Lamp_Housing",
+        "Ceiling_Lamp_Housing.001",
+        "Ceiling_Lamp_Housing.002",
+        "Ceiling_Lamp_Housing.003"
+      ],
+      "Cockpit_Partition_Mesh": [
+        "Cockpit_Arch_Header",
+        "Cockpit_Arch_Trim_-1",
+        "Cockpit_Arch_Trim_1",
+        "Cockpit_Partition_-1",
+        "Cockpit_Partition_1"
+      ],
+      "Cargo_Zone_Frame_Mesh": [
+        "Cargo_Zone_Header",
+        "Cargo_Zone_Post",
+        "Cargo_Zone_Post.001"
+      ],
+      "Aft_Partition_Mesh": [
+        "Aft_Ramp_Bulkhead"
+      ],
+      "Pilot_Seat_L_Mesh": [
+        "Pilot_Seat_L_Arm_Support_L",
+        "Pilot_Seat_L_Arm_Support_R",
+        "Pilot_Seat_L_Armrest_L",
+        "Pilot_Seat_L_Armrest_R",
+        "Pilot_Seat_L_Back_Cushion",
+        "Pilot_Seat_L_Back_Shell",
+        "Pilot_Seat_L_Belt_Buckle",
+        "Pilot_Seat_L_Cushion",
+        "Pilot_Seat_L_Floor_Mount",
+        "Pilot_Seat_L_Headrest",
+        "Pilot_Seat_L_Lap_Belt",
+        "Pilot_Seat_L_Pedestal",
+        "Pilot_Seat_L_Seat_Shell"
+      ],
+      "Pilot_Seat_R_Mesh": [
+        "Pilot_Seat_R_Arm_Support_L",
+        "Pilot_Seat_R_Arm_Support_R",
+        "Pilot_Seat_R_Armrest_L",
+        "Pilot_Seat_R_Armrest_R",
+        "Pilot_Seat_R_Back_Cushion",
+        "Pilot_Seat_R_Back_Shell",
+        "Pilot_Seat_R_Belt_Buckle",
+        "Pilot_Seat_R_Cushion",
+        "Pilot_Seat_R_Floor_Mount",
+        "Pilot_Seat_R_Headrest",
+        "Pilot_Seat_R_Lap_Belt",
+        "Pilot_Seat_R_Pedestal",
+        "Pilot_Seat_R_Seat_Shell"
+      ],
+      "Cockpit_Dashboard_Mesh": [
+        "Dashboard_Glare_Shield",
+        "Dashboard_Instrument_Fascia",
+        "Dashboard_Lower_Console",
+        "Instrument_Button_L_1",
+        "Instrument_Button_L_2",
+        "Instrument_Button_L_3",
+        "Instrument_Button_R_1",
+        "Instrument_Button_R_2",
+        "Instrument_Button_R_3",
+        "Instrument_Heading_L",
+        "Instrument_Heading_R",
+        "Instrument_Horizon_L",
+        "Instrument_Horizon_R",
+        "Instrument_Screen_Frame_L",
+        "Instrument_Screen_Frame_R",
+        "Instrument_Screen_L",
+        "Instrument_Screen_R"
+      ],
+      "Pilot_Controls_L_Mesh": [
+        "Rudder_Pedal_L_-1",
+        "Rudder_Pedal_L_1",
+        "Yoke_Column_L",
+        "Yoke_Crossbar_L",
+        "Yoke_Grip_L_-1",
+        "Yoke_Grip_L_1"
+      ],
+      "Pilot_Controls_R_Mesh": [
+        "Rudder_Pedal_R_-1",
+        "Rudder_Pedal_R_1",
+        "Yoke_Column_R",
+        "Yoke_Crossbar_R",
+        "Yoke_Grip_R_-1",
+        "Yoke_Grip_R_1"
+      ],
+      "Cockpit_Center_Console_Mesh": [
+        "Center_Throttle_Console",
+        "Throttle_Grip_L",
+        "Throttle_Grip_R",
+        "Throttle_Lever_L",
+        "Throttle_Lever_R",
+        "Throttle_Top_Plate"
+      ],
+      "Crew_Seat_L_1_Mesh": [
+        "Crew_Seat_L_1_Arm_Support_L",
+        "Crew_Seat_L_1_Arm_Support_R",
+        "Crew_Seat_L_1_Armrest_L",
+        "Crew_Seat_L_1_Armrest_R",
+        "Crew_Seat_L_1_Back_Cushion",
+        "Crew_Seat_L_1_Back_Shell",
+        "Crew_Seat_L_1_Belt_Buckle",
+        "Crew_Seat_L_1_Cushion",
+        "Crew_Seat_L_1_Floor_Mount",
+        "Crew_Seat_L_1_Headrest",
+        "Crew_Seat_L_1_Lap_Belt",
+        "Crew_Seat_L_1_Pedestal",
+        "Crew_Seat_L_1_Seat_Shell"
+      ],
+      "Crew_Seat_R_1_Mesh": [
+        "Crew_Seat_R_1_Arm_Support_L",
+        "Crew_Seat_R_1_Arm_Support_R",
+        "Crew_Seat_R_1_Armrest_L",
+        "Crew_Seat_R_1_Armrest_R",
+        "Crew_Seat_R_1_Back_Cushion",
+        "Crew_Seat_R_1_Back_Shell",
+        "Crew_Seat_R_1_Belt_Buckle",
+        "Crew_Seat_R_1_Cushion",
+        "Crew_Seat_R_1_Floor_Mount",
+        "Crew_Seat_R_1_Headrest",
+        "Crew_Seat_R_1_Lap_Belt",
+        "Crew_Seat_R_1_Pedestal",
+        "Crew_Seat_R_1_Seat_Shell"
+      ],
+      "Crew_Seat_L_2_Mesh": [
+        "Crew_Seat_L_2_Arm_Support_L",
+        "Crew_Seat_L_2_Arm_Support_R",
+        "Crew_Seat_L_2_Armrest_L",
+        "Crew_Seat_L_2_Armrest_R",
+        "Crew_Seat_L_2_Back_Cushion",
+        "Crew_Seat_L_2_Back_Shell",
+        "Crew_Seat_L_2_Belt_Buckle",
+        "Crew_Seat_L_2_Cushion",
+        "Crew_Seat_L_2_Floor_Mount",
+        "Crew_Seat_L_2_Headrest",
+        "Crew_Seat_L_2_Lap_Belt",
+        "Crew_Seat_L_2_Pedestal",
+        "Crew_Seat_L_2_Seat_Shell"
+      ],
+      "Crew_Seat_R_2_Mesh": [
+        "Crew_Seat_R_2_Arm_Support_L",
+        "Crew_Seat_R_2_Arm_Support_R",
+        "Crew_Seat_R_2_Armrest_L",
+        "Crew_Seat_R_2_Armrest_R",
+        "Crew_Seat_R_2_Back_Cushion",
+        "Crew_Seat_R_2_Back_Shell",
+        "Crew_Seat_R_2_Belt_Buckle",
+        "Crew_Seat_R_2_Cushion",
+        "Crew_Seat_R_2_Floor_Mount",
+        "Crew_Seat_R_2_Headrest",
+        "Crew_Seat_R_2_Lap_Belt",
+        "Crew_Seat_R_2_Pedestal",
+        "Crew_Seat_R_2_Seat_Shell"
+      ],
+      "Crew_Seat_L_3_Mesh": [
+        "Crew_Seat_L_3_Arm_Support_L",
+        "Crew_Seat_L_3_Arm_Support_R",
+        "Crew_Seat_L_3_Armrest_L",
+        "Crew_Seat_L_3_Armrest_R",
+        "Crew_Seat_L_3_Back_Cushion",
+        "Crew_Seat_L_3_Back_Shell",
+        "Crew_Seat_L_3_Belt_Buckle",
+        "Crew_Seat_L_3_Cushion",
+        "Crew_Seat_L_3_Floor_Mount",
+        "Crew_Seat_L_3_Headrest",
+        "Crew_Seat_L_3_Lap_Belt",
+        "Crew_Seat_L_3_Pedestal",
+        "Crew_Seat_L_3_Seat_Shell"
+      ],
+      "Crew_Seat_R_3_Mesh": [
+        "Crew_Seat_R_3_Arm_Support_L",
+        "Crew_Seat_R_3_Arm_Support_R",
+        "Crew_Seat_R_3_Armrest_L",
+        "Crew_Seat_R_3_Armrest_R",
+        "Crew_Seat_R_3_Back_Cushion",
+        "Crew_Seat_R_3_Back_Shell",
+        "Crew_Seat_R_3_Belt_Buckle",
+        "Crew_Seat_R_3_Cushion",
+        "Crew_Seat_R_3_Floor_Mount",
+        "Crew_Seat_R_3_Headrest",
+        "Crew_Seat_R_3_Lap_Belt",
+        "Crew_Seat_R_3_Pedestal",
+        "Crew_Seat_R_3_Seat_Shell"
+      ],
+      "Cargo_Crate_L_1_Mesh": [
+        "Cargo_Crate_-1_0_Body",
+        "Cargo_Crate_-1_0_Face_Brace",
+        "Cargo_Crate_-1_0_Long_Frame",
+        "Cargo_Crate_-1_0_Long_Frame.001",
+        "Cargo_Crate_-1_0_Long_Frame.002",
+        "Cargo_Crate_-1_0_Long_Frame.003",
+        "Cargo_Crate_-1_0_Side_Frame",
+        "Cargo_Crate_-1_0_Side_Frame.001",
+        "Cargo_Crate_-1_0_Side_Frame.002",
+        "Cargo_Crate_-1_0_Side_Frame.003",
+        "Cargo_Crate_-1_0_Vertical_Frame",
+        "Cargo_Crate_-1_0_Vertical_Frame.001",
+        "Cargo_Crate_-1_0_Vertical_Frame.002",
+        "Cargo_Crate_-1_0_Vertical_Frame.003"
+      ],
+      "Cargo_Crate_L_2_Mesh": [
+        "Cargo_Crate_-1_1_Body",
+        "Cargo_Crate_-1_1_Face_Brace",
+        "Cargo_Crate_-1_1_Long_Frame",
+        "Cargo_Crate_-1_1_Long_Frame.001",
+        "Cargo_Crate_-1_1_Long_Frame.002",
+        "Cargo_Crate_-1_1_Long_Frame.003",
+        "Cargo_Crate_-1_1_Side_Frame",
+        "Cargo_Crate_-1_1_Side_Frame.001",
+        "Cargo_Crate_-1_1_Side_Frame.002",
+        "Cargo_Crate_-1_1_Side_Frame.003",
+        "Cargo_Crate_-1_1_Vertical_Frame",
+        "Cargo_Crate_-1_1_Vertical_Frame.001",
+        "Cargo_Crate_-1_1_Vertical_Frame.002",
+        "Cargo_Crate_-1_1_Vertical_Frame.003"
+      ],
+      "Cargo_Crate_L_3_Mesh": [
+        "Cargo_Crate_-1_Stack_Body",
+        "Cargo_Crate_-1_Stack_Face_Brace",
+        "Cargo_Crate_-1_Stack_Long_Frame",
+        "Cargo_Crate_-1_Stack_Long_Frame.001",
+        "Cargo_Crate_-1_Stack_Long_Frame.002",
+        "Cargo_Crate_-1_Stack_Long_Frame.003",
+        "Cargo_Crate_-1_Stack_Side_Frame",
+        "Cargo_Crate_-1_Stack_Side_Frame.001",
+        "Cargo_Crate_-1_Stack_Side_Frame.002",
+        "Cargo_Crate_-1_Stack_Side_Frame.003",
+        "Cargo_Crate_-1_Stack_Vertical_Frame",
+        "Cargo_Crate_-1_Stack_Vertical_Frame.001",
+        "Cargo_Crate_-1_Stack_Vertical_Frame.002",
+        "Cargo_Crate_-1_Stack_Vertical_Frame.003"
+      ],
+      "Cargo_Crate_R_1_Mesh": [
+        "Cargo_Crate_1_0_Body",
+        "Cargo_Crate_1_0_Face_Brace",
+        "Cargo_Crate_1_0_Long_Frame",
+        "Cargo_Crate_1_0_Long_Frame.001",
+        "Cargo_Crate_1_0_Long_Frame.002",
+        "Cargo_Crate_1_0_Long_Frame.003",
+        "Cargo_Crate_1_0_Side_Frame",
+        "Cargo_Crate_1_0_Side_Frame.001",
+        "Cargo_Crate_1_0_Side_Frame.002",
+        "Cargo_Crate_1_0_Side_Frame.003",
+        "Cargo_Crate_1_0_Vertical_Frame",
+        "Cargo_Crate_1_0_Vertical_Frame.001",
+        "Cargo_Crate_1_0_Vertical_Frame.002",
+        "Cargo_Crate_1_0_Vertical_Frame.003"
+      ],
+      "Cargo_Crate_R_2_Mesh": [
+        "Cargo_Crate_1_1_Body",
+        "Cargo_Crate_1_1_Face_Brace",
+        "Cargo_Crate_1_1_Long_Frame",
+        "Cargo_Crate_1_1_Long_Frame.001",
+        "Cargo_Crate_1_1_Long_Frame.002",
+        "Cargo_Crate_1_1_Long_Frame.003",
+        "Cargo_Crate_1_1_Side_Frame",
+        "Cargo_Crate_1_1_Side_Frame.001",
+        "Cargo_Crate_1_1_Side_Frame.002",
+        "Cargo_Crate_1_1_Side_Frame.003",
+        "Cargo_Crate_1_1_Vertical_Frame",
+        "Cargo_Crate_1_1_Vertical_Frame.001",
+        "Cargo_Crate_1_1_Vertical_Frame.002",
+        "Cargo_Crate_1_1_Vertical_Frame.003"
+      ],
+      "Cargo_Crate_R_3_Mesh": [
+        "Cargo_Crate_1_Stack_Body",
+        "Cargo_Crate_1_Stack_Face_Brace",
+        "Cargo_Crate_1_Stack_Long_Frame",
+        "Cargo_Crate_1_Stack_Long_Frame.001",
+        "Cargo_Crate_1_Stack_Long_Frame.002",
+        "Cargo_Crate_1_Stack_Long_Frame.003",
+        "Cargo_Crate_1_Stack_Side_Frame",
+        "Cargo_Crate_1_Stack_Side_Frame.001",
+        "Cargo_Crate_1_Stack_Side_Frame.002",
+        "Cargo_Crate_1_Stack_Side_Frame.003",
+        "Cargo_Crate_1_Stack_Vertical_Frame",
+        "Cargo_Crate_1_Stack_Vertical_Frame.001",
+        "Cargo_Crate_1_Stack_Vertical_Frame.002",
+        "Cargo_Crate_1_Stack_Vertical_Frame.003"
+      ],
+      "Cargo_Tie_Downs_Mesh": [
+        "Cargo_Rail",
+        "Cargo_Rail.001",
+        "Cargo_Restraint",
+        "Cargo_Restraint.001"
+      ],
+      "Maintenance_Workbench_R_Mesh": [
+        "Workbench_Backboard_Border_Top",
+        "Workbench_Cabinet",
+        "Workbench_Drawer_1",
+        "Workbench_Drawer_2",
+        "Workbench_Handle_1",
+        "Workbench_Handle_2",
+        "Workbench_Kick_Plate",
+        "Workbench_Tool_Backboard",
+        "Workbench_Top"
+      ],
+      "Maintenance_Tool_Cabinet_L_Mesh": [
+        "Tool_Cabinet_Body",
+        "Tool_Cabinet_Drawer_1",
+        "Tool_Cabinet_Drawer_2",
+        "Tool_Cabinet_Drawer_3",
+        "Tool_Cabinet_Drawer_4",
+        "Tool_Cabinet_Handle_1",
+        "Tool_Cabinet_Handle_2",
+        "Tool_Cabinet_Handle_3",
+        "Tool_Cabinet_Handle_4",
+        "Tool_Cabinet_Top"
+      ],
+      "Maintenance_Hand_Tools_Mesh": [
+        "Portable_Toolbox",
+        "Portable_Toolbox_Handle",
+        "Portable_Toolbox_Lid",
+        "Tool_Hammer_Handle",
+        "Tool_Hammer_Head",
+        "Tool_Screwdriver_Handle",
+        "Tool_Screwdriver_Shaft",
+        "Tool_Wrench_Ring",
+        "Tool_Wrench_Shaft"
+      ],
+      "Entry_Steps_Mesh": [
+        "Entry_Landing",
+        "Entry_Threshold",
+        "Entry_Tread_1",
+        "Entry_Tread_2",
+        "Entry_Tread_3",
+        "Entry_Tread_4",
+        "Entry_Tread_5",
+        "Entry_Tread_6",
+        "Entry_Tread_Edge_1",
+        "Entry_Tread_Edge_2",
+        "Entry_Tread_Edge_3",
+        "Entry_Tread_Edge_4",
+        "Entry_Tread_Edge_5",
+        "Entry_Tread_Edge_6",
+        "Stair_Handrail",
+        "Stair_Handrail.001",
+        "Stair_Rail_Post",
+        "Stair_Rail_Post.001",
+        "Stair_Rail_Post.002",
+        "Stair_Rail_Post.003",
+        "Stair_Stringer",
+        "Stair_Stringer.001"
+      ]
+    },
+    "tested_animation_frames": 61,
+    "take_data": [
+      {
+        "name": "PropellerLoop",
+        "local_time_ticks": [
+          1539538600,
+          93911854600
+        ],
+        "duration_seconds": 2.0
+      }
+    ],
+    "imported_propeller_action_range": [
+      1.0,
+      61.0
+    ],
+    "maximum_world_matrix_component_error": 1.8924474716186523E-06,
+    "maximum_nearest_source_vertex_distance_m": 1.719260808386025E-06,
+    "propeller_results": {
+      "Propeller_L": {
+        "maximum_matrix_error": 1.8924474716186523E-06,
+        "moving_steps": 60
+      },
+      "Propeller_R": {
+        "maximum_matrix_error": 1.8924474716186523E-06,
+        "moving_steps": 60
+      }
+    },
+    "excluded_types_found": {},
+    "source_bounds_blender_m": {
+      "min": [
+        -10.0,
+        -9.0,
+        5.960464477539063E-08
+      ],
+      "max": [
+        10.0,
+        9.0,
+        6.5
+      ],
+      "dimensions": [
+        20.0,
+        18.0,
+        6.499999940395355
+      ]
+    },
+    "reimport_bounds_blender_m": {
+      "min": [
+        -10.0,
+        -8.999999046325684,
+        -9.667079439168447E-07
+      ],
+      "max": [
+        10.0,
+        9.0,
+        6.500000953674316
+      ],
+      "dimensions": [
+        20.0,
+        17.999999046325684,
+        6.50000192038226
+      ]
+    },
+    "validation_note": "Blender FBX roundtrip measured. Unity import validation is performed by the integration stage."
+  }
+}

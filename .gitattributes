@@ -12,3 +12,8 @@
 .gitignore text eol=lf
 *.doc binary
 *.png binary
+*.fbx binary
+*.blend binary
+*.controller text eol=lf
+*.py text eol=lf
+.gitattributes text eol=lf

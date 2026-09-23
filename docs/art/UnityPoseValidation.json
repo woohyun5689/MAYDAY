@@ -1,0 +1,256 @@
+{
+    "unityVersion": "6000.3.15f1",
+    "models": [
+        {
+            "role": "Pilot",
+            "size": {
+                "x": 0.8448808193206787,
+                "y": 1.779963731765747,
+                "z": 0.7453351616859436
+            },
+            "toeForward": {
+                "x": 2.2351741790771485e-7,
+                "y": -0.155000239610672,
+                "z": 0.12999996542930604
+            },
+            "propLocalUp": {
+                "x": 0.0,
+                "y": -1.1920928955078126e-7,
+                "z": 0.9999999403953552
+            },
+            "propLocalForward": {
+                "x": 0.0,
+                "y": -0.9999999403953552,
+                "z": -1.1920928955078126e-7
+            },
+            "planeNoseZ": 0.0,
+            "planeTailZ": 0.0,
+            "sampledPoses": 115,
+            "dqPoses": 115,
+            "skinMillisecondsPerPose": 3.8651486956521738,
+            "clips": [
+                "Pilot_CarryIdle:2",
+                "Pilot_CarryWalk:1.2",
+                "Pilot_Celebrate:2.4",
+                "Pilot_CrouchIdle:2",
+                "Pilot_CrouchWalk:1.333333",
+                "Pilot_Idle:3",
+                "Pilot_Interact:1.466667",
+                "Pilot_Jump:2",
+                "Pilot_JumpAir:0.8000001",
+                "Pilot_JumpStart:0.5333334",
+                "Pilot_Land:0.7333333",
+                "Pilot_Lift:2",
+                "Pilot_Point:1.4",
+                "Pilot_PushCart:1.333333",
+                "Pilot_PutDown:2",
+                "Pilot_ReadMap:3",
+                "Pilot_Run:0.8000001",
+                "Pilot_StrafeLeft:1.066667",
+                "Pilot_StrafeRight:1.066667",
+                "Pilot_TurnLeft:1",
+                "Pilot_TurnRight:1",
+                "Pilot_Walk:1.066667",
+                "Pilot_WalkBackward:1.2"
+            ],
+            "errors": []
+        },
+        {
+            "role": "Mechanic",
+            "size": {
+                "x": 0.8448808193206787,
+                "y": 1.8252816200256348,
+                "z": 0.7524452209472656
+            },
+            "toeForward": {
+                "x": 2.2351741790771485e-7,
+                "y": -0.155000239610672,
+                "z": 0.12999996542930604
+            },
+            "propLocalUp": {
+                "x": 0.0,
+                "y": -1.1920928955078126e-7,
+                "z": 0.9999999403953552
+            },
+            "propLocalForward": {
+                "x": 0.0,
+                "y": -0.9999999403953552,
+                "z": -1.1920928955078126e-7
+            },
+            "planeNoseZ": 0.0,
+            "planeTailZ": 0.0,
+            "sampledPoses": 115,
+            "dqPoses": 115,
+            "skinMillisecondsPerPose": 4.577214782608697,
+            "clips": [
+                "Mechanic_CarryIdle:2",
+                "Mechanic_CarryWalk:1.2",
+                "Mechanic_Celebrate:2.4",
+                "Mechanic_CrouchIdle:2",
+                "Mechanic_CrouchWalk:1.333333",
+                "Mechanic_Idle:3",
+                "Mechanic_Interact:1.466667",
+                "Mechanic_Jump:2",
+                "Mechanic_JumpAir:0.8000001",
+                "Mechanic_JumpStart:0.5333334",
+                "Mechanic_Land:0.7333333",
+                "Mechanic_Lift:2",
+                "Mechanic_Point:1.4",
+                "Mechanic_PushCart:1.333333",
+                "Mechanic_PutDown:2",
+                "Mechanic_Repair:1.6",
+                "Mechanic_Run:0.8000001",
+                "Mechanic_StrafeLeft:1.066667",
+                "Mechanic_StrafeRight:1.066667",
+                "Mechanic_TurnLeft:1",
+                "Mechanic_TurnRight:1",
+                "Mechanic_Walk:1.066667",
+                "Mechanic_WalkBackward:1.2"
+            ],
+            "errors": []
+        },
+        {
+            "role": "Forager",
+            "size": {
+                "x": 0.8892168998718262,
+                "y": 1.7796576023101807,
+                "z": 0.8599366545677185
+            },
+            "toeForward": {
+                "x": 2.2351741790771485e-7,
+                "y": -0.155000239610672,
+                "z": 0.12999996542930604
+            },
+            "propLocalUp": {
+                "x": 0.0,
+                "y": -1.1920928955078126e-7,
+                "z": 0.9999999403953552
+            },
+            "propLocalForward": {
+                "x": 0.0,
+                "y": -0.9999999403953552,
+                "z": -1.1920928955078126e-7
+            },
+            "planeNoseZ": 0.0,
+            "planeTailZ": 0.0,
+            "sampledPoses": 125,
+            "dqPoses": 125,
+            "skinMillisecondsPerPose": 4.2805352,
+            "clips": [
+                "Forager_CarryIdle:2",
+                "Forager_CarryWalk:1.2",
+                "Forager_Celebrate:2.4",
+                "Forager_ClimbStep:2.4",
+                "Forager_CrouchIdle:2",
+                "Forager_CrouchWalk:1.333333",
+                "Forager_Gather:2.2",
+                "Forager_Idle:3",
+                "Forager_Interact:1.466667",
+                "Forager_Jump:2",
+                "Forager_JumpAir:0.8000001",
+                "Forager_JumpStart:0.5333334",
+                "Forager_Land:0.7333333",
+                "Forager_Lift:2",
+                "Forager_Point:1.4",
+                "Forager_PushCart:1.333333",
+                "Forager_PutDown:2",
+                "Forager_ReadMap:3",
+                "Forager_Run:0.8000001",
+                "Forager_StrafeLeft:1.066667",
+                "Forager_StrafeRight:1.066667",
+                "Forager_TurnLeft:1",
+                "Forager_TurnRight:1",
+                "Forager_Walk:1.066667",
+                "Forager_WalkBackward:1.2"
+            ],
+            "errors": []
+        },
+        {
+            "role": "Cargo",
+            "size": {
+                "x": 0.8543826341629028,
+                "y": 1.7694296836853028,
+                "z": 0.8895367980003357
+            },
+            "toeForward": {
+                "x": 2.2351741790771485e-7,
+                "y": -0.155000239610672,
+                "z": 0.12999996542930604
+            },
+            "propLocalUp": {
+                "x": 0.0,
+                "y": -1.1920928955078126e-7,
+                "z": 0.9999999403953552
+            },
+            "propLocalForward": {
+                "x": 0.0,
+                "y": -0.9999999403953552,
+                "z": -1.1920928955078126e-7
+            },
+            "planeNoseZ": 0.0,
+            "planeTailZ": 0.0,
+            "sampledPoses": 120,
+            "dqPoses": 120,
+            "skinMillisecondsPerPose": 3.467956666666667,
+            "clips": [
+                "Cargo_CarryIdle:2",
+                "Cargo_CarryWalk:1.2",
+                "Cargo_Celebrate:2.4",
+                "Cargo_CrouchIdle:2",
+                "Cargo_CrouchWalk:1.333333",
+                "Cargo_HeavyCarry:1.4",
+                "Cargo_Idle:3",
+                "Cargo_Interact:1.466667",
+                "Cargo_Jump:2",
+                "Cargo_JumpAir:0.8000001",
+                "Cargo_JumpStart:0.5333334",
+                "Cargo_Land:0.7333333",
+                "Cargo_Lift:2",
+                "Cargo_Point:1.4",
+                "Cargo_PushCart:1.333333",
+                "Cargo_PutDown:2",
+                "Cargo_Run:0.8000001",
+                "Cargo_StackPlace:2",
+                "Cargo_StrafeLeft:1.066667",
+                "Cargo_StrafeRight:1.066667",
+                "Cargo_TurnLeft:1",
+                "Cargo_TurnRight:1",
+                "Cargo_Walk:1.066667",
+                "Cargo_WalkBackward:1.2"
+            ],
+            "errors": []
+        },
+        {
+            "role": "Plane",
+            "size": {
+                "x": 20.0,
+                "y": 6.500000953674316,
+                "z": 17.999998092651368
+            },
+            "toeForward": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "propLocalUp": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "propLocalForward": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "planeNoseZ": 8.21728515625,
+            "planeTailZ": -7.226197242736816,
+            "sampledPoses": 5,
+            "dqPoses": 0,
+            "skinMillisecondsPerPose": 0.00016,
+            "clips": [
+                "PropellerLoop:2"
+            ],
+            "errors": []
+        }
+    ]
+}
