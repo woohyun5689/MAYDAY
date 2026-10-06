@@ -14,10 +14,16 @@ namespace Mayday
         bool fireArmed=true;
         public Vector3 Controls;
         public Shader smokeShader;
+        public Animator deliveredPlaneAnimator;
         public float LastControl;
         public void Initialize(MaydaySession owner)
         {
             session=owner;
+            if(!deliveredPlaneAnimator)
+            {
+                var visual=GetComponentInChildren<MaydayActor>(true);
+                if(visual)deliveredPlaneAnimator=visual.Animator;
+            }
             foreach(var tr in GetComponentsInChildren<Transform>())
             {
                 tr.gameObject.layer=8;
@@ -187,6 +193,8 @@ namespace Mayday
         {
             var a=session.State.aircraft;
             transform.SetPositionAndRotation(a.position,Quaternion.Euler(a.pitch,a.heading,a.roll));
+            if(deliveredPlaneAnimator)
+                deliveredPlaneAnimator.speed=a.ignition&&!a.isolated[0]?1f+2f*a.throttle:.04f;
             foreach(var prop in propellers)prop.Rotate(0,0,(a.ignition&&!a.isolated[0]?900+1800*a.throttle:30)*dt,Space.Self);
             foreach(var crack in cracks)crack.SetActive(a.health[4]<61);
             SetEmission(smoke,a.health[0]<61||a.fire>0?12:0);SetEmission(flames,a.fire>0?25:0);SetEmission(sparks,a.health[2]<40?8:0);

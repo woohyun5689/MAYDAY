@@ -14,6 +14,8 @@ namespace Mayday
         public MaydayBalance balance;
         public AircraftController aircraft;
         public MaydayPlayer player;
+        // Assigned to the delivered rig prefabs by MaydayAssetIntegration in the scene.
+        public GameObject[] crewPrefabs = new GameObject[4];
         public WorldSnapshot State = new();
         public MaydayNetwork Network {get;private set;}
         public int LocalActorId=0;
@@ -26,6 +28,9 @@ namespace Mayday
         public readonly Dictionary<string,WorldStation> Stations=new();
         public readonly Dictionary<int,GameObject> ActorViews=new();
         public readonly Dictionary<int,GameObject> EnemyViews=new();
+        readonly Dictionary<int,Vector3> actorPreviousPosition=new();
+        readonly Dictionary<int,bool> actorPreviousCabin=new();
+        readonly Dictionary<int,string> actorMotion=new();
         public readonly List<string> Journal=new();
         readonly Dictionary<int,int> lastSequence=new();
         readonly Dictionary<int,float> lastShot=new();
@@ -72,6 +77,7 @@ namespace Mayday
             var held=Item(actor.held);if(held!=null)Drop(actor,held);
             if(State.aircraft.pilot==id){State.aircraft.pilot=-1;State.aircraft.directPilotTime=0;Notify("조종자 연결 해제 · 조종석을 인계하세요");}
             CancelActorJobs(id);State.actors.Remove(actor);
+            actorPreviousPosition.Remove(id);actorPreviousCabin.Remove(id);actorMotion.Remove(id);
         }
         public void BeginSolo(){Started=true;MenuOpen=false;player.SnapToState();Notify("1인 시험 모드 · 온라인 출항 인원 조건을 생략합니다.");}
         public void NewJourney()
@@ -404,12 +410,35 @@ namespace Mayday
         {
             foreach(var actor in State.actors)
             {
-                if(actor.id==LocalActorId)continue;
-                if(!ActorViews.TryGetValue(actor.id,out var view)){view=MaydayModels.Character(transform,actor.id);ActorViews[actor.id]=view;}
-                view.SetActive(true);view.transform.SetPositionAndRotation(ActorWorld(actor),(actor.cabin?aircraft.transform.rotation:Quaternion.identity)*Quaternion.Euler(actor.down?80:0,actor.yaw,0));
-                foreach(var limb in view.GetComponentsInChildren<Transform>())if(limb.name.StartsWith("Leg "))limb.localRotation=Quaternion.Euler(Mathf.Sin(State.elapsed*6+actor.id)*8,0,0);
+                if(!ActorViews.TryGetValue(actor.id,out var view))
+                {
+                    var prefab=crewPrefabs!=null&&crewPrefabs.Length>0?crewPrefabs[actor.id%crewPrefabs.Length]:null;
+                    view=prefab?Instantiate(prefab,transform):MaydayModels.Character(transform,actor.id);
+                    view.name="Crew "+actor.id+(prefab?" • "+prefab.name:"");
+                    var animator=view.GetComponent<Animator>();if(animator)animator.applyRootMotion=false;
+                    ActorViews[actor.id]=view;
+                }
+                bool local=actor.id==LocalActorId;
+                bool visible=!local||(player.ChaseCamera&&(!actor.cabin||State.aircraft.pilot==actor.id));
+                if(view.activeSelf!=visible){view.SetActive(visible);actorMotion.Remove(actor.id);}
+                Vector3 previous;
+                bool sameSpace=actorPreviousCabin.TryGetValue(actor.id,out bool wasCabin)&&wasCabin==actor.cabin;
+                float movement=sameSpace&&actorPreviousPosition.TryGetValue(actor.id,out previous)&&Time.deltaTime>0
+                    ?Vector3.Distance(actor.position,previous)/Time.deltaTime:0;
+                actorPreviousPosition[actor.id]=actor.position;
+                actorPreviousCabin[actor.id]=actor.cabin;
+                if(!visible)continue;
+                view.transform.SetPositionAndRotation(ActorWorld(actor),(actor.cabin?aircraft.transform.rotation:Quaternion.identity)*Quaternion.Euler(actor.down?80:0,actor.yaw,0));
+                var rig=view.GetComponent<MaydayActor>();
+                if(rig)
+                {
+                    string motion=actor.down?"CrouchIdle":movement>MaydayRules.WalkSpeed+1&&movement<12?"Run":movement>.15f&&movement<12?"Walk":"Idle";
+                    if(!actorMotion.TryGetValue(actor.id,out string current)||current!=motion)
+                    {if(rig.Play(motion))actorMotion[actor.id]=motion;}
+                }
+                else foreach(var limb in view.GetComponentsInChildren<Transform>())if(limb.name.StartsWith("Leg "))limb.localRotation=Quaternion.Euler(Mathf.Sin(State.elapsed*6+actor.id)*8,0,0);
             }
-            foreach(var pair in ActorViews)if(!State.actors.Exists(x=>x.id==pair.Key)||pair.Key==LocalActorId)pair.Value.SetActive(false);
+            foreach(var pair in ActorViews)if(!State.actors.Exists(x=>x.id==pair.Key))pair.Value.SetActive(false);
         }
         void PresentEnemies()
         {

@@ -12,7 +12,15 @@ namespace Mayday
     {
         [Serializable] public class Report { public bool passed;public List<string> checks=new();public string error;public string version=MaydayRules.Version; }
         MaydaySession s;Report report=new();
-        public static string Output=>Path.GetFullPath(Path.Combine(Application.dataPath,Application.isEditor?"../../Artifacts":"../../../Artifacts"));
+        public static string Output
+        {
+            get
+            {
+                string specified=Environment.GetEnvironmentVariable("MAYDAY_TEST_OUTPUT");
+                return !string.IsNullOrEmpty(specified)&&Path.IsPathRooted(specified)
+                    ?specified:Path.GetFullPath(Path.Combine(Application.dataPath,Application.isEditor?"../../Artifacts":"../../../Artifacts"));
+            }
+        }
         void Start()
         {
             s=GetComponent<MaydaySession>();string[] args=Environment.GetCommandLineArgs();

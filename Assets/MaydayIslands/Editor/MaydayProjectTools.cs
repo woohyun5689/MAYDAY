@@ -56,6 +56,7 @@ namespace Mayday.Editor
                 var mode=string.IsNullOrEmpty(previous.path)&&!previousDirty?NewSceneMode.Single:NewSceneMode.Additive;
                 var scene=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,mode);SceneManager.SetActiveScene(scene);
                 var root=MaydayWorldBuilder.Build(balance);
+                MaydayAssetIntegration.Apply(root);
                 int index=0;var saved=new HashSet<UnityEngine.Object>();
                 void Save(UnityEngine.Object asset,string extension)
                 {

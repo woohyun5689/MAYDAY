@@ -119,7 +119,7 @@ namespace Mayday
             }
             var held=s.Item(actor.held);
             if(held!=null){Rect(662,956,596,43,ink);Text(682,963,560,33,"손  /  "+MaydayRules.Items[held.kind]+"  "+held.amount.ToString("0.#")+"    G 내려놓기",18);}
-            Rect(0,1024,1920,56,ink);Text(39,1037,1570,31,pilot?"SHIFT 출력 증가   CTRL 출력 감소   W 하강   S 상승   A/D 선회   F 좌석 이탈   V 시점":"WASD 이동   마우스 시점   SHIFT 달리기   SPACE 점프   E 사용/줍기   G 내려놓기   TAB 지도   ESC 메뉴",17,muted);
+            Rect(0,1024,1920,56,ink);Text(39,1037,1570,31,pilot?"SHIFT 출력 증가   CTRL 출력 감소   W 하강   S 상승   A/D 선회   F 좌석 이탈   V 시점":"WASD 이동   마우스 시점   SHIFT 달리기   SPACE 점프   V 지상 시점   E 사용/줍기   G 내려놓기   TAB 지도   ESC 메뉴",17,muted);
             Text(1718,1037,160,31,"TEST  /  0.1",15,muted);
             if(Time.unscaledTime<s.NoticeUntil){Rect(501,215,918,64,ink);Text(524,229,873,43,s.Notice,20);}
             if(!pilot){Rect(957,537,6,6,cream);}
@@ -170,7 +170,7 @@ namespace Mayday
         void Help()
         {
             Rect(246,105,1428,870,ink);Text(292,145,1260,65,"비행 전 브리핑",45,cream,true);
-            Text(292,239,592,400,"지상 / 객실\n\nWASD 이동 · 마우스 시점\nSHIFT 달리기 · SPACE 점프\nE 줍기 / 탑승 / 사용 · G 내려놓기\nR 정비 차단 / 공급 재개\n왼쪽 클릭 유지: 공구 / 소화기\n왼쪽 클릭: 식량 / 식수 / 신호탄\nH 유지: 가까운 동료 구조",23);
+            Text(292,239,592,400,"지상 / 객실\n\nWASD 이동 · 마우스 시점\nSHIFT 달리기 · SPACE 점프 · V 지상 시점\nE 줍기 / 탑승 / 사용 · G 내려놓기\nR 정비 차단 / 공급 재개\n왼쪽 클릭 유지: 공구 / 소화기\n왼쪽 클릭: 식량 / 식수 / 신호탄\nH 유지: 가까운 동료 구조",23);
             Text(979,239,590,400,"비행 / 공통\n\nSPACE 출항 점검 / 엔진 시동·정지\nSHIFT 스로틀 증가 · CTRL 감소\nW 하강 · S 상승\nA 왼쪽으로 기울이며 선회\nD 오른쪽으로 기울이며 선회\nF 조종석 이탈 · V 시점 전환\nTAB 지도 · T 준비 · F5 저장",23);
             Text(292,682,1280,153,"첫 출항: 금속 상자 → 기내 엔진 받침대 → 후방 공구 → 8초 수리 → 공급 차단 → 오른쪽 주입구에서 주유 → 남은 화물 슬롯 적재 → 공급 재개 → 조종석.\n안전 착륙: 남쪽 접근, 속도 12–24 m/s, 낮은 하강률, 수평 날개. CTRL로 정차 후 저장합니다.",22,muted);
             if(Button(292,867,1260,61,"이해했습니다   →",true)){s.HelpOpen=false;s.MenuOpen=false;}

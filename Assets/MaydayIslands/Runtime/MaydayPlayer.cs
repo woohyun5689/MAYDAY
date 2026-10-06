@@ -78,6 +78,7 @@ namespace Mayday
             }
             else
             {
+                if(Down(Key.V)&&!actor.cabin)ChaseCamera=!ChaseCamera;
                 Move(actor);
                 UpdateTarget();
                 if(Down(Key.E)&&!string.IsNullOrEmpty(TargetId))session.Submit(new PlayerCommand{action=TargetStation?"interact":"pickup",target=TargetId});
@@ -123,7 +124,9 @@ namespace Mayday
         public void UpdateTarget()
         {
             TargetId="";TargetText="";TargetStation=null;
-            if(!Physics.Raycast(view.transform.position,view.transform.forward,out var hit,3.0f,~(1<<2),QueryTriggerInteraction.Ignore))return;
+            Vector3 origin=ChaseCamera&&!session.LocalActor.cabin
+                ?transform.position+Vector3.up*1.62f:view.transform.position;
+            if(!Physics.Raycast(origin,view.transform.forward,out var hit,3.0f,~(1<<2),QueryTriggerInteraction.Ignore))return;
             var item=hit.collider.GetComponentInParent<WorldItem>();
             if(item!=null)
             {
@@ -168,7 +171,16 @@ namespace Mayday
             {
                 if(actor.cabin){exterior.enabled=false;transform.position=session.aircraft.transform.TransformPoint(actor.position);transform.rotation=session.aircraft.transform.rotation*Quaternion.Euler(0,yaw,0);}
                 else transform.rotation=Quaternion.Euler(0,yaw,0);
-                view.transform.position=transform.position+(actor.cabin?session.aircraft.transform.up:Vector3.up)*1.62f;
+                Vector3 eye=transform.position+(actor.cabin?session.aircraft.transform.up:Vector3.up)*1.62f;
+                if(ChaseCamera&&!actor.cabin)
+                {
+                    Vector3 offset=Quaternion.Euler(0,yaw,0)*new Vector3(0,1.1f,-3.3f);
+                    Vector3 desired=eye+offset;
+                    if(Physics.SphereCast(eye,.16f,offset.normalized,out var hit,offset.magnitude,1,QueryTriggerInteraction.Ignore))
+                        desired=eye+offset.normalized*Mathf.Max(.2f,hit.distance-.2f);
+                    view.transform.position=desired;
+                }
+                else view.transform.position=eye;
                 view.transform.rotation=(actor.cabin&&FollowRoll?session.aircraft.transform.rotation:Quaternion.identity)*Quaternion.Euler(pitch,yaw,0);
             }
             view.fieldOfView=Mathf.Lerp(view.fieldOfView,FieldOfView+(a.pilot==actor.id?a.speed*.15f:0),Time.deltaTime*3);
