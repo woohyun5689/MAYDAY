@@ -18,7 +18,20 @@ namespace Mayday.Editor
         static double nextCheck;
         static bool busy;
         [Serializable] class Command {public string action;}
-        static MaydayProjectTools(){EditorApplication.update+=Poll;}
+        static MaydayProjectTools(){EditorApplication.update+=Poll;EditorApplication.playModeStateChanged+=OnPlayModeChanged;}
+        static void OnPlayModeChanged(PlayModeStateChange state)
+        {
+            if(state==PlayModeStateChange.EnteredPlayMode&&SessionState.GetBool("MaydayInteractionTestPending",false))
+            {
+                SessionState.SetBool("MaydayInteractionTestPending",false);
+                EditorApplication.delayCall+=RunInteractionTests;
+            }
+            if(state==PlayModeStateChange.EnteredPlayMode&&SessionState.GetBool("MaydayCraftingTestPending",false))
+            {
+                SessionState.SetBool("MaydayCraftingTestPending",false);
+                EditorApplication.delayCall+=RunCraftingTests;
+            }
+        }
         static string Root=>Path.GetFullPath(Path.Combine(Application.dataPath,".."));
         static void Poll()
         {
@@ -34,13 +47,52 @@ namespace Mayday.Editor
                 {
                     case "build":BuildWindows();break;
                     case "tests":RunDomainTests();break;
-                    case "play":EditorApplication.isPlaying=true;break;
+                    case "interaction-tests":RunInteractionTests();break;
+                    case "crafting-tests":RunCraftingTests();break;
+                    case "refresh":AssetDatabase.Refresh();break;
+                    case "reimport-plane":AssetDatabase.ImportAsset("Assets/MAYDAY/Models/Plane/MAYDAY_Plane.fbx",ImportAssetOptions.ForceUpdate);break;
+                    case "play":FocusGameView();EditorApplication.isPlaying=true;break;
                     case "stop":EditorApplication.isPlaying=false;break;
                     case "open":EditorSceneManager.OpenScene(ScenePath);break;
                     case "regenerate":BuildScene();break;
                 }
             }
             catch(Exception ex){Debug.LogException(ex);File.WriteAllText(Path.Combine(Root,"Library/MaydayToolError.txt"),ex.ToString());}
+        }
+        [MenuItem("Tools/Mayday/Run Interaction Checks")]
+        public static void RunInteractionTests()
+        {
+            FocusGameView();
+            if(!EditorApplication.isPlaying)
+            {
+                SessionState.SetBool("MaydayInteractionTestPending",true);
+                EditorApplication.isPlaying=true;return;
+            }
+            var session=UnityEngine.Object.FindFirstObjectByType<MaydaySession>();
+            if(!session)throw new InvalidOperationException("Open the playable MAYDAY scene before running interaction checks.");
+            var test=session.GetComponent<MaydayInteractionTest>();
+            if(!test)test=session.gameObject.AddComponent<MaydayInteractionTest>();
+            test.Begin();
+        }
+        [MenuItem("Tools/Mayday/Run Crafting Checks")]
+        public static void RunCraftingTests()
+        {
+            FocusGameView();
+            if(!EditorApplication.isPlaying)
+            {
+                SessionState.SetBool("MaydayCraftingTestPending",true);
+                EditorApplication.isPlaying=true;return;
+            }
+            var session=UnityEngine.Object.FindFirstObjectByType<MaydaySession>();
+            if(!session)throw new InvalidOperationException("Open the playable MAYDAY scene before running crafting checks.");
+            var type=typeof(MaydaySession).Assembly.GetType("Mayday.MaydayCraftingTest",true);
+            var test=session.GetComponent(type)??session.gameObject.AddComponent(type);
+            type.GetMethod("Begin").Invoke(test,null);
+        }
+        static void FocusGameView()
+        {
+            var type=typeof(EditorWindow).Assembly.GetType("UnityEditor.GameView");
+            var window=EditorWindow.GetWindow(type);window.Show();window.Focus();
         }
         [MenuItem("Tools/Mayday/Build Prototype Scene")]
         public static void BuildScene()

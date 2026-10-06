@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f28ce45f843b5eeb8cc857e866a85301, type: 3}
+  m_Name: GameplayProps
+  m_EditorClassIdentifier: Assembly-CSharp::Mayday.MaydayPropLibrary
+  itemPrefabs:
+  - {fileID: 4567792685413354671, guid: 7d0c5a0dc3f7acd419be6cbbbe02997c, type: 3}
+  - {fileID: 2905870024127193482, guid: c7df68e444ecf8646ae72a6e5e53b158, type: 3}
+  - {fileID: 4385475102113940092, guid: 31ab8f8235344c54d967522ef6c16d98, type: 3}
+  - {fileID: 833447379357104243, guid: 65ffaabe219f1684eb4464ab1e7c1faa, type: 3}
+  - {fileID: 0}
+  - {fileID: 8281474068979154086, guid: 8cd3631e0c3fb1d42838d9b052c2f024, type: 3}
+  - {fileID: 387495990039210770, guid: e0ded67e01e9d0644b5c6788b8b6d719, type: 3}
+  - {fileID: 3990834468159128567, guid: 639b37eaba1cb5a45b4eb24fbcfc423a, type: 3}
+  - {fileID: 663258124024911492, guid: 84dd03637c091ab44a4f525e53c96056, type: 3}
+  repairHammer: {fileID: 4067772187878518325, guid: ab0ac767014ba3d4797074cecd30a966, type: 3}
+  repairKitPrefabs:
+  - {fileID: 3204648382851734779, guid: 04001f97205070a4ba1a67e32301c72e, type: 3}
+  - {fileID: 3870433456887996884, guid: e25ce6a1b7765c84e8f7b4a7b82f5c0a, type: 3}
+  - {fileID: 6581205177748729058, guid: faf0e6ee37be8a846ab1311bea5bf488, type: 3}
+  - {fileID: 7971906889373592013, guid: 458a2063a176e1040ab335f2f4aff8f0, type: 3}
+  - {fileID: 6318623970473058589, guid: df4418f2c6d1eb14382c0499f2d9b637, type: 3}
+  craftingIcons:
+  - {fileID: 2800000, guid: 7e018293b763553d89146bcf6771fde9, type: 3}
+  - {fileID: 2800000, guid: b084718ea6935eb48040a38289f7cfc4, type: 3}
+  - {fileID: 2800000, guid: 1305a9235df55f37ba6065e955fae2e5, type: 3}
+  - {fileID: 2800000, guid: 3aa2b925209258f38589d27cb16e50b0, type: 3}
+  - {fileID: 2800000, guid: da2a73224c0e5fdea0d6c0c6dd5bf9e5, type: 3}
+  - {fileID: 2800000, guid: 1097d23d71f75f279b5831b27afeaa37, type: 3}
+  - {fileID: 2800000, guid: 777c2887e6cd5930828c845ad5680e90, type: 3}
+  - {fileID: 2800000, guid: 15b3d3327bf8553e8d237d0c4ce12dcb, type: 3}

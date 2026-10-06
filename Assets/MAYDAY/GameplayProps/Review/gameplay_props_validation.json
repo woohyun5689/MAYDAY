@@ -1,0 +1,592 @@
+{
+    "generatedAtUtc": "2026-10-06T05:46:58.4882252Z",
+    "unityVersion": "6000.3.15f1",
+    "galleryScene": "Assets/MAYDAY/GameplayProps/Scenes/MAYDAY_GameplayProps_Review.unity",
+    "scope": "Standalone prop library only; no gameplay scene replacement or WorldItem attachment.",
+    "expectedCount": 14,
+    "manifestCount": 14,
+    "prefabCount": 14,
+    "sizeToleranceM": 0.014999999664723874,
+    "passed": true,
+    "errors": [],
+    "assets": [
+        {
+            "name": "ElectricalKit",
+            "title": "전기 수리 키트",
+            "kind": "",
+            "purpose": "inventory_kit",
+            "model": "Assets/MAYDAY/GameplayProps/Models/MAYDAY_ElectricalKit.fbx",
+            "prefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_ElectricalKit.prefab",
+            "modelSha256": "3471826932eb7a07a09dd03b93eacbfc1af0d364f1fef5c902339b4148e12927",
+            "manifestSha256": "14bf01fbb6f50298032a039c41472e97d416302a5e433b092ecd5ad2d4baea4b",
+            "system": 2,
+            "sourceTriangles": 5392,
+            "importedTriangles": 5392,
+            "meshCount": 1,
+            "colliderCount": 0,
+            "worldItemCount": 0,
+            "expectedSize": [
+                0.47999998927116396,
+                0.3523421585559845,
+                0.32199999690055849
+            ],
+            "actualSize": [
+                0.47999998927116396,
+                0.3523421883583069,
+                0.32200002670288088
+            ],
+            "boundsMin": [
+                -0.23999999463558198,
+                -1.4901161193847657e-8,
+                -0.15399998426437379
+            ],
+            "boundsMax": [
+                0.23999999463558198,
+                0.3523421883583069,
+                0.16800004243850709
+            ],
+            "hammerContact": [],
+            "maximumSizeErrorM": 2.9802322387695315e-8,
+            "hammerContactErrorM": 0.0,
+            "passed": true,
+            "errors": []
+        },
+        {
+            "name": "ElectronicsParts",
+            "title": "전자 부품",
+            "kind": "Electronics",
+            "purpose": "pickup",
+            "model": "Assets/MAYDAY/GameplayProps/Models/MAYDAY_ElectronicsParts.fbx",
+            "prefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_ElectronicsParts.prefab",
+            "modelSha256": "699d8537059730717300da5883e71fabe9f81e88f01d7c81aa8b6cfddeeb31e8",
+            "manifestSha256": "1653ede00af056f39024f50685a48b7568e42efd20cb6c2723b18e63723c9c28",
+            "system": -1,
+            "sourceTriangles": 6956,
+            "importedTriangles": 6956,
+            "meshCount": 1,
+            "colliderCount": 1,
+            "worldItemCount": 0,
+            "expectedSize": [
+                0.6119999885559082,
+                0.46549999713897707,
+                0.4950000047683716
+            ],
+            "actualSize": [
+                0.6119999885559082,
+                0.46550002694129946,
+                0.4950000047683716
+            ],
+            "boundsMin": [
+                -0.3059999942779541,
+                0.00499996542930603,
+                -0.24150000512599946
+            ],
+            "boundsMax": [
+                0.3059999942779541,
+                0.47049999237060549,
+                0.25349998474121096
+            ],
+            "hammerContact": [],
+            "maximumSizeErrorM": 2.9802322387695315e-8,
+            "hammerContactErrorM": 0.0,
+            "passed": true,
+            "errors": []
+        },
+        {
+            "name": "EngineKit",
+            "title": "엔진 수리 키트",
+            "kind": "",
+            "purpose": "inventory_kit",
+            "model": "Assets/MAYDAY/GameplayProps/Models/MAYDAY_EngineKit.fbx",
+            "prefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_EngineKit.prefab",
+            "modelSha256": "e9b3b929ae77429413ca011d7152e27bc64ec0a0cc52b7fb23953b3d76f83e59",
+            "manifestSha256": "5fa24fb1a63a1e95a1ccc134be7682cd4b8a66b91ace9277dc009110da0f6e41",
+            "system": 0,
+            "sourceTriangles": 5452,
+            "importedTriangles": 5452,
+            "meshCount": 1,
+            "colliderCount": 0,
+            "worldItemCount": 0,
+            "expectedSize": [
+                0.47999998927116396,
+                0.3523421585559845,
+                0.32199999690055849
+            ],
+            "actualSize": [
+                0.47999998927116396,
+                0.3523421883583069,
+                0.32200002670288088
+            ],
+            "boundsMin": [
+                -0.23999999463558198,
+                -1.4901161193847657e-8,
+                -0.15399998426437379
+            ],
+            "boundsMax": [
+                0.23999999463558198,
+                0.3523421883583069,
+                0.16800004243850709
+            ],
+            "hammerContact": [],
+            "maximumSizeErrorM": 2.9802322387695315e-8,
+            "hammerContactErrorM": 0.0,
+            "passed": true,
+            "errors": []
+        },
+        {
+            "name": "Extinguisher",
+            "title": "소화기",
+            "kind": "Extinguisher",
+            "purpose": "pickup",
+            "model": "Assets/MAYDAY/GameplayProps/Models/MAYDAY_Extinguisher.fbx",
+            "prefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_Extinguisher.prefab",
+            "modelSha256": "014a33948ccd5bc0f8ae2ebe3e87f74d04e2befaf380849a2c5995d8f766c551",
+            "manifestSha256": "faacca4a950a51ab6db2b60a1df6d2501c4f4e4ad5f955a41a2122f7d1306dfe",
+            "system": -1,
+            "sourceTriangles": 4276,
+            "importedTriangles": 4276,
+            "meshCount": 1,
+            "colliderCount": 1,
+            "worldItemCount": 0,
+            "expectedSize": [
+                0.28204530477523806,
+                0.6460064053535461,
+                0.22699999809265138
+            ],
+            "actualSize": [
+                0.28204530477523806,
+                0.6460064053535461,
+                0.22700005769729615
+            ],
+            "boundsMin": [
+                -0.11200001090765,
+                0.0,
+                -0.1119999960064888
+            ],
+            "boundsMax": [
+                0.17004528641700746,
+                0.6460064053535461,
+                0.11500006169080734
+            ],
+            "hammerContact": [],
+            "maximumSizeErrorM": 5.960464477539063e-8,
+            "hammerContactErrorM": 0.0,
+            "passed": true,
+            "errors": []
+        },
+        {
+            "name": "FlareLauncher",
+            "title": "비상 신호탄 발사기",
+            "kind": "FlareGun",
+            "purpose": "pickup",
+            "model": "Assets/MAYDAY/GameplayProps/Models/MAYDAY_FlareLauncher.fbx",
+            "prefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_FlareLauncher.prefab",
+            "modelSha256": "9f9207ac9c8cf6dd4b89c09e5053e9e99982325e23452bc09e085dd482fe7195",
+            "manifestSha256": "24204f05c73ea39853258a7a2af3852a3733a2694fc692f7bd84c7ce5a5e485c",
+            "system": -1,
+            "sourceTriangles": 2752,
+            "importedTriangles": 2752,
+            "meshCount": 1,
+            "colliderCount": 1,
+            "worldItemCount": 0,
+            "expectedSize": [
+                0.15399999916553498,
+                0.4244728684425354,
+                0.5185621976852417
+            ],
+            "actualSize": [
+                0.15400001406669618,
+                0.4244729280471802,
+                0.5185621380805969
+            ],
+            "boundsMin": [
+                -0.07700000703334809,
+                0.005527094006538391,
+                -0.2254999279975891
+            ],
+            "boundsMax": [
+                0.07700000703334809,
+                0.4300000071525574,
+                0.2930622100830078
+            ],
+            "hammerContact": [],
+            "maximumSizeErrorM": 5.960464477539063e-8,
+            "hammerContactErrorM": 0.0,
+            "passed": true,
+            "errors": []
+        },
+        {
+            "name": "FuelCan",
+            "title": "연료통",
+            "kind": "Fuel",
+            "purpose": "pickup",
+            "model": "Assets/MAYDAY/GameplayProps/Models/MAYDAY_FuelCan.fbx",
+            "prefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_FuelCan.prefab",
+            "modelSha256": "670b6a424bb501e5f9d39186dd7cba5b9eaf3fca9e1b147c05f4789c764f6b21",
+            "manifestSha256": "771ab31f5173b61578e376c1624cc7bb8a8639d177006920a4b1ad4564c568cb",
+            "system": -1,
+            "sourceTriangles": 2964,
+            "importedTriangles": 2964,
+            "meshCount": 1,
+            "colliderCount": 1,
+            "worldItemCount": 0,
+            "expectedSize": [
+                0.45500001311302187,
+                0.6903046369552612,
+                0.28550001978874209
+            ],
+            "actualSize": [
+                0.45500001311302187,
+                0.690304696559906,
+                0.28550007939338686
+            ],
+            "boundsMin": [
+                -0.22750000655651093,
+                -2.9802322387695315e-8,
+                -0.13950000703334809
+            ],
+            "boundsMax": [
+                0.22750000655651093,
+                0.6903046369552612,
+                0.14600007236003877
+            ],
+            "hammerContact": [],
+            "maximumSizeErrorM": 5.960464477539063e-8,
+            "hammerContactErrorM": 0.0,
+            "passed": true,
+            "errors": []
+        },
+        {
+            "name": "FuelKit",
+            "title": "연료 수리 키트",
+            "kind": "",
+            "purpose": "inventory_kit",
+            "model": "Assets/MAYDAY/GameplayProps/Models/MAYDAY_FuelKit.fbx",
+            "prefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_FuelKit.prefab",
+            "modelSha256": "256397a067c3c410dbdcced5ff7bd91a021e8f996d7769d4d2b65bb87935f4db",
+            "manifestSha256": "fa0ed0374a8f7e3a88b47b6f12f7243cecb151519ac79f13ccf4277e0918131e",
+            "system": 1,
+            "sourceTriangles": 6160,
+            "importedTriangles": 6160,
+            "meshCount": 1,
+            "colliderCount": 0,
+            "worldItemCount": 0,
+            "expectedSize": [
+                0.47999998927116396,
+                0.3523421585559845,
+                0.32199999690055849
+            ],
+            "actualSize": [
+                0.47999998927116396,
+                0.3523421883583069,
+                0.32200002670288088
+            ],
+            "boundsMin": [
+                -0.23999999463558198,
+                -1.4901161193847657e-8,
+                -0.15399998426437379
+            ],
+            "boundsMax": [
+                0.23999999463558198,
+                0.3523421883583069,
+                0.16800004243850709
+            ],
+            "hammerContact": [],
+            "maximumSizeErrorM": 2.9802322387695315e-8,
+            "hammerContactErrorM": 0.0,
+            "passed": true,
+            "errors": []
+        },
+        {
+            "name": "HullKit",
+            "title": "동체 수리 키트",
+            "kind": "",
+            "purpose": "inventory_kit",
+            "model": "Assets/MAYDAY/GameplayProps/Models/MAYDAY_HullKit.fbx",
+            "prefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_HullKit.prefab",
+            "modelSha256": "6acc993d8561e9697c3a4e9da277b5c967b7cdce96bad3ff6ec894481307be3a",
+            "manifestSha256": "0b68c7a1e11efc9f75426d81c1cd56d74389ac0f16f70198d294a2680b321e4f",
+            "system": 4,
+            "sourceTriangles": 6324,
+            "importedTriangles": 6324,
+            "meshCount": 1,
+            "colliderCount": 0,
+            "worldItemCount": 0,
+            "expectedSize": [
+                0.47999998927116396,
+                0.3523421585559845,
+                0.32199999690055849
+            ],
+            "actualSize": [
+                0.47999998927116396,
+                0.3523421883583069,
+                0.32200002670288088
+            ],
+            "boundsMin": [
+                -0.23999999463558198,
+                -1.4901161193847657e-8,
+                -0.15399998426437379
+            ],
+            "boundsMax": [
+                0.23999999463558198,
+                0.3523421883583069,
+                0.16800004243850709
+            ],
+            "hammerContact": [],
+            "maximumSizeErrorM": 2.9802322387695315e-8,
+            "hammerContactErrorM": 0.0,
+            "passed": true,
+            "errors": []
+        },
+        {
+            "name": "MetalParts",
+            "title": "금속 부품",
+            "kind": "Metal",
+            "purpose": "pickup",
+            "model": "Assets/MAYDAY/GameplayProps/Models/MAYDAY_MetalParts.fbx",
+            "prefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_MetalParts.prefab",
+            "modelSha256": "6a470d5fcc5d5ac7155b4149374cc346bddbed8562bbe1d602e9eb7e4b7a2afb",
+            "manifestSha256": "446b4f35be2df4c8ab2d98223a3ec53172317b9f68b822664aff2ee84915be36",
+            "system": -1,
+            "sourceTriangles": 3644,
+            "importedTriangles": 3644,
+            "meshCount": 1,
+            "colliderCount": 1,
+            "worldItemCount": 0,
+            "expectedSize": [
+                0.6119999885559082,
+                0.4455000162124634,
+                0.4950000047683716
+            ],
+            "actualSize": [
+                0.6119999885559082,
+                0.44550004601478579,
+                0.4950000047683716
+            ],
+            "boundsMin": [
+                -0.3059999942779541,
+                0.00499996542930603,
+                -0.24149997532367707
+            ],
+            "boundsMax": [
+                0.3059999942779541,
+                0.4505000114440918,
+                0.2535000443458557
+            ],
+            "hammerContact": [],
+            "maximumSizeErrorM": 2.9802322387695315e-8,
+            "hammerContactErrorM": 0.0,
+            "passed": true,
+            "errors": []
+        },
+        {
+            "name": "NavigationKit",
+            "title": "항법 수리 키트",
+            "kind": "",
+            "purpose": "inventory_kit",
+            "model": "Assets/MAYDAY/GameplayProps/Models/MAYDAY_NavigationKit.fbx",
+            "prefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_NavigationKit.prefab",
+            "modelSha256": "d9dd10cf0e9849f27e419b817db71b38b299bca7fd8ff04c6f9101ec71fedfc6",
+            "manifestSha256": "8676ec24a4e6a56eefc072092cd58db44ebd61dfc9fc14df1f5ed7be1c3ea266",
+            "system": 3,
+            "sourceTriangles": 6684,
+            "importedTriangles": 6684,
+            "meshCount": 1,
+            "colliderCount": 0,
+            "worldItemCount": 0,
+            "expectedSize": [
+                0.47999998927116396,
+                0.3523421585559845,
+                0.32199999690055849
+            ],
+            "actualSize": [
+                0.47999998927116396,
+                0.3523421883583069,
+                0.32200002670288088
+            ],
+            "boundsMin": [
+                -0.23999999463558198,
+                -1.4901161193847657e-8,
+                -0.15399998426437379
+            ],
+            "boundsMax": [
+                0.23999999463558198,
+                0.3523421883583069,
+                0.16800004243850709
+            ],
+            "hammerContact": [],
+            "maximumSizeErrorM": 2.9802322387695315e-8,
+            "hammerContactErrorM": 0.0,
+            "passed": true,
+            "errors": []
+        },
+        {
+            "name": "Ration",
+            "title": "비상 식량 상자",
+            "kind": "Ration",
+            "purpose": "pickup",
+            "model": "Assets/MAYDAY/GameplayProps/Models/MAYDAY_Ration.fbx",
+            "prefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_Ration.prefab",
+            "modelSha256": "975cee7c9ab433259f6384e9e0c34956a22d7a6706b06c12e5af0063203ce723",
+            "manifestSha256": "bd9f7d3801fe95a9ee3cdaa80e7d3df0abf001d4eff844e08eea4a0fcef22fed",
+            "system": -1,
+            "sourceTriangles": 2804,
+            "importedTriangles": 2804,
+            "meshCount": 1,
+            "colliderCount": 1,
+            "worldItemCount": 0,
+            "expectedSize": [
+                0.6000000238418579,
+                0.49000000953674319,
+                0.5130000114440918
+            ],
+            "actualSize": [
+                0.6000000238418579,
+                0.49000006914138796,
+                0.5130000114440918
+            ],
+            "boundsMin": [
+                -0.30000001192092898,
+                -4.470348358154297e-8,
+                -0.25499996542930605
+            ],
+            "boundsMax": [
+                0.30000001192092898,
+                0.49000000953674319,
+                0.25800004601478579
+            ],
+            "hammerContact": [],
+            "maximumSizeErrorM": 5.960464477539063e-8,
+            "hammerContactErrorM": 0.0,
+            "passed": true,
+            "errors": []
+        },
+        {
+            "name": "RepairHammer",
+            "title": "수리 망치",
+            "kind": "",
+            "purpose": "repair_tool",
+            "model": "Assets/MAYDAY/GameplayProps/Models/MAYDAY_RepairHammer.fbx",
+            "prefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_RepairHammer.prefab",
+            "modelSha256": "8fb49bcdcf75e5acb61183f8ddf55d1def96e6405a665e60fa9bf26d8310670f",
+            "manifestSha256": "70469934b0e71f1e9291a75cf4a3067659c52620cfee89eb2ae31cb64f406a59",
+            "system": -1,
+            "sourceTriangles": 1420,
+            "importedTriangles": 1420,
+            "meshCount": 1,
+            "colliderCount": 0,
+            "worldItemCount": 0,
+            "expectedSize": [
+                0.12300000339746475,
+                0.4815000295639038,
+                0.3500000238418579
+            ],
+            "actualSize": [
+                0.12300000339746475,
+                0.4815000295639038,
+                0.3500000536441803
+            ],
+            "boundsMin": [
+                -0.061500001698732379,
+                -0.11950001865625382,
+                -0.19500002264976502
+            ],
+            "boundsMax": [
+                0.061500001698732379,
+                0.3620000183582306,
+                0.15500003099441529
+            ],
+            "hammerContact": [
+                0.0,
+                0.2999999523162842,
+                0.15500003099441529
+            ],
+            "maximumSizeErrorM": 2.9802322387695315e-8,
+            "hammerContactErrorM": 6.664001972467304e-8,
+            "passed": true,
+            "errors": []
+        },
+        {
+            "name": "Sealant",
+            "title": "밀봉재",
+            "kind": "Sealant",
+            "purpose": "pickup",
+            "model": "Assets/MAYDAY/GameplayProps/Models/MAYDAY_Sealant.fbx",
+            "prefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_Sealant.prefab",
+            "modelSha256": "ea4f76c629348940f6a8cd2bded353c788b5ec80130fc59bcbcd1f02950851ad",
+            "manifestSha256": "0a852f0e5ba5215e00f118c7bcf14420d788e77e1adfb4f57360face9adecfd1",
+            "system": -1,
+            "sourceTriangles": 5876,
+            "importedTriangles": 5876,
+            "meshCount": 1,
+            "colliderCount": 1,
+            "worldItemCount": 0,
+            "expectedSize": [
+                0.6119999885559082,
+                0.46149998903274538,
+                0.4950000047683716
+            ],
+            "actualSize": [
+                0.6119999885559082,
+                0.46150001883506777,
+                0.4950000047683716
+            ],
+            "boundsMin": [
+                -0.3059999942779541,
+                0.00499996542930603,
+                -0.24150000512599946
+            ],
+            "boundsMax": [
+                0.3059999942779541,
+                0.4664999842643738,
+                0.25349998474121096
+            ],
+            "hammerContact": [],
+            "maximumSizeErrorM": 2.9802322387695315e-8,
+            "hammerContactErrorM": 0.0,
+            "passed": true,
+            "errors": []
+        },
+        {
+            "name": "WaterBottle",
+            "title": "물병",
+            "kind": "Water",
+            "purpose": "pickup",
+            "model": "Assets/MAYDAY/GameplayProps/Models/MAYDAY_WaterBottle.fbx",
+            "prefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_WaterBottle.prefab",
+            "modelSha256": "9ea3deb28d15c197a2e344e66074a3956da98869b75817bf2eb672c9431d57e6",
+            "manifestSha256": "4d258887dcbca7c35e327da2e115d6a2457bb527d65f8dc836f13187f2a11bfd",
+            "system": -1,
+            "sourceTriangles": 3508,
+            "importedTriangles": 3508,
+            "meshCount": 1,
+            "colliderCount": 1,
+            "worldItemCount": 0,
+            "expectedSize": [
+                0.20000000298023225,
+                0.5,
+                0.20350000262260438
+            ],
+            "actualSize": [
+                0.20000000298023225,
+                0.5,
+                0.20350004732608796
+            ],
+            "boundsMin": [
+                -0.10000000149011612,
+                0.0,
+                -0.09999998658895493
+            ],
+            "boundsMax": [
+                0.10000000149011612,
+                0.5,
+                0.10350006073713303
+            ],
+            "hammerContact": [],
+            "maximumSizeErrorM": 4.470348358154297e-8,
+            "hammerContactErrorM": 0.0,
+            "passed": true,
+            "errors": []
+        }
+    ]
+}

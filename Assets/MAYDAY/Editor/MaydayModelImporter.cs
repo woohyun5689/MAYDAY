@@ -32,7 +32,9 @@ namespace Mayday.Editor
             importer.materialImportMode = ModelImporterMaterialImportMode.ImportStandard;
             importer.materialLocation = ModelImporterMaterialLocation.InPrefab;
             importer.optimizeGameObjects = false;
-            importer.isReadable = !prop && manifest != null && !manifest.IsPlane;
+            // Character skinning and the plane's aperture postprocessor both need
+            // writable mesh data. Keep the imported mesh identity for prefab links.
+            importer.isReadable = !prop && manifest != null;
             importer.importAnimation = !prop;
             importer.animationType = prop ? ModelImporterAnimationType.None : ModelImporterAnimationType.Generic;
             importer.avatarSetup = prop ? ModelImporterAvatarSetup.NoAvatar : ModelImporterAvatarSetup.CreateFromThisModel;

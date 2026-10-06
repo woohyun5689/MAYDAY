@@ -1,0 +1,1841 @@
+{
+    "completedUtc": "2026-10-06T06:37:41.0290040Z",
+    "scene": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+    "library": "Assets/MAYDAY/GameplayProps/Resources/MAYDAY/GameplayProps.asset",
+    "passed": true,
+    "sceneWasDirty": false,
+    "sceneSaved": true,
+    "worldItemCount": 96,
+    "connectedWorldItems": 94,
+    "skippedLegacyWorldItems": 2,
+    "legacyPrefabsUpdated": 16,
+    "worldItems": [
+        {
+            "id": "I01-supply-0",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Metal",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_MetalParts.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.6719995141029358,
+                "y": 0.5055003762245178,
+                "z": 0.555002748966217
+            }
+        },
+        {
+            "id": "I01-supply-1",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Metal",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_MetalParts.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.6719995141029358,
+                "y": 0.5055003762245178,
+                "z": 0.555002748966217
+            }
+        },
+        {
+            "id": "I01-supply-2",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Electronics",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_ElectronicsParts.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.6719995141029358,
+                "y": 0.5254998803138733,
+                "z": 0.555002748966217
+            }
+        },
+        {
+            "id": "I01-supply-3",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Sealant",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_Sealant.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.6719995141029358,
+                "y": 0.5215001702308655,
+                "z": 0.555002748966217
+            }
+        },
+        {
+            "id": "I01-supply-4",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Fuel",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_FuelCan.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.5150018334388733,
+                "y": 0.7503047585487366,
+                "z": 0.3455072045326233
+            }
+        },
+        {
+            "id": "I01-supply-5",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Fuel",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_FuelCan.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.5150018334388733,
+                "y": 0.7503047585487366,
+                "z": 0.3455072045326233
+            }
+        },
+        {
+            "id": "I01-supply-6",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Fuel",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_FuelCan.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.5150018334388733,
+                "y": 0.7503047585487366,
+                "z": 0.3455072045326233
+            }
+        },
+        {
+            "id": "I01-supply-7",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Ration",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_Ration.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.6600061058998108,
+                "y": 0.5499997735023499,
+                "z": 0.5730004906654358
+            }
+        },
+        {
+            "id": "I01-supply-8",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Water",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_WaterBottle.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.2599969506263733,
+                "y": 0.5600000023841858,
+                "z": 0.26349884271621706
+            }
+        },
+        {
+            "id": "I01-supply-9",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "FlareGun",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_FlareLauncher.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.21399933099746705,
+                "y": 0.4844728112220764,
+                "z": 0.578562319278717
+            }
+        },
+        {
+            "id": "tutorial-metal",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Metal",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_MetalParts.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.6719995141029358,
+                "y": 0.5055003762245178,
+                "z": 0.555002748966217
+            }
+        },
+        {
+            "id": "tutorial-fuel",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Fuel",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_FuelCan.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.5149999260902405,
+                "y": 0.7503047585487366,
+                "z": 0.3455072045326233
+            }
+        },
+        {
+            "id": "I02-supply-0",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Metal",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_MetalParts.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.6719995141029358,
+                "y": 0.5055003762245178,
+                "z": 0.5549951195716858
+            }
+        },
+        {
+            "id": "I02-supply-1",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Metal",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_MetalParts.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.6719995141029358,
+                "y": 0.5055003762245178,
+                "z": 0.5549951195716858
+            }
+        },
+        {
+            "id": "I02-supply-2",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Electronics",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_ElectronicsParts.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.6719995141029358,
+                "y": 0.5254998803138733,
+                "z": 0.5549951195716858
+            }
+        },
+        {
+            "id": "I02-supply-3",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Sealant",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_Sealant.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.6719995141029358,
+                "y": 0.5215001702308655,
+                "z": 0.5549951195716858
+            }
+        },
+        {
+            "id": "I02-supply-4",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Fuel",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_FuelCan.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.5150018334388733,
+                "y": 0.7503047585487366,
+                "z": 0.3455224633216858
+            }
+        },
+        {
+            "id": "I02-supply-5",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Fuel",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_FuelCan.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.5150018334388733,
+                "y": 0.7503047585487366,
+                "z": 0.3455224633216858
+            }
+        },
+        {
+            "id": "I02-supply-6",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Fuel",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_FuelCan.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.5150018334388733,
+                "y": 0.7503047585487366,
+                "z": 0.3455224633216858
+            }
+        },
+        {
+            "id": "I02-supply-7",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Ration",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_Ration.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.6600061058998108,
+                "y": 0.5499997735023499,
+                "z": 0.5730615258216858
+            }
+        },
+        {
+            "id": "I02-supply-8",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Water",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_WaterBottle.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.2599969506263733,
+                "y": 0.5600000023841858,
+                "z": 0.2634912133216858
+            }
+        },
+        {
+            "id": "I02-supply-9",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "FlareGun",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_FlareLauncher.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.21399933099746705,
+                "y": 0.4844728112220764,
+                "z": 0.5785546898841858
+            }
+        },
+        {
+            "id": "I03-supply-0",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Metal",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_MetalParts.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.6720605492591858,
+                "y": 0.5055003762245178,
+                "z": 0.5549951195716858
+            }
+        },
+        {
+            "id": "I03-supply-1",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Metal",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_MetalParts.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.6719384789466858,
+                "y": 0.5055003762245178,
+                "z": 0.5549951195716858
+            }
+        },
+        {
+            "id": "I03-supply-2",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Electronics",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_ElectronicsParts.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.6720605492591858,
+                "y": 0.5254998803138733,
+                "z": 0.5549951195716858
+            }
+        },
+        {
+            "id": "I03-supply-3",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Sealant",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_Sealant.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.6720605492591858,
+                "y": 0.5215001702308655,
+                "z": 0.5549951195716858
+            }
+        },
+        {
+            "id": "I03-supply-4",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Fuel",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_FuelCan.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.5149560570716858,
+                "y": 0.7503047585487366,
+                "z": 0.3455224633216858
+            }
+        },
+        {
+            "id": "I03-supply-5",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Fuel",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_FuelCan.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.5150781273841858,
+                "y": 0.7503047585487366,
+                "z": 0.3455224633216858
+            }
+        },
+        {
+            "id": "I03-supply-6",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Fuel",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_FuelCan.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.5149560570716858,
+                "y": 0.7503047585487366,
+                "z": 0.3455224633216858
+            }
+        },
+        {
+            "id": "I03-supply-7",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Ration",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_Ration.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.6599755883216858,
+                "y": 0.5499997735023499,
+                "z": 0.5730615258216858
+            }
+        },
+        {
+            "id": "I03-supply-8",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Water",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_WaterBottle.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.2599511742591858,
+                "y": 0.5600000023841858,
+                "z": 0.2634912133216858
+            }
+        },
+        {
+            "id": "I03-supply-9",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "FlareGun",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_FlareLauncher.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.2139306664466858,
+                "y": 0.4844728112220764,
+                "z": 0.5785546898841858
+            }
+        },
+        {
+            "id": "I04-supply-0",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Metal",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_MetalParts.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.6720605492591858,
+                "y": 0.5055003762245178,
+                "z": 0.5551171898841858
+            }
+        },
+        {
+            "id": "I04-supply-1",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Metal",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_MetalParts.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.6719995141029358,
+                "y": 0.5055003762245178,
+                "z": 0.5551171898841858
+            }
+        },
+        {
+            "id": "I04-supply-2",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Electronics",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_ElectronicsParts.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.6719995141029358,
+                "y": 0.5254998803138733,
+                "z": 0.5551171898841858
+            }
+        },
+        {
+            "id": "I04-supply-3",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Sealant",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_Sealant.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.6719995141029358,
+                "y": 0.5215001702308655,
+                "z": 0.5551171898841858
+            }
+        },
+        {
+            "id": "I04-supply-4",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Fuel",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_FuelCan.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.5150170922279358,
+                "y": 0.7503047585487366,
+                "z": 0.3456445336341858
+            }
+        },
+        {
+            "id": "I04-supply-5",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Fuel",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_FuelCan.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.5149560570716858,
+                "y": 0.7503047585487366,
+                "z": 0.3456445336341858
+            }
+        },
+        {
+            "id": "I04-supply-6",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Fuel",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_FuelCan.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.5150170922279358,
+                "y": 0.7503047585487366,
+                "z": 0.3456445336341858
+            }
+        },
+        {
+            "id": "I04-supply-7",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Ration",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_Ration.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.6600366234779358,
+                "y": 0.5499997735023499,
+                "z": 0.5726953148841858
+            }
+        },
+        {
+            "id": "I04-supply-8",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Water",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_WaterBottle.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.2600122094154358,
+                "y": 0.5600000023841858,
+                "z": 0.2636132836341858
+            }
+        },
+        {
+            "id": "I04-supply-9",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "FlareGun",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_FlareLauncher.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.2139917016029358,
+                "y": 0.4844728112220764,
+                "z": 0.5785546898841858
+            }
+        },
+        {
+            "id": "I05-supply-0",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Metal",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_MetalParts.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.6720605492591858,
+                "y": 0.5055003762245178,
+                "z": 0.5549951195716858
+            }
+        },
+        {
+            "id": "I05-supply-1",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Metal",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_MetalParts.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.6719384789466858,
+                "y": 0.5055003762245178,
+                "z": 0.5549951195716858
+            }
+        },
+        {
+            "id": "I05-supply-2",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Electronics",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_ElectronicsParts.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.6720605492591858,
+                "y": 0.5254998803138733,
+                "z": 0.5549951195716858
+            }
+        },
+        {
+            "id": "I05-supply-3",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Sealant",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_Sealant.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.6720605492591858,
+                "y": 0.5215001702308655,
+                "z": 0.5549951195716858
+            }
+        },
+        {
+            "id": "I05-supply-4",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Fuel",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_FuelCan.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.5149560570716858,
+                "y": 0.7503047585487366,
+                "z": 0.3455224633216858
+            }
+        },
+        {
+            "id": "I05-supply-5",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Fuel",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_FuelCan.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.5150781273841858,
+                "y": 0.7503047585487366,
+                "z": 0.3455224633216858
+            }
+        },
+        {
+            "id": "I05-supply-6",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Fuel",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_FuelCan.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.5149560570716858,
+                "y": 0.7503047585487366,
+                "z": 0.3455224633216858
+            }
+        },
+        {
+            "id": "I05-supply-7",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Ration",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_Ration.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.6599755883216858,
+                "y": 0.5499997735023499,
+                "z": 0.5730004906654358
+            }
+        },
+        {
+            "id": "I05-supply-8",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Water",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_WaterBottle.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.2599511742591858,
+                "y": 0.5600000023841858,
+                "z": 0.2634912133216858
+            }
+        },
+        {
+            "id": "I05-supply-9",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "FlareGun",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_FlareLauncher.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.2139306664466858,
+                "y": 0.4844728112220764,
+                "z": 0.5786157250404358
+            }
+        },
+        {
+            "id": "I06-supply-0",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Metal",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_MetalParts.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.6720605492591858,
+                "y": 0.5055003762245178,
+                "z": 0.5548730492591858
+            }
+        },
+        {
+            "id": "I06-supply-1",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Metal",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_MetalParts.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.6719384789466858,
+                "y": 0.5055003762245178,
+                "z": 0.5548730492591858
+            }
+        },
+        {
+            "id": "I06-supply-2",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Electronics",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_ElectronicsParts.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.6720605492591858,
+                "y": 0.5254998803138733,
+                "z": 0.5548730492591858
+            }
+        },
+        {
+            "id": "I06-supply-3",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Sealant",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_Sealant.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.6720605492591858,
+                "y": 0.5215001702308655,
+                "z": 0.5548730492591858
+            }
+        },
+        {
+            "id": "I06-supply-4",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Fuel",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_FuelCan.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.5149560570716858,
+                "y": 0.7503047585487366,
+                "z": 0.3454003930091858
+            }
+        },
+        {
+            "id": "I06-supply-5",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Fuel",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_FuelCan.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.5150781273841858,
+                "y": 0.7503047585487366,
+                "z": 0.3454003930091858
+            }
+        },
+        {
+            "id": "I06-supply-6",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Fuel",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_FuelCan.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.5149560570716858,
+                "y": 0.7503047585487366,
+                "z": 0.3454003930091858
+            }
+        },
+        {
+            "id": "I06-supply-7",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Ration",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_Ration.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.6599755883216858,
+                "y": 0.5499997735023499,
+                "z": 0.5729394555091858
+            }
+        },
+        {
+            "id": "I06-supply-8",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Water",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_WaterBottle.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.2599511742591858,
+                "y": 0.5600000023841858,
+                "z": 0.2636132836341858
+            }
+        },
+        {
+            "id": "I06-supply-9",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "FlareGun",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_FlareLauncher.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.2139306664466858,
+                "y": 0.4844728112220764,
+                "z": 0.5785546898841858
+            }
+        },
+        {
+            "id": "I07-supply-0",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Metal",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_MetalParts.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.6718164086341858,
+                "y": 0.5055003762245178,
+                "z": 0.5548730492591858
+            }
+        },
+        {
+            "id": "I07-supply-1",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Metal",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_MetalParts.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.6720605492591858,
+                "y": 0.5055003762245178,
+                "z": 0.5548730492591858
+            }
+        },
+        {
+            "id": "I07-supply-2",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Electronics",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_ElectronicsParts.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.6720605492591858,
+                "y": 0.5254998803138733,
+                "z": 0.5548730492591858
+            }
+        },
+        {
+            "id": "I07-supply-3",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Sealant",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_Sealant.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.6720605492591858,
+                "y": 0.5215001702308655,
+                "z": 0.5548730492591858
+            }
+        },
+        {
+            "id": "I07-supply-4",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Fuel",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_FuelCan.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.5150781273841858,
+                "y": 0.7503047585487366,
+                "z": 0.3454003930091858
+            }
+        },
+        {
+            "id": "I07-supply-5",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Fuel",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_FuelCan.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.5150781273841858,
+                "y": 0.7503047585487366,
+                "z": 0.3454003930091858
+            }
+        },
+        {
+            "id": "I07-supply-6",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Fuel",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_FuelCan.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.5150781273841858,
+                "y": 0.7503047585487366,
+                "z": 0.3454003930091858
+            }
+        },
+        {
+            "id": "I07-supply-7",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Ration",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_Ration.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.6598535180091858,
+                "y": 0.5499997735023499,
+                "z": 0.5729394555091858
+            }
+        },
+        {
+            "id": "I07-supply-8",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Water",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_WaterBottle.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.2599511742591858,
+                "y": 0.5600000023841858,
+                "z": 0.2636132836341858
+            }
+        },
+        {
+            "id": "I07-supply-9",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "FlareGun",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_FlareLauncher.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.2140527367591858,
+                "y": 0.4844728112220764,
+                "z": 0.5785546898841858
+            }
+        },
+        {
+            "id": "I08-supply-0",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Metal",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_MetalParts.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.6718164086341858,
+                "y": 0.5055003762245178,
+                "z": 0.5548730492591858
+            }
+        },
+        {
+            "id": "I08-supply-1",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Metal",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_MetalParts.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.6720605492591858,
+                "y": 0.5055003762245178,
+                "z": 0.5548730492591858
+            }
+        },
+        {
+            "id": "I08-supply-2",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Electronics",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_ElectronicsParts.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.6720605492591858,
+                "y": 0.5254998803138733,
+                "z": 0.5548730492591858
+            }
+        },
+        {
+            "id": "I08-supply-3",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Sealant",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_Sealant.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.6720605492591858,
+                "y": 0.5215001702308655,
+                "z": 0.5548730492591858
+            }
+        },
+        {
+            "id": "I08-supply-4",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Fuel",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_FuelCan.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.5150781273841858,
+                "y": 0.7503047585487366,
+                "z": 0.3454003930091858
+            }
+        },
+        {
+            "id": "I08-supply-5",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Fuel",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_FuelCan.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.5150781273841858,
+                "y": 0.7503047585487366,
+                "z": 0.3454003930091858
+            }
+        },
+        {
+            "id": "I08-supply-6",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Fuel",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_FuelCan.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.5150781273841858,
+                "y": 0.7503047585487366,
+                "z": 0.3454003930091858
+            }
+        },
+        {
+            "id": "I08-supply-7",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Ration",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_Ration.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.6598535180091858,
+                "y": 0.5499997735023499,
+                "z": 0.5729394555091858
+            }
+        },
+        {
+            "id": "I08-supply-8",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Water",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_WaterBottle.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.2599511742591858,
+                "y": 0.5600000023841858,
+                "z": 0.2636132836341858
+            }
+        },
+        {
+            "id": "I08-supply-9",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "FlareGun",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_FlareLauncher.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.2140527367591858,
+                "y": 0.4844728112220764,
+                "z": 0.5785546898841858
+            }
+        },
+        {
+            "id": "I09-supply-0",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Metal",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_MetalParts.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.6720605492591858,
+                "y": 0.5055003762245178,
+                "z": 0.5551171898841858
+            }
+        },
+        {
+            "id": "I09-supply-1",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Metal",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_MetalParts.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.6719384789466858,
+                "y": 0.5055003762245178,
+                "z": 0.5551171898841858
+            }
+        },
+        {
+            "id": "I09-supply-2",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Electronics",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_ElectronicsParts.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.6720605492591858,
+                "y": 0.5254998803138733,
+                "z": 0.5551171898841858
+            }
+        },
+        {
+            "id": "I09-supply-3",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Sealant",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_Sealant.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.6720605492591858,
+                "y": 0.5215001702308655,
+                "z": 0.5551171898841858
+            }
+        },
+        {
+            "id": "I09-supply-4",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Fuel",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_FuelCan.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.5149560570716858,
+                "y": 0.7503047585487366,
+                "z": 0.3456445336341858
+            }
+        },
+        {
+            "id": "I09-supply-5",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Fuel",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_FuelCan.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.5150781273841858,
+                "y": 0.7503047585487366,
+                "z": 0.3456445336341858
+            }
+        },
+        {
+            "id": "I09-supply-6",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Fuel",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_FuelCan.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.5149560570716858,
+                "y": 0.7503047585487366,
+                "z": 0.3456445336341858
+            }
+        },
+        {
+            "id": "I09-supply-7",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Ration",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_Ration.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.6599755883216858,
+                "y": 0.5499997735023499,
+                "z": 0.5726953148841858
+            }
+        },
+        {
+            "id": "I09-supply-8",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Water",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_WaterBottle.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.2599511742591858,
+                "y": 0.5600000023841858,
+                "z": 0.2636132836341858
+            }
+        },
+        {
+            "id": "I09-supply-9",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "FlareGun",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_FlareLauncher.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.2139306664466858,
+                "y": 0.4844728112220764,
+                "z": 0.5785546898841858
+            }
+        },
+        {
+            "id": "tool-0",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Tool",
+            "visualPrefab": "",
+            "applied": false,
+            "legacyToolSkipped": true,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.6100000143051148,
+                "y": 0.6299999952316284,
+                "z": 0.5099999904632568
+            }
+        },
+        {
+            "id": "extinguisher-0",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Extinguisher",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_Extinguisher.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.34204530715942385,
+                "y": 0.7060065865516663,
+                "z": 0.28699737787246706
+            }
+        },
+        {
+            "id": "tool-1",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Tool",
+            "visualPrefab": "",
+            "applied": false,
+            "legacyToolSkipped": true,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.6100000143051148,
+                "y": 0.6299999952316284,
+                "z": 0.5099999904632568
+            }
+        },
+        {
+            "id": "extinguisher-1",
+            "context": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+            "kind": "Extinguisher",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_Extinguisher.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.34204524755477908,
+                "y": 0.7060065865516663,
+                "z": 0.28699737787246706
+            }
+        }
+    ],
+    "legacyPrefabs": [
+        {
+            "id": "I01-supply-2",
+            "context": "Assets/MaydayIslands/Prefabs/Electronics 2.prefab",
+            "kind": "Electronics",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_ElectronicsParts.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.6719995141029358,
+                "y": 0.5254998803138733,
+                "z": 0.555002748966217
+            }
+        },
+        {
+            "id": "I01-supply-2",
+            "context": "Assets/MaydayIslands/Prefabs/Electronics.prefab",
+            "kind": "Electronics",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_ElectronicsParts.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.6719995141029358,
+                "y": 0.5254998803138733,
+                "z": 0.555002748966217
+            }
+        },
+        {
+            "id": "extinguisher-0",
+            "context": "Assets/MaydayIslands/Prefabs/Extinguisher 2.prefab",
+            "kind": "Extinguisher",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_Extinguisher.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.34204530715942385,
+                "y": 0.7060063481330872,
+                "z": 0.28700023889541628
+            }
+        },
+        {
+            "id": "extinguisher-0",
+            "context": "Assets/MaydayIslands/Prefabs/Extinguisher.prefab",
+            "kind": "Extinguisher",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_Extinguisher.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.34204530715942385,
+                "y": 0.7060063481330872,
+                "z": 0.28700023889541628
+            }
+        },
+        {
+            "id": "I01-supply-9",
+            "context": "Assets/MaydayIslands/Prefabs/FlareGun 2.prefab",
+            "kind": "FlareGun",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_FlareLauncher.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.21399933099746705,
+                "y": 0.4844728112220764,
+                "z": 0.578562319278717
+            }
+        },
+        {
+            "id": "I01-supply-9",
+            "context": "Assets/MaydayIslands/Prefabs/FlareGun.prefab",
+            "kind": "FlareGun",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_FlareLauncher.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.21399933099746705,
+                "y": 0.4844728112220764,
+                "z": 0.578562319278717
+            }
+        },
+        {
+            "id": "I01-supply-4",
+            "context": "Assets/MaydayIslands/Prefabs/Fuel 2.prefab",
+            "kind": "Fuel",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_FuelCan.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.5150018334388733,
+                "y": 0.7503047585487366,
+                "z": 0.3455072045326233
+            }
+        },
+        {
+            "id": "I01-supply-4",
+            "context": "Assets/MaydayIslands/Prefabs/Fuel.prefab",
+            "kind": "Fuel",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_FuelCan.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.5150018334388733,
+                "y": 0.7503047585487366,
+                "z": 0.3455072045326233
+            }
+        },
+        {
+            "id": "I01-supply-0",
+            "context": "Assets/MaydayIslands/Prefabs/Metal 2.prefab",
+            "kind": "Metal",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_MetalParts.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.6719995141029358,
+                "y": 0.5055003762245178,
+                "z": 0.555002748966217
+            }
+        },
+        {
+            "id": "I01-supply-0",
+            "context": "Assets/MaydayIslands/Prefabs/Metal.prefab",
+            "kind": "Metal",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_MetalParts.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.6719995141029358,
+                "y": 0.5055003762245178,
+                "z": 0.555002748966217
+            }
+        },
+        {
+            "id": "I01-supply-7",
+            "context": "Assets/MaydayIslands/Prefabs/Ration 2.prefab",
+            "kind": "Ration",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_Ration.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.6600061058998108,
+                "y": 0.5499997735023499,
+                "z": 0.5730004906654358
+            }
+        },
+        {
+            "id": "I01-supply-7",
+            "context": "Assets/MaydayIslands/Prefabs/Ration.prefab",
+            "kind": "Ration",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_Ration.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.6600061058998108,
+                "y": 0.5499997735023499,
+                "z": 0.5730004906654358
+            }
+        },
+        {
+            "id": "I01-supply-3",
+            "context": "Assets/MaydayIslands/Prefabs/Sealant 2.prefab",
+            "kind": "Sealant",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_Sealant.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.6719995141029358,
+                "y": 0.5215001702308655,
+                "z": 0.555002748966217
+            }
+        },
+        {
+            "id": "I01-supply-3",
+            "context": "Assets/MaydayIslands/Prefabs/Sealant.prefab",
+            "kind": "Sealant",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_Sealant.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.6719995141029358,
+                "y": 0.5215001702308655,
+                "z": 0.555002748966217
+            }
+        },
+        {
+            "id": "tool-0",
+            "context": "Assets/MaydayIslands/Prefabs/Tool 2.prefab",
+            "kind": "Tool",
+            "visualPrefab": "",
+            "applied": false,
+            "legacyToolSkipped": true,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.6100000143051148,
+                "y": 0.6299999952316284,
+                "z": 0.5099999904632568
+            }
+        },
+        {
+            "id": "tool-0",
+            "context": "Assets/MaydayIslands/Prefabs/Tool.prefab",
+            "kind": "Tool",
+            "visualPrefab": "",
+            "applied": false,
+            "legacyToolSkipped": true,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.6100000143051148,
+                "y": 0.6299999952316284,
+                "z": 0.5099999904632568
+            }
+        },
+        {
+            "id": "I01-supply-8",
+            "context": "Assets/MaydayIslands/Prefabs/Water 2.prefab",
+            "kind": "Water",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_WaterBottle.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.2599969506263733,
+                "y": 0.5600000023841858,
+                "z": 0.26349884271621706
+            }
+        },
+        {
+            "id": "I01-supply-8",
+            "context": "Assets/MaydayIslands/Prefabs/Water.prefab",
+            "kind": "Water",
+            "visualPrefab": "Assets/MAYDAY/GameplayProps/Prefabs/MAYDAY_WaterBottle.prefab",
+            "applied": true,
+            "legacyToolSkipped": false,
+            "identityPreserved": true,
+            "rootColliderPreserved": true,
+            "enabledChildColliders": 0,
+            "colliderSize": {
+                "x": 0.2599969506263733,
+                "y": 0.5600000023841858,
+                "z": 0.26349884271621706
+            }
+        }
+    ],
+    "errors": []
+}

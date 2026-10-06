@@ -7,28 +7,248 @@ namespace Mayday
     {
         MaydaySession session;
         readonly List<Transform> propellers=new();
-        readonly List<GameObject> cracks=new();
         ParticleSystem smoke,flames,sparks;
         Transform weatherVisual;
+        Transform collisionEnvironment;
         float heatTime,lightningTimer,tornadoDamage;
         bool fireArmed=true;
         public Vector3 Controls;
+        [System.NonSerialized] public float BrakeInput;
         public Shader smokeShader;
         public Animator deliveredPlaneAnimator;
         public float LastControl;
+        public void ClearControls(){Controls=Vector3.zero;BrakeInput=0;LastControl=-1;}
+        float doorZ=-4.75f;
+        bool deliveredDoor;
+        Vector3[] floorVertices;
+        int[] floorTriangles;
+        const float DeliveredPilotSeatZ=5.975f;
+        // The delivered cockpit is ahead of the partition and its windscreen is
+        // higher than the original procedural cabin's windows. Keep the gameplay
+        // eye inside the windshield, ahead of the low overhead cross brace.
+        public Vector3 PilotEyeLocal=>deliveredDoor?new Vector3(-.65f,2.65f,6.7f):new Vector3(-.65f,1.75f,4.95f);
+        public Vector3 PilotSeatLocal=>deliveredDoor?new Vector3(-.84f,.55f,DeliveredPilotSeatZ):new Vector3(-.65f,.35f,4.65f);
+
+        // The delivered model's entrance is beside the cockpit, while the original
+        // procedural aircraft put it at the rear. Apply this to saved scenes as well
+        // as newly generated scenes so the visible doorway and interaction agree.
+        public void ConfigureInteractions()
+        {
+            ConfigureCraftingFixtures();
+            Transform model=transform.Find("Delivered MAYDAY Plane");
+            if(!model)return;
+            Renderer door=null;
+            foreach(var renderer in model.GetComponentsInChildren<Renderer>(true))
+                if(renderer.name=="Cabin_Door_Mesh"){door=renderer;break;}
+            if(!door)return;
+            doorZ=LocalBounds(door).center.z;
+            deliveredDoor=true;
+            var stations=GetComponentsInChildren<WorldStation>(true);
+            foreach(var station in stations)
+            {
+                if(station.kind==StationKind.Pilot)
+                {
+                    // Enter the raised cockpit through the central doorway. Its
+                    // approach target must not sit behind the solid partition.
+                    station.transform.localPosition=new Vector3(0,1.25f,4.9f);
+                    var seat=station.GetComponent<BoxCollider>();
+                    if(seat){seat.center=Vector3.zero;seat.size=new Vector3(1f,1.2f,.6f);}
+                }
+                if(station.kind!=StationKind.Door)continue;
+                station.transform.localPosition=station.index==0
+                    ?new Vector3(-2.7f,.7f,doorZ):new Vector3(-1.73f,1.7f,doorZ);
+                var box=station.GetComponent<BoxCollider>();
+                if(box){box.center=Vector3.zero;box.size=station.index==0?new Vector3(1.1f,2.3f,1.6f):new Vector3(.2f,1.4f,1.5f);}
+            }
+            foreach(Transform child in transform)
+            {
+                if(child.name=="Boarding step")
+                {
+                    var position=child.localPosition;position.z=doorZ;child.localPosition=position;
+                    var renderer=child.GetComponent<Renderer>();if(renderer)renderer.enabled=true;
+                }
+                // These hidden legacy wall sections crossed the new visible entry.
+                if((child.name=="Cabin lower wall"||child.name=="Window sill")&&
+                    child.localPosition.x<0&&Mathf.Abs(child.localPosition.z-doorZ)<1.1f)
+                {var collider=child.GetComponent<Collider>();if(collider)collider.enabled=false;}
+                // The rectangular prototype deck extends through the delivered
+                // fuselage. Both its visible surface and walk support are retired;
+                // the authored tapered floor below supplies the same geometry to
+                // rendering, world collisions, and the cabin's static proxy.
+                if(child.name=="Cabin floor"||child.name=="Aisle carpet")
+                {
+                    var renderer=child.GetComponent<Renderer>();if(renderer)renderer.enabled=false;
+                    var collider=child.GetComponent<Collider>();if(collider)collider.enabled=false;
+                }
+                if(child.name=="Instrument console"||child.name=="Pilot cushion"||child.name=="Pilot back"||
+                    child.name=="Control column"||child.name=="Yoke"||child.name=="Round flight gauge"||child.name=="Gauge needle")
+                {
+                    var renderer=child.GetComponent<Renderer>();if(renderer)renderer.enabled=false;
+                    var collider=child.GetComponent<Collider>();if(collider)collider.enabled=false;
+                }
+            }
+            foreach(var renderer in model.GetComponentsInChildren<Renderer>(true))
+            {
+                string name=renderer.name;
+                if(name=="Pilot_Seat_L_Mesh"||name=="Pilot_Seat_R_Mesh")
+                {
+                    // The delivered seat backs intersect the cockpit partition.
+                    // Set their centre 30 cm forward without accumulating offsets
+                    // when this setup runs again; keep the raised deck height.
+                    float offset=DeliveredPilotSeatZ-LocalBounds(renderer).center.z;
+                    renderer.transform.position+=transform.TransformVector(Vector3.forward*offset);
+                }
+                if(name=="Cockpit_Dashboard_Mesh"||name.StartsWith("Pilot_Seat_"))
+                {renderer.enabled=true;continue;}
+                if(name=="Cabin_Floor_Mesh")
+                {
+                    renderer.enabled=true;
+                    var filter=renderer.GetComponent<MeshFilter>();
+                    if(filter&&filter.sharedMesh)
+                    {
+                        var floor=renderer.GetComponent<MeshCollider>();
+                        if(!floor)floor=renderer.gameObject.AddComponent<MeshCollider>();
+                        floor.sharedMesh=filter.sharedMesh;floor.convex=false;floor.isTrigger=false;floor.enabled=true;
+                        floorVertices=filter.sharedMesh.vertices;floorTriangles=filter.sharedMesh.triangles;
+                        var toAircraft=transform.worldToLocalMatrix*renderer.transform.localToWorldMatrix;
+                        for(int i=0;i<floorVertices.Length;i++)floorVertices[i]=toAircraft.MultiplyPoint3x4(floorVertices[i]);
+                    }
+                    continue;
+                }
+                if(!name.StartsWith("Cargo_Crate_")&&!name.StartsWith("Crew_Seat_")&&!name.StartsWith("Maintenance_"))continue;
+                Bounds bounds=LocalBounds(renderer);
+                foreach(var station in stations)
+                {
+                    if(station.kind!=StationKind.Cargo&&station.kind!=StationKind.Repair)continue;
+                    var box=station.GetComponent<BoxCollider>();
+                    if(box&&bounds.Intersects(LocalBounds(box.transform,new Bounds(box.center,box.size))))
+                    {renderer.enabled=false;break;}
+                }
+            }
+            // The old racks shared the oversized deck's outer edge. Keep their
+            // storage targets and visuals above the new floor, inside the hull.
+            foreach(var station in stations)
+            {
+                if(station.kind!=StationKind.Cargo)continue;
+                var point=station.transform.localPosition;point.x=-.70f;
+                float support=CabinFloorHeight(point);
+                for(int corner=0;corner<4;corner++)
+                    support=Mathf.Max(support,CabinFloorHeight(point+new Vector3((corner&1)==0?-.32f:.32f,0,(corner&2)==0?-.47f:.47f)));
+                float shelfY=support+.05f+(station.index>=6?.87f:0);
+                point.y=shelfY+.33f;station.transform.localPosition=point;
+                var box=station.GetComponent<BoxCollider>();if(box){var size=box.size;size.x=.64f;box.size=size;}
+                var shelf=transform.Find("Cargo shelf "+station.index);
+                if(shelf){shelf.localPosition=new Vector3(point.x,shelfY,point.z);shelf.localScale=new Vector3(.64f,.09f,.94f);}
+                var label=transform.Find("Sign "+(station.index+1).ToString("00"));
+                if(label)label.localPosition=new Vector3(-.37f,shelfY+.09f,point.z);
+            }
+        }
+
+        // Repairs now live in the crafting UI. Retain semantic station/item IDs for
+        // checkpoints and the engine-fire target, but remove their workshop fixtures.
+        public void ConfigureCraftingFixtures()
+        {
+            foreach(Transform child in transform)
+            {
+                string name=child.name;
+                bool repairFixture=name.StartsWith("Maintenance panel ")||name.StartsWith("Panel signal ")||
+                    name.StartsWith("Material tray ")||name=="Sign ENGINE"||name=="Sign FUEL"||
+                    name=="Sign ELECTRIC"||name=="Sign NAV"||name=="Sign HULL";
+                if(repairFixture)
+                {
+                    foreach(var renderer in child.GetComponentsInChildren<Renderer>(true))renderer.enabled=false;
+                    foreach(var collider in child.GetComponentsInChildren<Collider>(true))collider.enabled=false;
+                }
+                if(name=="Sign TOOLS / FIRE")
+                {
+                    var text=child.GetComponent<TextMesh>();if(text)text.text="FIRE / EXTINGUISHERS";
+                    var renderer=child.GetComponent<Renderer>();if(renderer)renderer.enabled=true;
+                }
+            }
+            foreach(var station in GetComponentsInChildren<WorldStation>(true))
+            {
+                if(station.kind!=StationKind.Repair)continue;
+                foreach(var collider in station.GetComponentsInChildren<Collider>(true))collider.enabled=station.index==0;
+                if(station.index==0)station.title="엔진 화재 진압";
+            }
+            foreach(var item in GetComponentsInChildren<WorldItem>(true))
+            {
+                if(item.kind!=ItemKind.Tool)continue;
+                foreach(var renderer in item.GetComponentsInChildren<Renderer>(true))renderer.enabled=false;
+                foreach(var collider in item.GetComponentsInChildren<Collider>(true))collider.enabled=false;
+            }
+            Transform model=transform.Find("Delivered MAYDAY Plane");
+            if(!model)return;
+            foreach(var part in model.GetComponentsInChildren<Transform>(true))
+                if(part.name=="Maintenance")part.gameObject.SetActive(false);
+        }
+
+        // Local aircraft coordinates; the session converts the exterior point to world space.
+        public Vector3 GetDoorSpawn(bool cabin)
+        {
+            if(!cabin)return new Vector3(-4.05f,session!=null&&session.State.aircraft.afloat?MaydayRules.SeaLevel-MaydayRules.WaterHeight-.85f:-1.1f,doorZ);
+            var point=deliveredDoor?new Vector3(0,0,3.2f):new Vector3(-.7f,0,-4.7f);
+            point.y=CabinFloorHeight(point)+.09f;return point;
+        }
+        public float CabinFloorHeight(Vector3 localPoint)
+        {
+            // Sample the actual floor triangles in aircraft coordinates. This also
+            // works during Awake, before Unity registers the new physics collider,
+            // and while the aircraft moves between physics ticks.
+            float height=float.NegativeInfinity;
+            if(floorVertices!=null&&floorTriangles!=null)
+            {
+                for(int i=0;i<floorTriangles.Length;i+=3)
+                {
+                    var a=floorVertices[floorTriangles[i]];var b=floorVertices[floorTriangles[i+1]];var c=floorVertices[floorTriangles[i+2]];
+                    // Match the floor collider's downward, front-face raycast.
+                    // Downward-facing triangles are not walking support, even
+                    // when an authored back face lies above the visible floor.
+                    if(Vector3.Cross(b-a,c-a).y<=0)continue;
+                    float denominator=(b.z-c.z)*(a.x-c.x)+(c.x-b.x)*(a.z-c.z);
+                    if(Mathf.Abs(denominator)<.000001f)continue;
+                    float u=((b.z-c.z)*(localPoint.x-c.x)+(c.x-b.x)*(localPoint.z-c.z))/denominator;
+                    float v=((c.z-a.z)*(localPoint.x-c.x)+(a.x-c.x)*(localPoint.z-c.z))/denominator;
+                    float w=1-u-v;
+                    if(u>=-.00001f&&v>=-.00001f&&w>=-.00001f)height=Mathf.Max(height,u*a.y+v*b.y+w*c.y);
+                }
+            }
+            return float.IsNegativeInfinity(height)?.16f:height;
+        }
+
+        Bounds LocalBounds(Renderer renderer)
+        {
+            var filter=renderer.GetComponent<MeshFilter>();
+            if(filter&&filter.sharedMesh)return LocalBounds(renderer.transform,filter.sharedMesh.bounds);
+            return LocalBounds(null,renderer.bounds);
+        }
+        Bounds LocalBounds(Transform source,Bounds bounds)
+        {
+            var result=new Bounds();
+            for(int i=0;i<8;i++)
+            {
+                Vector3 corner=bounds.center+Vector3.Scale(bounds.extents,new Vector3((i&1)==0?-1:1,(i&2)==0?-1:1,(i&4)==0?-1:1));
+                corner=transform.InverseTransformPoint(source?source.TransformPoint(corner):corner);
+                if(i==0)result=new Bounds(corner,Vector3.zero);else result.Encapsulate(corner);
+            }
+            return result;
+        }
         public void Initialize(MaydaySession owner)
         {
             session=owner;
+            collisionEnvironment=session.transform.Find("Archipelago • 9 islands");
             if(!deliveredPlaneAnimator)
             {
                 var visual=GetComponentInChildren<MaydayActor>(true);
                 if(visual)deliveredPlaneAnimator=visual.Animator;
             }
+            ConfigureInteractions();
             foreach(var tr in GetComponentsInChildren<Transform>())
             {
                 tr.gameObject.layer=8;
                 if(tr.name.StartsWith("Propeller ") && !tr.name.Contains("blade"))propellers.Add(tr);
-                if(tr.name.StartsWith("Damage crack"))cracks.Add(tr.gameObject);
+                // Saved scenes may still contain the old rectangular wing marks.
+                if(tr.name.StartsWith("Damage crack"))tr.gameObject.SetActive(false);
             }
             smoke=Effect("Engine smoke",new(-4.25f,2.6f,1),new(.18f,.20f,.22f,.55f),1.2f,4.5f,2);
             flames=Effect("Engine fire",new(-4.25f,2.6f,1),new(1,.32f,.02f,.85f),.55f,1,2);
@@ -58,7 +278,20 @@ namespace Mayday
         public float EstimateFuel(int destination)
         {
             float distance=Vector3.Distance(session.State.aircraft.position,MaydayRules.Islands[destination].center);
-            return MaydayRules.FuelRate(.65f,session.balance)*(distance/31+50)+3;
+            var a=session.State.aircraft;
+            return MaydayFlightDynamics.RouteFuel(distance,a.health[0],a.position.y,session.balance);
+        }
+        public float AirDensityFactor=>MaydayFlightDynamics.AirDensity(session.State.aircraft.position.y);
+        public float VerticalSpeed=>MaydayFlightDynamics.AirVelocity(session.State.aircraft).y;
+        public float EstimatedCruiseSpeed=>MaydayFlightDynamics.CruiseSpeed(session.State.aircraft.health[0],session.State.aircraft.position.y);
+        public float CurrentFuelLitersPerSecond
+        {
+            get
+            {
+                var a=session.State.aircraft;
+                if(a.failed||a.won||a.fuel<=0)return 0;
+                return MaydayFlightDynamics.EngineFuelRate(a,session.balance)+(a.leak&&!a.isolated[1]?session.balance.leakLitersPerSecond:0);
+            }
         }
         public void Simulate(float dt)
         {
@@ -66,11 +299,13 @@ namespace Mayday
             if(a.failed||a.won)return;
             if(a.countdown>=0)
             {
-                string check=session.DepartureProblems();
-                if(check.Length>0){a.countdown=-1;session.Notify("출항 취소: "+check);}
-                else {a.countdown-=dt;if(a.countdown<0){a.departed=true;a.ignition=true;session.Notify("출항 승인 · SHIFT로 가속, 18 m/s 이후 S로 상승");}}
+                string check=a.pilot<0?"조종석에 탑승하세요.":session.DepartureProblems();
+                if(check.Length>0){a.countdown=-1;a.throttle=0;session.Notify("출항 취소: "+check);}
+                else {a.countdown-=dt;if(a.countdown<0){a.departed=true;a.ignition=true;a.parkedTime=0;session.Notify(a.afloat?"수상 출발 · SHIFT로 가속, 20 m/s 이후 S로 상승":"출항 승인 · SHIFT로 가속, 18 m/s 이후 S로 상승");}}
             }
-            Vector3 controls=Time.realtimeSinceStartup-LastControl<.7f?Controls:Vector3.zero;
+            bool freshControl=Time.realtimeSinceStartup-LastControl<.7f;
+            Vector3 controls=freshControl?Controls:Vector3.zero;
+            float brake=freshControl&&a.pilot>=0?Mathf.Clamp01(BrakeInput):0;
             if(a.pilot<0)
             {
                 controls=Vector3.zero;
@@ -80,14 +315,26 @@ namespace Mayday
             }
             else
             {
-                a.throttle=Mathf.Clamp01(a.throttle+controls.z*.28f*dt);
+                // Do not accumulate takeoff power while awaiting the check. This
+                // makes departure a smooth SHIFT acceleration after ignition.
+                if(!a.departed)a.throttle=0;
+                else if(brake>0&&!a.airborne)a.throttle=Mathf.MoveTowards(a.throttle,0,.9f*brake*dt);
+                else a.throttle=Mathf.Clamp01(a.throttle+(brake>0?Mathf.Min(0,controls.z):controls.z)*.28f*dt);
                 a.directPilotTime+=dt;
-                if(a.directPilotTime>=30)a.assist=session.balance.assistRechargeCap;
+                if(a.directPilotTime>=30&&a.health[2]>=40&&!a.electricalFault&&!a.isolated[2])a.assist=session.balance.assistRechargeCap;
             }
-            bool powered=a.ignition&&a.fuel>0&&a.health[0]>0&&a.health[1]>0&&!a.isolated[0]&&!a.isolated[1];
+            if(a.departed)
+            {
+                float pitchTarget=brake>0&&!a.airborne?0:controls.y<0?controls.y*18:controls.y*25;
+                a.pitch=Mathf.MoveTowards(a.pitch,pitchTarget,20*dt);
+                a.roll=a.airborne?Mathf.MoveTowards(a.roll,-controls.x*35,40*dt):0;
+                float turnAuthority=a.afloat?Mathf.Clamp01(a.speed/8+(MaydayFlightDynamics.Powered(a)?a.throttle*.7f:0)):Mathf.Clamp01(a.speed/15);
+                a.heading=Mathf.Repeat(a.heading+controls.x*(a.airborne?25:a.afloat?9:15)*turnAuthority*dt,360);
+            }
+            bool powered=MaydayFlightDynamics.Powered(a);
             if(powered)
             {
-                a.fuel=Mathf.Max(0,a.fuel-MaydayRules.FuelRate(a.throttle,session.balance)*dt);
+                a.fuel=Mathf.Max(0,a.fuel-MaydayFlightDynamics.EngineFuelRate(a,session.balance)*dt);
                 float targetTemp=28+a.throttle*a.throttle*80;
                 a.temperature=Mathf.MoveTowards(a.temperature,targetTemp,(targetTemp>a.temperature?.72f:1.9f)*dt);
             }
@@ -98,74 +345,133 @@ namespace Mayday
             if(a.temperature>85)session.Damage(0,.45f*dt);
             if(a.fire>0){session.Damage(0,.9f*dt);session.Damage(4,.4f*dt);}
             if(a.leak&&!a.isolated[1])a.fuel=Mathf.Max(0,a.fuel-session.balance.leakLitersPerSecond*dt);
-            if(!a.departed){a.speed=0;return;}
-            float targetSpeed=powered?(a.throttle<.03f&&!a.airborne?0:(8+40*a.throttle)*Mathf.Lerp(.55f,1,a.health[0]/100)):a.airborne?16:0;
-            a.speed=Mathf.MoveTowards(a.speed,targetSpeed,dt*(targetSpeed>a.speed?3.6f:5.8f));
-            a.pitch=Mathf.MoveTowards(a.pitch,controls.y<0?controls.y*25:controls.y*20,20*dt);
-            a.roll=Mathf.MoveTowards(a.roll,-controls.x*35,40*dt);
-            a.heading=Mathf.Repeat(a.heading+controls.x*(a.airborne?25:15)*Mathf.Clamp01(a.speed/15)*dt,360);
+            if(!a.departed)
+            {
+                a.speed=0;
+                if(a.afloat){a.position.y=MaydayRules.SeaLevel+MaydayRules.WaterHeight;a.pitch=a.roll=0;}
+                return;
+            }
+            // Integrate forces instead of forcing speed toward a throttle-only
+            // target. A dive gains speed, a climb spends it, and an engine-off
+            // aircraft can glide by exchanging altitude for airspeed.
+            powered=MaydayFlightDynamics.Powered(a);
+            a.speed=Mathf.Clamp(a.speed+MaydayFlightDynamics.Acceleration(a,powered,brake)*dt,0,95);
             Vector3 wind=Weather(dt);
-            Quaternion rotation=Quaternion.Euler(a.pitch,a.heading,a.roll);
-            var velocity=rotation*Vector3.forward*a.speed;
             if(!a.airborne)
             {
-                a.roll=0;
-                if(a.speed>=18&&a.pitch < -3){a.airborne=true;session.Notify("이륙 · 활주로를 벗어났습니다");}
-                else if(!OnRunway(a.position,out _)){a.airborne=true;velocity.y=-3;}
-                else velocity.y=0;
+                float takeoffSpeed=a.afloat?20:18;
+                // Holding the landing flare and SPACE through touchdown must
+                // not immediately launch the aircraft again before it can stop.
+                if(brake<=0&&a.speed>=takeoffSpeed&&a.pitch < -3)
+                {
+                    bool water=a.afloat;
+                    a.airborne=true;a.afloat=false;a.arrival=-1;
+                    session.Notify(water?"수상 재이륙 · 자유 비행을 계속하세요":"이륙 · 원하는 방향으로 비행하세요");
+                }
+                else if(!a.afloat&&!OnRunway(a.position,out _))a.airborne=true;
             }
-            if(a.airborne)
-            {
-                if(!powered)velocity.y=Mathf.Min(-2.5f,velocity.y);
-                if(a.speed<12)velocity.y-=6;
-            }
+            Vector3 velocity=MaydayFlightDynamics.AirVelocity(a);
             Vector3 next=a.position+(velocity+wind)*dt;
-            if(a.airborne&&OnRunway(next,out int landingIsland)&&next.y<=MaydayRules.GroundHeight+MaydayRules.GearHeight)
+            float groundContact=MaydayRules.GroundHeight+MaydayRules.GearHeight;
+            bool obstructed=ResolveEnvironmentCollision(a.position,ref next);
+            if(a.failed)return;
+            if(!obstructed&&a.airborne&&velocity.y<=0&&a.position.y>=groundContact-.05f&&OnRunway(next,out int landingIsland)&&next.y<=groundContact)
             {
-                if(a.arrival!=landingIsland && landingIsland!=a.island){session.Fail("유효 접근 게이트를 통과하지 않은 착륙입니다.");return;}
                 float severity=Mathf.Max(Mathf.Abs(velocity.y)-3,Mathf.Abs(a.roll)-10,a.speed-24,12-a.speed);
                 if(velocity.y < -15||a.speed>45){session.Fail("강한 착륙 충격으로 기체를 잃었습니다.");return;}
                 if(severity>0){session.Damage(4,Mathf.Clamp(5+severity,5,20));session.Notify("거친 착륙 · 동체 정비가 필요합니다");}
-                else session.Notify("안전하게 접지했습니다 · CTRL로 감속하세요");
-                a.airborne=false;a.pitch=0;a.roll=0;next.y=MaydayRules.GroundHeight+MaydayRules.GearHeight;
-                a.island=landingIsland;
+                else session.Notify("안전하게 접지했습니다 · SPACE를 유지해 감속·정차하세요");
+                if(a.failed)return;
+                // Ground contact removes vertical motion; do not convert its
+                // energy into extra forward speed on the next rolling frame.
+                a.speed=new Vector2(velocity.x,velocity.z).magnitude;
+                a.airborne=false;a.afloat=false;a.pitch=0;a.roll=0;next.y=groundContact;
+                a.island=landingIsland;a.arrival=landingIsland;
                 if(!session.State.visited.Contains(landingIsland))session.State.visited.Add(landingIsland);
             }
-            if(!a.airborne)next.y=MaydayRules.GroundHeight+MaydayRules.GearHeight;
-            if(a.airborne && next.y<=1.6f){session.Fail("해수면 충돌 · 마지막 안전 저장에서 재시도할 수 있습니다.");return;}
-            Vector3 delta=next-a.position;
-            if(delta.magnitude>.0001f&&Physics.SphereCast(a.position+Vector3.up*.8f,.75f,delta.normalized,out var hit,delta.magnitude,1,QueryTriggerInteraction.Ignore))
+            if(!obstructed&&a.airborne&&next.y<=MaydayRules.SeaLevel+MaydayRules.WaterHeight)
             {
-                if(hit.collider.GetComponentInParent<WorldItem>()==null && hit.collider.GetComponentInParent<WorldStation>()==null)
-                {session.Damage(4,Mathf.Clamp(a.speed*1.2f,5,55));a.speed=0;next=a.position;session.Notify("장애물 충돌 · 동체 손상");}
+                // The water plane must not turn terrain or a building into a
+                // floating landing surface, including when below an island mesh.
+                if(!OverOpenWater(next)){session.Fail("해안 지형 충돌 · 바다 쪽으로 접근해 착수하세요.");return;}
+                if(!Ditch(a,velocity,ref next))return;
+            }
+            if(!a.airborne)next.y=a.afloat?MaydayRules.SeaLevel+MaydayRules.WaterHeight:groundContact;
+            if(a.afloat&&!OverOpenWater(next))
+            {
+                // Keep a taxiing floatplane offshore instead of driving it through
+                // the rising island floor or snapping it up onto a runway.
+                if(a.speed>.5f){session.Damage(4,Mathf.Clamp(a.speed*.5f,2,12));session.Notify("얕은 해안 · 바다 쪽으로 방향을 돌리세요");}
+                a.speed=0;next=a.position;
             }
             a.position=next;
-            if(a.airborne)
-            {
-                int dest=a.destination;Vector3 relative=next-MaydayRules.Islands[dest].center;
-                // Physical approach corridor, correct heading, altitude and selected connected destination.
-                if(Mathf.Abs(relative.x)<75&&relative.z>-430&&relative.z< -120&&next.y>18&&next.y<125&&Mathf.Abs(Mathf.DeltaAngle(a.heading,0))<40)
-                {if(a.arrival!=dest){a.arrival=dest;session.Notify(MaydayRules.Islands[dest].title+" 접근 승인 · 활주로 36, 12–24 m/s, 완만하게 하강");}}
-            }
-            if(!a.airborne&&a.speed<.5f && Mathf.Abs((a.position-MaydayRules.Islands[a.island].center).z)<180)
+            if(!a.airborne&&a.speed<.5f&&(a.afloat||OnRunway(a.position,out _)))
             {
                 a.parkedTime+=dt;
                 if(a.parkedTime>=3&&a.departed)
                 {
                     a.departed=false;a.ignition=false;a.throttle=0;
-                    session.Notify("정차 완료 · F로 조종석 이탈, 기내 출입문에서 E로 하차");
-                    if(a.island==3 && a.fire<=0&&!a.leak && session.State.actors.TrueForAll(x=>!x.down))
-                    {a.won=true;session.Notify("MAYDAY RECEIVED · 모두 함께 등대섬에 도착했습니다!");session.SaveCheckpoint();}
+                    session.Notify(a.afloat?"수상 정지 완료 · F로 일어나 비상 정비 후 다시 출발하세요":"정차 완료 · 보급과 정비 후 다시 자유 비행할 수 있습니다");
                 }
             }
             else a.parkedTime=0;
+        }
+        bool Ditch(AircraftState a,Vector3 velocity,ref Vector3 next)
+        {
+            float descent=Mathf.Max(0,-velocity.y),bank=Mathf.Abs(a.roll),pitch=Mathf.Abs(a.pitch);
+            if(descent>12||a.speed>52||bank>55||pitch>35)
+            {session.Fail("강한 수면 충격 · 12–24 m/s, 완만한 하강과 수평 날개로 비상착수하세요.");return false;}
+            float damage=Mathf.Clamp(4+Mathf.Max(0,descent-1.5f)*2.2f+Mathf.Max(0,a.speed-20)*.55f+
+                Mathf.Max(0,bank-8)*.4f+Mathf.Max(0,pitch-10)*.35f,4,30);
+            session.Damage(4,damage);
+            if(a.failed)return false;
+            a.speed=new Vector2(velocity.x,velocity.z).magnitude*.72f;
+            a.afloat=true;a.airborne=false;a.pitch=a.roll=0;a.ignition=false;a.throttle=0;a.arrival=-1;a.parkedTime=0;
+            next.y=MaydayRules.SeaLevel+MaydayRules.WaterHeight;
+            session.Notify("비상착수 · 엔진 정지, 감속 후 기체를 수리하고 다시 이륙하세요");
+            return true;
+        }
+        bool IsEnvironmentCollider(Collider collider)
+        {
+            if(!collider||collider.GetComponentInParent<WorldItem>()||collider.GetComponentInParent<WorldStation>())return false;
+            if(collisionEnvironment)return collider.transform.IsChildOf(collisionEnvironment);
+            return !collider.GetComponentInParent<AircraftController>()&&!collider.GetComponentInParent<MaydayPlayer>();
+        }
+        bool ResolveEnvironmentCollision(Vector3 previous,ref Vector3 next)
+        {
+            Vector3 delta=next-previous;
+            if(delta.sqrMagnitude<.00000001f)return false;
+            foreach(var hit in Physics.SphereCastAll(previous+Vector3.up*.8f,.75f,delta.normalized,delta.magnitude,1,QueryTriggerInteraction.Ignore))
+            {
+                if(!IsEnvironmentCollider(hit.collider))continue;
+                var a=session.State.aircraft;
+                session.Damage(4,Mathf.Clamp(a.speed*1.2f,5,55));a.speed=0;next=previous;
+                session.Notify("지형·장애물 충돌 · 동체 손상");return true;
+            }
+            return false;
+        }
+        public bool OverOpenWater(Vector3 position)
+        {
+            float top=MaydayRules.GroundHeight+60;
+            foreach(var hit in Physics.RaycastAll(new Vector3(position.x,top,position.z),Vector3.down,top-MaydayRules.SeaLevel+.1f,1,QueryTriggerInteraction.Ignore))
+                if(IsEnvironmentCollider(hit.collider)&&hit.point.y>MaydayRules.SeaLevel+.05f)return false;
+            return true;
+        }
+        bool NearAnyIsland(Vector3 position,float radius)
+        {
+            foreach(var island in MaydayRules.Islands)
+            {
+                Vector3 offset=position-island.center;offset.y=0;
+                if(offset.sqrMagnitude<radius*radius)return true;
+            }
+            return false;
         }
         Vector3 Weather(float dt)
         {
             var state=session.State;var a=state.aircraft;
             if(!a.airborne){state.weather=WeatherKind.Clear;state.weatherWarning=0;return Vector3.zero;}
             state.weatherTime+=dt;
-            if(state.weatherTime>65&&state.weather==WeatherKind.Clear&&state.weatherWarning<=0&&a.position.y>60&&a.fire<=0&&Vector3.Distance(a.position,MaydayRules.Islands[a.destination].center)>650)
+            if(state.weatherTime>65&&state.weather==WeatherKind.Clear&&state.weatherWarning<=0&&a.position.y>60&&a.fire<=0&&!NearAnyIsland(a.position,650))
             {state.weatherWarning=12;state.weatherCenter=a.position+Quaternion.Euler(0,a.heading,0)*new Vector3(0,0,620);state.weatherExposure=0;session.Notify("기상 예고 · 전방 먹구름 구역, 12초 후 영향. 감속하거나 옆으로 우회하세요.");}
             if(state.weatherWarning>0)
             {state.weatherWarning-=dt;if(state.weatherWarning<=0){state.weather=(WeatherKind)(1+(state.revision/1500)%5);state.weatherTime=0;lightningTimer=0;tornadoDamage=0;}}
@@ -196,8 +502,7 @@ namespace Mayday
             if(deliveredPlaneAnimator)
                 deliveredPlaneAnimator.speed=a.ignition&&!a.isolated[0]?1f+2f*a.throttle:.04f;
             foreach(var prop in propellers)prop.Rotate(0,0,(a.ignition&&!a.isolated[0]?900+1800*a.throttle:30)*dt,Space.Self);
-            foreach(var crack in cracks)crack.SetActive(a.health[4]<61);
-            SetEmission(smoke,a.health[0]<61||a.fire>0?12:0);SetEmission(flames,a.fire>0?25:0);SetEmission(sparks,a.health[2]<40?8:0);
+            SetEmission(smoke,a.health[0]<61||a.engineFault||a.fire>0?12:0);SetEmission(flames,a.fire>0?25:0);SetEmission(sparks,a.health[2]<40||a.electricalFault?8:0);
             bool exposed=session.State.weatherExposure>0;
             RenderSettings.fogDensity=exposed&&session.State.weather==WeatherKind.Fog?.007f:exposed&&session.State.weather==WeatherKind.Thunderstorm?.0018f:.00014f;
             if(weatherVisual){weatherVisual.gameObject.SetActive(session.State.weatherWarning>0||session.State.weather!=WeatherKind.Clear);weatherVisual.position=session.State.weatherCenter;}

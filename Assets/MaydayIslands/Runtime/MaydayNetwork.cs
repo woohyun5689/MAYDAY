@@ -28,7 +28,7 @@ namespace Mayday
             public TcpClient socket;public NetworkStream stream;public int actor=-1;public float lastPose;
             public bool authenticated;public readonly object writeLock=new();
         }
-        struct Received {public Peer peer;public Message message;}
+        struct Received {public Peer peer;public Message message;public bool internalEvent;}
         readonly ConcurrentQueue<Received> incoming=new();
         readonly List<Peer> peers=new();
         readonly HashSet<int> teleports=new();
@@ -65,9 +65,9 @@ namespace Mayday
                     var client=new TcpClient();var result=client.BeginConnect(address,Port,null,null);
                     if(!result.AsyncWaitHandle.WaitOne(5000)){client.Close();throw new TimeoutException("호스트 응답 없음");}
                     client.EndConnect(result);var peer=CreatePeer(client);server=peer;
-                    incoming.Enqueue(new Received{peer=peer,message=new Message{type="client-connected"}});ReadLoop(peer);
+                    incoming.Enqueue(new Received{peer=peer,message=new Message{type="client-connected"},internalEvent=true});ReadLoop(peer);
                 }
-                catch(Exception e){incoming.Enqueue(new Received{message=new Message{type="error",text=e.Message}});}
+                catch(Exception e){incoming.Enqueue(new Received{message=new Message{type="error",text=e.Message},internalEvent=true});}
             }){IsBackground=true,Name="Mayday LAN client"}.Start();
         }
         Peer CreatePeer(TcpClient client)
@@ -79,10 +79,10 @@ namespace Mayday
                 try
                 {
                     var peer=CreatePeer(listener.AcceptTcpClient());
-                    incoming.Enqueue(new Received{peer=peer,message=new Message{type="accepted"}});
+                    incoming.Enqueue(new Received{peer=peer,message=new Message{type="accepted"},internalEvent=true});
                     new Thread(()=>ReadLoop(peer)){IsBackground=true,Name="Mayday peer"}.Start();
                 }
-                catch{if(!stopping)incoming.Enqueue(new Received{message=new Message{type="error",text="연결 수신 오류"}});break;}
+                catch{if(!stopping)incoming.Enqueue(new Received{message=new Message{type="error",text="연결 수신 오류"},internalEvent=true});break;}
             }
         }
         static bool ReadExact(Stream stream,byte[] data,int count)
@@ -101,7 +101,7 @@ namespace Mayday
                 }
             }
             catch(Exception){ }
-            finally{incoming.Enqueue(new Received{peer=peer,message=new Message{type="closed"}});}
+            finally{incoming.Enqueue(new Received{peer=peer,message=new Message{type="closed"},internalEvent=true});}
         }
         bool Send(Peer peer,Message message)
         {
@@ -111,7 +111,7 @@ namespace Mayday
                 var data=Encoding.UTF8.GetBytes(JsonUtility.ToJson(message));var header=BitConverter.GetBytes(data.Length);
                 lock(peer.writeLock){peer.stream.Write(header,0,4);peer.stream.Write(data,0,data.Length);}return true;
             }
-            catch{incoming.Enqueue(new Received{peer=peer,message=new Message{type="closed"}});return false;}
+            catch{incoming.Enqueue(new Received{peer=peer,message=new Message{type="closed"},internalEvent=true});return false;}
         }
         public void SendCommand(PlayerCommand cmd){if(IsClient)Send(server,new Message{type="command",command=cmd});}
         public HashSet<int> ConnectedActorIds()=>new(peers.Where(x=>x.authenticated).Select(x=>x.actor));
@@ -120,7 +120,7 @@ namespace Mayday
         void Update()
         {
             if(session==null)session=GetComponent<MaydaySession>();
-            int limit=0;while(limit++<200&&incoming.TryDequeue(out var r))Handle(r.peer,r.message);
+            int limit=0;while(limit++<200&&incoming.TryDequeue(out var r))Handle(r.peer,r.message,r.internalEvent);
             if(!Connected)return;
             if(IsClient&&Time.unscaledTime>nextPose)
             {nextPose=Time.unscaledTime+.05f;Send(server,new Message{type="pose",pose=session.LocalActor});}
@@ -130,8 +130,14 @@ namespace Mayday
                 foreach(var peer in peers.ToArray())if(peer.authenticated)Send(peer,new Message{type=teleports.Remove(peer.actor)?"teleport":"snapshot",snapshot=session.State,text=session.Notice});
             }
         }
-        void Handle(Peer peer,Message message)
+        void Handle(Peer peer,Message message,bool internalEvent)
         {
+            if(message==null)return;
+            // Socket traffic may request gameplay actions, but cannot impersonate
+            // the transport's local connect/disconnect callbacks.
+            bool lifecycle=message.type=="error"||message.type=="accepted"||
+                message.type=="client-connected"||message.type=="closed";
+            if(lifecycle&&!internalEvent)return;
             if(message.type=="error"){Status=message.text;session.Notify(Status);return;}
             if(message.type=="accepted"){peers.Add(peer);return;}
             if(message.type=="client-connected")
@@ -139,7 +145,12 @@ namespace Mayday
             if(message.type=="closed")
             {
                 peer?.socket.Close();
-                if(peer==server){Connected=false;session.Started=false;session.MenuOpen=true;Status="호스트와 연결이 끊어졌습니다. 자동 호스트 승계는 지원하지 않습니다.";}
+                if(peer==server)
+                {
+                    ContinueOfflineAfterHostDisconnect();
+                    Status="호스트 연결 종료 · 마지막 상태를 1인으로 계속할 수 있습니다. 자동 호스트 승계는 지원하지 않습니다.";
+                    session.Notify(Status);
+                }
                 else if(peer!=null&&peers.Remove(peer)&&peer.authenticated)session.RemoveActor(peer.actor);
                 return;
             }
@@ -149,6 +160,14 @@ namespace Mayday
                 if(message.type=="denied"){Status=message.text;Disconnect();session.Notify(Status);return;}
                 if(message.type=="welcome")
                 {
+                    // An incompatible scene/state must not replace the local
+                    // identity before ApplySnapshot can accept that actor.
+                    if(!session.ValidateSnapshot(message.snapshot)||
+                        !message.snapshot.actors.Any(actor=>actor.id==message.actor))
+                    {
+                        Status="참가할 게임 상태가 맞지 않습니다. 같은 게임 파일로 다시 연결하세요.";
+                        Disconnect();session.MenuOpen=true;session.Notify(Status);return;
+                    }
                     session.LocalActorId=message.actor;session.ApplySnapshot(message.snapshot,true);session.MenuOpen=false;Status="LAN 연결 · CREW "+(message.actor+1);return;
                 }
                 if(message.type=="snapshot"||message.type=="teleport")
@@ -176,10 +195,37 @@ namespace Mayday
                 if(actor==null||actor.down||session.State.aircraft.pilot==actor.id||pose.cabin!=actor.cabin)return;
                 if(!float.IsFinite(pose.position.x)||!float.IsFinite(pose.position.y)||!float.IsFinite(pose.position.z)||!float.IsFinite(pose.yaw)||!float.IsFinite(pose.pitch))return;
                 float elapsed=Mathf.Clamp(Time.unscaledTime-peer.lastPose,0,.5f);peer.lastPose=Time.unscaledTime;
+                if(session.IsRepairing(actor))
+                {actor.yaw=pose.yaw;actor.pitch=Mathf.Clamp(pose.pitch,-82,82);return;}
                 if(Vector3.Distance(actor.position,pose.position)>8*elapsed+.65f){SendTeleport(actor.id);return;}
-                if(actor.cabin&&(Mathf.Abs(pose.position.x)>1.5f||pose.position.z< -5.6f||pose.position.z>5.6f||pose.position.y<.15f||pose.position.y>1)){SendTeleport(actor.id);return;}
+                if(actor.cabin&&(Mathf.Abs(pose.position.x)>1.5f||pose.position.z< -5.6f||pose.position.z>6.2f||pose.position.y<.15f||pose.position.y>1)){SendTeleport(actor.id);return;}
                 actor.position=pose.position;actor.yaw=pose.yaw;actor.pitch=Mathf.Clamp(pose.pitch,-82,82);
             }
+        }
+        void ContinueOfflineAfterHostDisconnect()
+        {
+            stopping=true;Connected=false;IsClient=false;server=null;teleports.Clear();
+            var local=session.LocalActor;
+            // The last host snapshot is now a separate, paused solo copy. Keep the
+            // local hands and inventory; other crew leave through the same path as
+            // a normal host-side disconnect, releasing their items and materials.
+            if(local!=null)
+            {
+                session.CancelAllRepairs();
+                foreach(var other in session.State.actors.Where(actor=>actor.id!=local.id).ToArray())
+                    session.RemoveActor(other.id);
+                int previousId=local.id;
+                foreach(var item in session.State.items)
+                    if(item.owner==previousId)item.owner=0;
+                if(session.State.aircraft.pilot==previousId)session.State.aircraft.pilot=0;
+                local.id=0;session.LocalActorId=0;local.ready=false;
+            }
+            session.aircraft.ClearControls();
+            var aircraft=session.State.aircraft;aircraft.directPilotTime=0;
+            if(!aircraft.departed){aircraft.countdown=-1;aircraft.throttle=0;}
+            session.Started=false;session.MenuOpen=true;session.MapOpen=session.HelpOpen=false;
+            session.CloseCrafting();session.RepairSelection=-1;
+            session.player.SnapToState();
         }
         public void Disconnect()
         {

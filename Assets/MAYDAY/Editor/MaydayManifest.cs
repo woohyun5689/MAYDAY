@@ -93,6 +93,7 @@ namespace Mayday.Editor
         public float[] color;
         public float roughness = 0.6f;
         public float metallic;
+        public float transmission;
         public float[] emissionColor;
         public float emissionStrength;
     }

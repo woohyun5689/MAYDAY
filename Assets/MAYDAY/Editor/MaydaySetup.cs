@@ -88,6 +88,9 @@ namespace Mayday.Editor
                 // Blender diffuse values are linear; Unity's color property stores the sRGB swatch.
                 Color swatch = linear.gamma;
                 swatch.a = linear.a;
+                // URP Lit does not import Blender transmission. The plane's thin
+                // windows need alpha blending instead of an opaque painted surface.
+                if (manifest.IsPlane && spec.transmission > 0f) swatch.a = 0.12f;
                 if (material.HasProperty("_BaseColor")) material.SetColor("_BaseColor", swatch);
                 if (material.HasProperty("_Color")) material.SetColor("_Color", swatch);
                 if (material.HasProperty("_Metallic")) material.SetFloat("_Metallic", Mathf.Clamp01(spec.metallic));
@@ -106,6 +109,16 @@ namespace Mayday.Editor
                     material.SetColor("_EmissionColor", Color.black);
                 }
                 ConfigureSurface(material, scriptablePipeline, swatch.a < 0.999f);
+                if (manifest.IsPlane && spec.transmission > 0f)
+                {
+                    material.SetInt("_Cull", (int)CullMode.Off);
+                    if (scriptablePipeline)
+                    {
+                        material.SetInt("_SrcBlendAlpha", (int)BlendMode.One);
+                        material.SetInt("_DstBlendAlpha", (int)BlendMode.OneMinusSrcAlpha);
+                    }
+                    material.SetShaderPassEnabled("ShadowCaster", false);
+                }
                 EditorUtility.SetDirty(material);
                 materials.Add(spec.name, material);
             }

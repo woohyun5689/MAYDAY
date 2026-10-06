@@ -76,25 +76,18 @@ namespace Mayday.Editor
             model.localScale = Vector3.one;
             session.aircraft.deliveredPlaneAnimator = model.GetComponent<Animator>();
 
-            // Preserve the proven gameplay colliders and station markers. Only the old geometry
-            // is hidden; the delivered prefab supplies the visible fuselage, cabin and propellers.
+            // Preserve gameplay geometry, then align the doorway and visible interaction
+            // surfaces with the delivered exterior through the same runtime setup path.
             foreach (var renderer in aircraft.GetComponentsInChildren<Renderer>(true))
             {
                 if (renderer.transform.IsChildOf(model) || renderer.GetComponentInParent<WorldItem>() ||
                     renderer is ParticleSystemRenderer) continue;
                 string name = renderer.gameObject.name;
-                renderer.enabled = name.StartsWith("Maintenance panel", StringComparison.Ordinal) ||
-                    name.StartsWith("Panel signal", StringComparison.Ordinal) ||
-                    name.StartsWith("Material tray", StringComparison.Ordinal) ||
-                    name.StartsWith("Cargo shelf", StringComparison.Ordinal) ||
-                    name.StartsWith("Damage crack", StringComparison.Ordinal) ||
+                renderer.enabled = name.StartsWith("Cargo shelf", StringComparison.Ordinal) ||
                     name == "Supply lever" || name == "Fuel cap" || name == "Navigation chart" ||
-                    name.StartsWith("Sign ENGINE", StringComparison.Ordinal) ||
-                    name.StartsWith("Sign FUEL", StringComparison.Ordinal) ||
-                    name.StartsWith("Sign ELECTRIC", StringComparison.Ordinal) ||
-                    name.StartsWith("Sign NAV", StringComparison.Ordinal) ||
-                    name.StartsWith("Sign HULL", StringComparison.Ordinal);
+                    name == "Sign FUEL · 120 L" || name == "Sign TOOLS / FIRE";
             }
+            session.aircraft.ConfigureInteractions();
             EditorUtility.SetDirty(session);
             EditorUtility.SetDirty(session.aircraft);
         }

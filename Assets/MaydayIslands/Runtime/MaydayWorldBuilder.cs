@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
@@ -11,7 +10,7 @@ namespace Mayday
         {
             var root=new GameObject("MAYDAY ISLANDS");
             var session=root.AddComponent<MaydaySession>();session.balance=balance;
-            var environment=MaydayModels.Root("Archipelago • 9 islands",root.transform);
+            var environment=MaydayModels.Root(MaydayArchipelago.EnvironmentName,root.transform);
             var sea=MaydayModels.Box("Open sea",environment.transform,new(-200,0,2300),new(16000,.18f,16000),MaydayModels.Mat("Turquoise ocean",new(.05f,.48f,.58f),.3f,.78f),false);
             var waterShader=Shader.Find("Mayday/Ocean");if(waterShader){var water=new Material(waterShader){name="Living turquoise sea"};sea.GetComponent<Renderer>().sharedMaterial=water;}
             var sun=MaydayModels.Root("Golden afternoon sun",root.transform);sun.transform.rotation=Quaternion.Euler(42,-32,0);
@@ -26,6 +25,7 @@ namespace Mayday
             var bloom=post.sharedProfile.Add<Bloom>();bloom.intensity.Override(.18f);bloom.threshold.Override(1.2f);
             var color=post.sharedProfile.Add<ColorAdjustments>();color.postExposure.Override(.15f);color.saturation.Override(8);
             for(int i=0;i<MaydayRules.Islands.Length;i++)BuildIsland(environment.transform,i);
+            MaydayArchipelagoGeometry.BuildAllIslets(environment.transform);
             var aircraft=MaydayModels.Aircraft(root.transform);session.aircraft=aircraft.AddComponent<AircraftController>();
             session.aircraft.smokeShader=Shader.Find("Mayday/Smoke");
             var p=aircraft.transform;
@@ -47,21 +47,8 @@ namespace Mayday
         static void BuildIsland(Transform parent,int index)
         {
             var d=MaydayRules.Islands[index];var island=MaydayModels.Root(d.id+" • "+d.title,parent,d.center);var p=island.transform;
-            var rng=new System.Random(1773+index*319);
-            float Rand(float a,float b)=>(float)(a+rng.NextDouble()*(b-a));
-            var v=new List<Vector3>();var t=new List<int>();const int segments=64;
-            float[] radii={0,170,214,264,320,358};float[] heights={12,12,11.6f,6.7f,.6f,-5};
-            for(int ring=0;ring<radii.Length;ring++)for(int s=0;s<segments;s++)
-            {
-                float a=s*2*Mathf.PI/segments;float variation=ring<2?1:1+.065f*Mathf.Sin(a*5+index)+.035f*Mathf.Cos(a*9);
-                v.Add(new(Mathf.Cos(a)*radii[ring]*variation,heights[ring],Mathf.Sin(a)*radii[ring]*variation));
-            }
+            MaydayArchipelagoGeometry.BuildMain(p,index);
             var sand=MaydayModels.Mat("Golden sand",new(.81f,.70f,.45f));
-            for(int ring=0;ring<radii.Length-1;ring++)
-            {
-                t.Clear();for(int s=0;s<segments;s++){int a=ring*segments+s,b=ring*segments+(s+1)%segments,c=b+segments,e=a+segments;t.AddRange(new[]{a,b,c,a,c,e});}
-                MaydayModels.MeshObject("Island ring "+ring,p,MaydayModels.FlatMesh(d.id+" terrain "+ring,v,t),ring<2?MaydayModels.Mat("Island turf "+index,d.color):sand,true);
-            }
             var road=MaydayModels.Mat("Runway asphalt",new(.15f,.23f,.24f));
             MaydayModels.Box("Runway 36 / 18",p,new(0,12.13f,0),new(24,.2f,380),road);
             MaydayModels.Box("Apron",p,new(-36,12.12f,-107),new(50,.16f,72),road);
@@ -85,7 +72,10 @@ namespace Mayday
             for(int j=0;j<kinds.Length;j++)
             {
                 float amount=kinds[j]==ItemKind.Fuel?20:kinds[j]==ItemKind.FlareGun?8:kinds[j]<=ItemKind.Sealant?4:1;
-                MaydayModels.Item(p,d.id+"-supply-"+j,kinds[j],amount,new(-68+(j%5)*1.55f,12.4f,-80+(j/5)*3.5f));
+                Vector3 position=j>=6?p.InverseTransformPoint(MaydayArchipelago.SupplyPosition(index,j)):
+                    new Vector3(-68+(j%5)*1.55f,12.4f,-80+(j/5)*3.5f);
+                var item=MaydayModels.Item(p,d.id+"-supply-"+j,kinds[j],amount,position);
+                if(j>=6)item.transform.rotation=Quaternion.Euler(0,MaydayArchipelago.SupplyShore(index,j==6||j==9).rotation,0);
             }
             // Tutorial supplies are visible beside the apron, before the longer warehouse trip.
             if(index==0)
@@ -100,22 +90,9 @@ namespace Mayday
             MaydayModels.Station(p,d.id+"-save","안전 착륙 체크포인트",StationKind.Checkpoint,index,new(-32,13,-105),new(1.2f,1.8f,1));
             MaydayModels.Box("Flight log kiosk",p,new(-32,12.8f,-105),new(.8f,1.6f,.5f),MaydayModels.Teal);
             MaydayModels.Label(p,"FLIGHT LOG",new(-32,14,-105),.3f,MaydayModels.Teal.color);
-            for(int j=0;j<55;j++)
-            {
-                float angle=Rand(0,Mathf.PI*2),radius=Rand(95,225);Vector3 pos=new(Mathf.Cos(angle)*radius,12,Mathf.Sin(angle)*radius);
-                if(Mathf.Abs(pos.x)<32||Vector3.Distance(pos,new(-73,12,-83))<29)continue;
-                if(radius>210)pos.y=10;
-                if(j%4!=0)MaydayModels.Palm(p,pos,Rand(.8f,1.5f),Rand(0,360));
-                else MaydayModels.Shape("Coastal boulder",p,PrimitiveType.Sphere,pos+Vector3.up*1.8f,new(Rand(4,9),Rand(3,7),Rand(4,9)),MaydayModels.Mat("Coastal stone",new(.42f,.48f,.43f)),true);
-            }
-            for(int j=0;j<10;j++)
-            {
-                var cloud=MaydayModels.Root("Trade wind cloud",p,new(Rand(-600,600),Rand(175,310),Rand(-650,650)));
-                for(int k=0;k<3;k++)MaydayModels.Shape("Cloud lobe",cloud.transform,PrimitiveType.Sphere,new(k*19,0,0),new(57,18+9*k,34),MaydayModels.Mat("Cloud cream",new(.89f,.93f,.90f)),false);
-            }
             // Landmark families distinguish the experimental islands without making them required stops.
             if(index==3)BuildLighthouse(p,new(67,12,100));
-            else if(index==2)BuildShipwreck(p,new(95,7,228));
+            else if(index==2)BuildShipwreck(p,new(116,3,186));
             else if(index==5)BuildWindmill(p,new(78,12,115));
             else if(index==7)BuildTower(p,new(68,12,70),true);
             else if(index==8)BuildGreenhouse(p,new(60,12,74));

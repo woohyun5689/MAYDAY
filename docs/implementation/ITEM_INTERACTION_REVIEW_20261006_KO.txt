@@ -1,0 +1,257 @@
+MAYDAY 아이템 상호작용 정적 검토 기록
+검토일: 2026-10-06
+대상 프로젝트: C:/Users/admin/Desktop/mayday_unity
+
+검토 범위와 한계
+사용자 요청은 모든 아이템의 상호작용 확인이며, 확인 방법은 사용자가 선택한
+“코드·설정 검토만 진행”으로 한정한다. 이 문서의 에셋 검토는 저장된 C# 소스,
+Unity 씬·프리팹·리소스 YAML, FBX 메타 파일, 모델 설명 JSON의 읽기에 근거한다.
+일반 Python과 PowerShell은 파일 텍스트와 참조를 열거하는 용도로만 사용했다.
+테스트, Unity Play, 컴파일러, Unity 새로고침, 빌드는 실행하지 않았다.
+실제 실행 시 조작감, 물리 충돌, 표시 모습, 애니메이션, 멀티플레이 동작은 미확인이다.
+이 기록은 “전체 상호작용에 문제가 없다”는 보장이 아니다.
+후속 로직 검토 및 수정 결과는 이 문서 뒤에 별도 기록한다.
+
+현재 씬의 아이템 목록
+대상: Assets/MaydayIslands/Scenes/MaydayIslands.unity
+저장된 WorldItem 루트: 96개
+실사용 모델 연결 대상: 94개, 8종
+기존 저장 데이터 호환용 Tool: 2개
+
+종류                  개수    개별 initialAmount    모델
+Metal / 금속           19     4                     MAYDAY_MetalParts
+Electronics / 전자부품  9      4                     MAYDAY_ElectronicsParts
+Sealant / 실란트        9      4                     MAYDAY_Sealant
+Fuel / 연료             28     20                    MAYDAY_FuelCan
+Extinguisher / 소화기   2      100                   MAYDAY_Extinguisher
+Ration / 식량           9      1                     MAYDAY_Ration
+Water / 물              9      1                     MAYDAY_WaterBottle
+FlareGun / 신호탄       9      8                     MAYDAY_FlareLauncher
+Tool / 구형 공구        2      1                     연결 제외
+
+96개 모두 ID가 비어 있지 않으며 ID 중복이 없다. 종류와 초기 수량의
+직렬화 값은 위 목록과 일치한다. 저장된 씬에서는 96개 루트가 활성 상태지만,
+구형 Tool 2개는 시작 시 마이그레이션과 표시 정리 대상이다.
+
+94개 실사용 아이템마다 종류가 일치하는 활성 MaydayPropVisualBinding이 1개씩 있다.
+96개 루트마다 활성 BoxCollider가 정확히 1개 있으며 활성 자식 충돌체는 없다.
+부착 모델에 대한 누락·중복 바인딩, 잘못된 종류 매핑은 발견하지 못했다.
+이는 저장된 설정의 결과이며 실제 물리 가림이나 도달 가능성의 실행 검증은 아니다.
+
+모델·리소스·프리팹 연결
+라이브러리: Assets/MAYDAY/GameplayProps/Resources/MAYDAY/GameplayProps.asset
+동일 Resources/MAYDAY/GameplayProps 경로의 라이브러리는 1개다.
+itemPrefabs 배열은 ItemKind의 9개 인덱스를 유지하고 구형 Tool 인덱스 4만 비어 있다.
+나머지 8개 인덱스는 각각의 실사용 모델 프리팹에 연결되어 있다.
+repairKitPrefabs는 엔진, 연료, 전기, 항법, 동체의 계통 인덱스 0~4 순서와 일치한다.
+repairHammer는 별도 수리 망치 프리팹에 연결되어 있다.
+craftingIcons 8개는 재료 3종과 수리 키트 5종 순서로 연결되어 있다.
+
+Assets/MAYDAY/GameplayProps/Prefabs의 모델 프리팹 14개는 각각 이름이 맞는 FBX를 참조한다.
+14개 모델 프리팹에는 WorldItem 컴포넌트가 없어 게임 아이템 ID를 중복 생성하지 않는다.
+줍기 모델 8개는 자체 BoxCollider를 가지며, 월드 아이템에 부착할 때 이 자식
+충돌체가 제거되고 WorldItem 루트 충돌체가 사용된다.
+수리 키트 5개와 망치 1개는 물리 줍기 아이템이 아닌 인벤토리·연출용 모델이다.
+
+Assets/MaydayIslands/Prefabs의 실사용 아이템 프리팹 16개는 8종 각각 2개씩이며,
+각각 WorldItem 1개와 종류가 맞는 모델 바인딩 1개를 가진다.
+Tool.prefab와 Tool 2.prefab는 호환용 구형 공구로 모델 연결에서 제외되어 있다.
+조사한 프리팹, 리소스와 FBX 메타의 모델·재질 GUID 참조는 파일로 해석된다.
+Assets의 .meta 목록에서 중복 GUID는 발견하지 못했다.
+
+관련 소스
+Assets/MaydayIslands/Runtime/MaydayData.cs: ItemKind와 StationKind
+Assets/MaydayIslands/Runtime/MaydayPropLibrary.cs: 라이브러리 경로와 배열
+Assets/MaydayIslands/Runtime/MaydayPropVisuals.cs: 모델 부착, 기존 모델 숨김,
+  루트 충돌체 유지, 자식 충돌체 제거, Tool 제외
+Assets/MaydayIslands/Runtime/WorldItem.cs: 표시 중인 모델 경계에 맞춘 FitCollider
+Assets/MaydayIslands/Runtime/MaydayPropVisualBinding.cs: 모델 출처와 아이템 종류
+
+현재 씬의 상호작용 지점
+WorldStation: 총 41개, ID 중복·누락 없음
+Cargo: 12개, 슬롯 인덱스 0~11
+Repair: 5개, 계통 인덱스 0~4
+Service: 9개, 섬 인덱스 0~8
+Checkpoint: 9개, 섬 인덱스 0~8
+Door: 2개, 탑승·하차
+Pilot, FuelPort, Supply, Navigation: 각각 1개
+저장된 각 지점에는 활성 루트 BoxCollider가 있다.
+
+구형 지점과 아이템의 처리
+AircraftController는 시작 시 기존 Repair 지점의 충돌체를 정리한다.
+repair-0은 기내 엔진 화재 진압 대상으로 유지하고 repair-1~4의 충돌체는 끈다.
+실제 수리 키트 작업은 MaydayRepairSites의 부품 접촉 지점을 사용한다.
+구형 Tool의 렌더러·충돌체는 AircraftController에서 비활성화한다.
+MaydayCrafting.MigrateCraftingState는 구형 Tool을 소비 상태로 바꾸고
+소유자, 손의 보유 ID, 슬롯·트레이 예약을 정리한다.
+따라서 씬 YAML에서 Tool과 예전 수리 지점이 보이는 사실만으로 연결 오류로 판단하지 않는다.
+
+상호작용 검토 범위표
+아래 “검토”는 에셋 담당의 정적 확인 범위다. 게임 로직의 전체 조건과
+상태 전이는 별도 로직 검토 결과를 함께 확인해야 한다.
+
+줍기 / Pickup
+대상: 재료 3종과 휴대품 5종
+검토: 94개 모델·ID·루트 충돌체·종류 매핑 확인. 재료가 인벤토리로 수집되는 코드 확인.
+근거: Assets/MaydayIslands/Runtime/MaydaySession.cs의 Execute 아이템 분기
+      Assets/MaydayIslands/Runtime/MaydayCrafting.cs의 CollectMaterial
+      Assets/MaydayIslands/Runtime/WorldItem.cs
+미확인: 실제 시선 선택, 장애물 가림, 손 닿는 거리.
+
+들고 이동 / Carry
+대상: 연료통, 소화기, 식량, 물, 신호탄 발사기
+검토: PresentItems의 소유 상태 표시와 Grip 탐색 코드, 모델 JSON의 Grip 표식 확인.
+근거: Assets/MaydayIslands/Runtime/MaydaySession.cs의 PresentItems 및 운반 배치 코드
+      Assets/MaydayIslands/Runtime/MaydayRepairMotion.cs의 PresentSingleHandCarry
+      Assets/MAYDAY/GameplayProps/Models의 각 모델 JSON
+미확인: FBX를 실제로 표시한 손 위치, 체형별 겹침, 네트워크 표시.
+
+내려놓기 / Drop
+검토: 루트 충돌체가 단일이며 자식 충돌체가 제거되는 설정 확인.
+      Drop과 PresentItems의 소유·위치·충돌체 전환 소스를 읽음.
+근거: Assets/MaydayIslands/Runtime/MaydaySession.cs의 Drop 및 PresentItems
+      Assets/MaydayIslands/Runtime/MaydayPropVisuals.cs
+미확인: 지형·기내 바닥 접촉, 실제 겹침, 동시에 이동 중인 기체에서의 결과.
+
+화물 적재·회수 / Cargo
+검토: Cargo 지점 12개와 고유 슬롯 인덱스 확인. 적재·회수 분기 소스를 읽음.
+근거: Assets/MaydayIslands/Runtime/MaydaySession.cs의 Interact, StationKind.Cargo
+미확인: 실제 슬롯 접근·가림과 네트워크 동시 적재 결과.
+
+사용 / Use
+대상: 소화기, 신호탄 발사기
+검토: 각 모델 참조, 소화기 Grip·Spray 및 발사기 Grip·Muzzle 설명 표식 확인.
+      UseHeld와 소화용 repair-0 유지 코드를 읽음.
+근거: Assets/MaydayIslands/Runtime/MaydaySession.cs의 UseHeld
+      Assets/MaydayIslands/Runtime/AircraftController.cs의 수리 지점 정리 코드
+미확인: 실제 명중·진화 판정, 사용 연출, 반복 입력과 멀티플레이 결과.
+
+소비 / Consumption
+대상: 식량, 물
+검토: 모델·초기 수량·바인딩 및 UseHeld의 소비 상태 갱신 코드를 읽음.
+근거: Assets/MaydayIslands/Runtime/MaydaySession.cs의 UseHeld 및 PresentItems
+미확인: 실행 시 UI 갱신, 소모·회복 결과와 저장 복원 결과.
+
+주유·소화기 충전 / Refill
+검토: FuelPort 1개, Supply 1개, Service 9개 연결 확인. 주유·충전 분기를 읽음.
+근거: Assets/MaydayIslands/Runtime/MaydaySession.cs의 Refuel 및 Interact
+      Assets/MaydayIslands/Runtime/MaydayData.cs의 TransferFuel
+미확인: 실제 접근성, 공급 차단 절차, 연료 이동 속도와 연속 입력.
+
+재료 수집·제작 / Material Craft
+검토: 재료 3종 모델·아이콘, 키트 5종 매핑 확인. CollectMaterial과
+      ExecuteCrafting의 제작 재료 차감 및 키트 증가 소스를 읽음.
+근거: Assets/MaydayIslands/Runtime/MaydayCrafting.cs
+      Assets/MAYDAY/GameplayProps/Resources/MAYDAY/GameplayProps.asset
+미확인: 실행 중 수량·UI·멀티플레이 경쟁 조건.
+
+수리 키트 / Repair Kit
+검토: 계통별 키트 5종 및 망치 분리 연결 확인. RepairIssue,
+      ExecuteCrafting, TickKitRepair, 망치 연출 소스의 연결 위치를 읽음.
+근거: Assets/MaydayIslands/Runtime/MaydayCrafting.cs
+      Assets/MaydayIslands/Runtime/MaydayRepairSites.cs
+      Assets/MaydayIslands/Runtime/MaydayRepairMotion.cs
+미확인: 실제 수리 지점 접근과 애니메이션 접촉, 취소·완료 타이밍, 외형 복구.
+
+저장·불러오기 / Save Load
+검토: 씬 아이템 ID 고유성, 종류 숫자 유지, 구형 Tool 마이그레이션 확인.
+      SaveCheckpoint, LoadCheckpoint, ApplySnapshot의 위치를 확인했으며
+      저장·네트워크 전체 상태 검증은 에셋 검토 범위 밖이다.
+근거: Assets/MaydayIslands/Runtime/MaydaySession.cs
+      Assets/MaydayIslands/Runtime/MaydayCrafting.cs의 MigrateCraftingState
+미확인: 실제 저장 파일 생성·복원, 재접속, 멀티플레이 소유권 전환.
+
+에셋 검토 결론
+이번 파일 검토 범위에서는 누락된 아이템 모델, 잘못된 종류 바인딩,
+중복 아이템 ID, 누락된 GUID 참조, 활성 자식 충돌체를 발견하지 못했다.
+실행하지 않은 상호작용까지 정상이라고 단정하지 않는다.
+
+후속 게임 로직 검토 및 수정 결과
+아래 결과는 소스의 입력 경로와 상태 변경을 대조한 정적 검토다.
+수정된 코드도 실제 실행 결과로 확인한 것은 아니다.
+
+1. 물품을 든 상태의 E 수리와 TAB 수리 조건 통일
+기존에는 TAB의 키트 사용은 손의 물품을 보존하고 정비할 수 있었지만,
+E 수리 대상 선택에는 빈손 조건이 있어 같은 작업이 막혔다.
+E에서도 손의 물품을 보존한 채 수리를 시작할 수 있게 했다.
+실제 물품·주유구·화물칸·출입문 선택을 넓은 수리 판정 범위보다 우선한다.
+연료 캡은 주유와 수리가 겹치는 곳이므로 연료통을 들면 주유를 우선하며,
+그 외에는 선택한 연료 키트와 정비 조건이 충족될 때 수리를 선택한다.
+관련: MaydayPlayer.UpdateTarget, TrySelectRepairTarget, SelectTarget
+
+2. LAN 참가자의 항법 지도 상호작용
+항법 장치 E 명령은 호스트의 Interact에서 처리되지만, 지도는 로컬 UI라서
+원격 참가자에게 열리지 않았다. 거리·시야·이용 조건을 통과한 항법 장치는
+입력한 플레이어의 지도 UI를 직접 열도록 변경했다.
+관련: MaydayPlayer.Update의 Navigation 분기
+
+3. 식량·물 소비 후 소유권과 화물 예약 정리
+기존에는 consumed와 actor.held만 변경하여 사용이 끝난 아이템에 이전
+소유자와 슬롯 정보가 남았다. 이제 수량을 0으로 하고 owner, slot, tray,
+homeSlot도 해제한다. UseHeld는 현재 플레이어 소유 물품인지 확인한다.
+이전 저장에 남아 있는 소비 완료 물품의 참조도 검증 시 정리한다.
+관련: MaydaySession.UseHeld, ValidateSnapshot
+
+4. 3인칭 신호탄 조준
+기존에는 뒤쪽 카메라의 방향을 그대로 캐릭터 눈 위치에서 발사하여
+가까운 대상에서 조준점과 판정선이 평행하게 어긋날 수 있었다.
+카메라 조준선의 목표점을 구한 뒤 캐릭터 눈에서 그 점을 향하도록 변경했다.
+호스트의 최종 명중 검사는 캐릭터 눈에서 수행하므로 벽 차단은 유지한다.
+관련: MaydayPlayer.FlareAim, MaydaySession.UseHeld
+
+5. 호스트 연결 종료 후 물품과 1인 진행 복구
+기존에는 연결이 끊겨도 IsClient가 남아 1인 계속하기 이후 명령과
+시뮬레이션이 멈출 수 있었다. 이제 마지막 수신 상태를 일시 정지한
+1인 상태로 전환하고, 진행 중 정비를 키트 차감 없이 취소한다.
+다른 승무원의 휴대품은 내려놓고 재료·키트는 남은 플레이어에게 이전한다.
+로컬 플레이어, 소유 아이템, 조종석의 ID를 함께 정리한다.
+자동 네트워크 호스트 승계 기능을 추가한 것은 아니다.
+관련: MaydayNetwork.ContinueOfflineAfterHostDisconnect
+
+6. 저장 권한과 네트워크 연결 상태 처리
+원격 save 명령은 차단됐지만 체크포인트 interact로 호스트의 저장을
+호출할 수 있었으므로 체크포인트 지점에도 호스트 권한 조건을 추가했다.
+연결·종료 등 내부 이벤트는 로컬 전송 계층에서 생성한 이벤트만 처리한다.
+참가할 상태가 유효하지 않으면 로컬 플레이어 ID를 바꾸기 전에 연결을
+종료하고 안내하여, 기존 상태에서 플레이어를 찾을 수 없게 되는 일을 막는다.
+관련: MaydaySession.Interact, MaydayNetwork.Handle, Received
+
+7. 아이템 저장·동기화 상태의 일관성 검사
+null/중복 아이템과 승무원, 잘못된 종류, 유한하지 않은 좌표,
+없는 소유자, 손의 아이템과 소유자의 불일치, 한 명의 다중 소유,
+존재하지 않는 슬롯·트레이, 서로 다른 아이템의 슬롯 중복 예약을 거부한다.
+소비 완료 물품의 오래된 참조만 정리하며 미소비 물품을 임의로 삭제하지 않는다.
+빈 연료통·소화기, 보관 슬롯 예약을 유지한 휴대품·내려놓은 물품,
+물품을 든 채 진행하는 수리, 구형 Tool·재료 받침대의 이전은 허용한다.
+같은 아이템의 slot과 homeSlot이 같은 것은 정상 예약으로 취급한다.
+관련: MaydaySession.ValidateSnapshot, ClaimSnapshotCargo
+
+8. 주유 준비 안내와 이전 저장의 재료 보관 한도
+전기·항법 등 공급 차단에도 표시되던 '주유 준비'를 엔진 계통에만 표시한다.
+구형 받침대 재료를 인벤토리로 이전할 때 받는 사람 개인 수량만 보던 것을
+현재 재료 수집·저장 검증과 같은 승무원 합산 한도로 통일했다.
+한도 초과 물품은 삭제하거나 이동하지 않고 기존 월드 상태로 보존한다.
+관련: MaydayCraftingUI.RepairPanel, MaydayCrafting.MigrateCraftingState
+
+추가로 대조한 로직
+- 재료 3종은 E로 개인 재료 수량에 합산되고 원래 월드 물품은 소비된다.
+- 휴대품은 한 사람당 하나이며 줍기·화물 회수는 소유권을 바꾼다.
+- G 내려놓기, 화물 적재·회수, 기내/외 출입 시 소유 공간 변경을 확인했다.
+- 주유는 정차, 엔진 공급 차단, 연료통 보유를 요구하며 남은 양과 탱크 용량에 제한된다.
+- 소화기 사용은 잔량을 줄이고, 대상·거리 조건 충족 시 화재를 줄인다.
+- 소화기 충전은 정차한 상태에서 Service 지점을 이용한다.
+- 식량·물은 해당 상태 수치와 체력을 상한 내에서 회복한다.
+- 신호탄은 남은 탄수와 발사 간격을 확인하고 호스트에서 명중을 판정한다.
+- 키트 5종의 재료 비용, 완료 시 키트 1개 소비, 취소 시 보존,
+  같은 계통의 중복 정비 제한과 정비 도중 손 물품 표시 보존 경로를 확인했다.
+- 저장은 안전 정차·정비 종료 조건을 확인하며 임시 파일/체크섬/백업을 사용한다.
+
+검토 마감
+이번에 변경한 Player, Session, Network 추적 파일의 git diff --check는
+공백 오류 없이 끝났고, Crafting 및 CraftingUI 파일에도 줄 끝 공백이 없었다.
+전체 작업 트리의 동일 검사는 기존 Unity 씬·컨트롤러·프리팹 YAML에서
+빈 값 뒤 공백을 보고했다. 해당 생성 파일의 서식을 일괄 변경하지 않았다.
+컴파일 확인과 기능 실행은 하지 않았다. 테스트 및 Unity Play도 실행하지 않았다.
+실제 조준·접근성, 충돌체 겹침, 애니메이션 손 접촉, 동시에 누르는 입력,
+두 개 이상의 클라이언트와 실제 저장 복원은 실행 검증이 남아 있다.
+나무 벌목·돌 채광은 향후 확장 초안이며 현재 구현된 8종 아이템의 검토와 구분한다.

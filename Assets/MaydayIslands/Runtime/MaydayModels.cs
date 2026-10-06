@@ -134,11 +134,10 @@ namespace Mayday
             for(int i=0;i<5;i++)
             {
                 float z=-3.35f+i*1.53f;
-                Box("Maintenance panel "+i,p,new(1.72f,1.3f,z),new(.16f,.78f,1.05f),Teal);
-                Box("Panel signal "+i,p,new(1.62f,1.53f,z-.32f),new(.04f,.11f,.11f),Gold,false);
-                Label(p,new[]{"ENGINE","FUEL","ELECTRIC","NAV","HULL"}[i],new(1.618f,1.43f,z),.18f,Color.white,new(0,90,0));
-                Box("Material tray "+i,p,new(1.39f,.67f,z),new(.64f,.08f,1.02f),Metal);
-                Station(p,"repair-"+i,MaydayRules.Systems[i]+" 정비 패널",StationKind.Repair,i,new(1.47f,1.22f,z),new(.5f,1.0f,1.1f));
+                // Keep stable IDs for old checkpoints and a fire-extinguisher target.
+                // Crafting/repair no longer needs physical panels or material trays.
+                var station=Station(p,"repair-"+i,i==0?"엔진 화재 진압":MaydayRules.Systems[i],StationKind.Repair,i,new(1.47f,1.22f,z),new(.5f,1.0f,1.1f));
+                station.GetComponent<Collider>().enabled=i==0;
             }
             for(int i=0;i<12;i++)
             {
@@ -155,15 +154,17 @@ namespace Mayday
             Label(p,"FUEL · 120 L",new(2.04f,.75f,-3.6f),.22f,Teal.color,new(0,-90,0));
             Station(p,"nav","항로 지도",StationKind.Navigation,0,new(1.23f,1.32f,4.65f),new(.6f,.6f,.8f));
             Box("Navigation chart",p,new(1.22f,1.28f,4.65f),new(.65f,.12f,.8f),Gold,false);
-            // Damage details are physical meshes, enabled from domain state by AircraftController.
-            for(int i=0;i<8;i++)Box("Damage crack "+i,p,new(2.7f+i*.76f,3.005f,.9f-i*.12f),new(.06f,.02f,.65f),Dark,false,new(0,(i%2==0?30:-40),0));
+            // Runtime damage is attached to the current aircraft's real repair surfaces.
             return plane;
         }
         public static GameObject Item(Transform parent, string id, ItemKind kind, float amount, Vector3 pos)
         {
-            var g=Root(id,parent,pos);var item=g.AddComponent<WorldItem>();item.id=id;item.kind=kind;item.initialAmount=amount;
+            var g=Root(id,parent,pos);bool active=g.activeSelf;g.SetActive(false);
+            // Assign kind before Awake: otherwise runtime-created items would
+            // briefly instantiate the enum's default Metal visual.
+            var item=g.AddComponent<WorldItem>();item.id=id;item.kind=kind;item.initialAmount=amount;
             var p=g.transform;
-            switch(kind)
+            if(!MaydayPropVisuals.Apply(item)) switch(kind)
             {
                 case ItemKind.Fuel:
                     Box("Jerry can",p,new(0,.28f,0),new(.45f,.57f,.27f),Gold,false);
@@ -188,7 +189,8 @@ namespace Mayday
                     Box("Strap A",p,new(-.2f,.24f,0),new(.055f,.49f,.51f),Metal,false);
                     Box("Strap B",p,new(.2f,.24f,0),new(.055f,.49f,.51f),Metal,false);break;
             }
-            g.AddComponent<BoxCollider>().center=new(0,.27f,0);g.GetComponent<BoxCollider>().size=new(.61f,.63f,.51f);
+            if(!g.GetComponent<BoxCollider>())g.AddComponent<BoxCollider>();
+            item.FitCollider();g.SetActive(active);
             return g;
         }
         public static GameObject Character(Transform parent,int index)

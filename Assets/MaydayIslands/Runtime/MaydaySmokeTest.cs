@@ -12,6 +12,9 @@ namespace Mayday
     {
         [Serializable] public class Report { public bool passed;public List<string> checks=new();public string error;public string version=MaydayRules.Version; }
         MaydaySession s;Report report=new();
+        bool inputSettingsCaptured;
+        InputSettings.BackgroundBehavior backgroundBehavior;
+        InputSettings.EditorInputBehaviorInPlayMode editorInputBehavior;
         public static string Output
         {
             get
@@ -39,15 +42,31 @@ namespace Mayday
         bool Command(string action,string target=null,float value=0)=>s.Execute(s.LocalActorId,new PlayerCommand{action=action,target=target,value=value,sequence=s.player.NextSequence()});
         IEnumerator Run()
         {
+            backgroundBehavior=InputSystem.settings.backgroundBehavior;
+            editorInputBehavior=InputSystem.settings.editorInputBehaviorInPlayMode;inputSettingsCaptured=true;
+            InputSystem.settings.backgroundBehavior=InputSettings.BackgroundBehavior.IgnoreFocus;
+            InputSystem.settings.editorInputBehaviorInPlayMode=InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
+            try{yield return RunScenario();}
+            finally{RestoreInputSettings();}
+        }
+        void RestoreInputSettings()
+        {
+            if(!inputSettingsCaptured)return;inputSettingsCaptured=false;
+            InputSystem.settings.backgroundBehavior=backgroundBehavior;
+            InputSystem.settings.editorInputBehaviorInPlayMode=editorInputBehavior;
+        }
+        void OnDisable(){RestoreInputSettings();}
+        IEnumerator RunScenario()
+        {
             Directory.CreateDirectory(Output);s.SaveOverride=Path.Combine(Output,"test-checkpoint.json");s.BeginSolo();
             string original=JsonUtility.ToJson(s.State);
             yield return null;
             bool stage=true;
             var keyboard=Keyboard.current??InputSystem.AddDevice<Keyboard>();
-            InputSystem.QueueStateEvent(keyboard,new KeyboardState(Key.Tab));yield return null;yield return null;
-            try{Check(s.MapOpen,"Input System Tab opens route map");}catch(Exception e){report.error=e.ToString();stage=false;}
+            InputSystem.QueueStateEvent(keyboard,new KeyboardState(Key.M));yield return null;yield return null;
+            try{Check(s.MapOpen&&!s.CraftingOpen,"Input System M opens route map");}catch(Exception e){report.error=e.ToString();stage=false;}
             InputSystem.QueueStateEvent(keyboard,new KeyboardState());yield return null;yield return null;
-            InputSystem.QueueStateEvent(keyboard,new KeyboardState(Key.Tab));yield return null;yield return null;
+            InputSystem.QueueStateEvent(keyboard,new KeyboardState(Key.M));yield return null;yield return null;
             InputSystem.QueueStateEvent(keyboard,new KeyboardState());yield return null;yield return null;
             Vector3 beforeWalk=s.LocalActor.position;
             InputSystem.QueueStateEvent(keyboard,new KeyboardState(Key.W));yield return new WaitForSeconds(.3f);
@@ -61,28 +80,26 @@ namespace Mayday
                 Check(Mathf.Approximately(s.State.aircraft.assist,7),"Initial pilot assist is 7 seconds");
                 MoveActor(new(-11,12.4f,-104.4f),false);
                 Check(Command("pickup","tutorial-metal"),"Physical metal pickup passes range and line of sight");
-                Check(!Command("pickup","tutorial-fuel"),"One held object, no duplicate pickup");
+                Check(s.CraftingAmount(0)==4&&string.IsNullOrEmpty(s.LocalActor.held)&&!Command("pickup","tutorial-metal"),"Collected metal enters inventory once without occupying the hand");
                 MoveActor(new(0,.25f,-3.35f),true);
-                Check(Command("interact","repair-0"),"Material deposited in engine tray");
-                MoveActor(new(-.4f,.25f,-4.25f),true);
-                Check(Command("pickup","tool-0"),"Cabin tool accessible");
-                MoveActor(new(0,.25f,-3.35f),true);
-                Check(Command("work","repair-0"),"Engine repair accepts tool and two metal units");
+                Check(Command("craft",value:0)&&s.CraftingAmount(0)==2&&s.RepairKitCount(0)==1,"Crafting consumes two metal and creates one engine kit");
+                Check(s.Item("tool-0")==null&&!Command("interact","repair-0"),"UI repair replaces the retired tool and station workflow");
+                Check(Command("repair-kit",value:0),"Engine repair accepts an inventory kit near the aircraft");
             }
             catch(Exception e){report.error=e.ToString();stage=false;}
             if(stage)
             {
-                for(float t=0;t<1.1f;t+=.08f){Command("work","repair-0");yield return new WaitForSeconds(.08f);}
+                yield return new WaitForSeconds(1.1f);Command("cancel-repair");
                 yield return new WaitForSeconds(.4f);
-                try{Check(s.State.aircraft.health[0]==35&&s.Item("tutorial-metal").amount==4,"Cancelled repair consumes nothing and does not heal");}
+                try{Check(s.State.aircraft.health[0]==35&&s.CraftingAmount(0)==2&&s.RepairKitCount(0)==1,"Cancelled repair retains the kit and does not heal");}
                 catch(Exception e){report.error=e.ToString();stage=false;}
             }
             if(stage)
             {
-                for(float t=0;t<8.25f;t+=.08f){Command("work","repair-0");yield return new WaitForSeconds(.08f);}
+                Command("repair-kit",value:0);yield return new WaitForSeconds(8.3f);
                 try
                 {
-                    Check(s.State.aircraft.health[0]==60&&s.Item("tutorial-metal").amount==2,"8-second engine repair commits +25 and metal 2 once; health="+s.State.aircraft.health[0]+" metal="+s.Item("tutorial-metal").amount+" progress="+s.RepairProgress(0)+" actor="+s.LocalActor.position+" notice="+s.Notice);
+                    Check(s.State.aircraft.health[0]==60&&s.CraftingAmount(0)==2&&s.RepairKitCount(0)==0,"8-second engine repair commits +25 and one kit once; health="+s.State.aircraft.health[0]+" metal="+s.CraftingAmount(0)+" kits="+s.RepairKitCount(0)+" progress="+s.RepairProgress(0)+" actor="+s.LocalActor.position+" notice="+s.Notice);
                     Command("drop");MoveActor(s.State.aircraft.position+new Vector3(3.15f,-1.1f,-3.6f),false);
                     var can=s.Item("tutorial-fuel");can.owner=0;s.LocalActor.held=can.id;s.State.aircraft.isolated[0]=true;
                     Check(s.Refuel(s.LocalActor,1.4f),"Ground refuelling accepted with engine isolated");
@@ -112,10 +129,10 @@ namespace Mayday
                 a.isolated[0]=a.isolated[1]=false;s.aircraft.Present(0);
                 MoveActor(new(0,.25f,-3.35f),true);
                 yield return null;Physics.SyncTransforms();
-                try{Check(Command("pickup","tutorial-metal"),"Remaining repair materials can be picked back up");}
+                try{Check(s.CraftingAmount(0)==2&&s.Item("tutorial-metal")==null,"Remaining collected material stays in inventory without respawning the world item");}
                 catch(Exception e){report.error=e.ToString();stage=false;}
                 MoveActor(new(0,.25f,-3.65f),true);
-                if(stage)try{Check(Command("interact","cargo-0"),"Remaining materials stow into a persistent cabin cargo slot");}
+                if(stage)try{Check(string.IsNullOrEmpty(s.LocalActor.held),"Inventory material leaves both hands free for the pilot seat");}
                 catch(Exception e){report.error=e.ToString();stage=false;}
                 MoveActor(new(-.5f,.25f,3.15f),true);
                 if(stage)try
@@ -126,9 +143,9 @@ namespace Mayday
                 catch(Exception e){report.error=e.ToString();stage=false;}
                 if(stage)
                 {
-                    InputSystem.QueueStateEvent(keyboard,new KeyboardState(Key.Space));yield return null;yield return null;
+                    InputSystem.QueueStateEvent(keyboard,new KeyboardState(Key.LeftShift));yield return null;yield return null;
                     InputSystem.QueueStateEvent(keyboard,new KeyboardState());yield return new WaitForSeconds(3.4f);
-                    try{Check(a.departed&&a.ignition,"SPACE starts engine after the real three-second departure check");}
+                    try{Check(a.departed&&a.ignition,"SHIFT starts engine after the real three-second departure check");}
                     catch(Exception e){report.error=e.ToString();stage=false;}
                 }
                 if(stage)
@@ -165,7 +182,7 @@ namespace Mayday
                     Check(s.SaveCheckpoint(),"Safe-ground checkpoint written atomically");
                     float fuel=s.State.aircraft.fuel;s.State.aircraft.fuel=1;
                     Check(s.LoadCheckpoint()&&Mathf.Abs(s.State.aircraft.fuel-fuel)<.01f,"Checkpoint restores exact fuel and persistent item state");
-                    Check(s.State.items.Find(x=>x.id=="tutorial-metal").amount==2,"Checkpoint does not regenerate consumed supplies");
+                    Check(s.CraftingAmount(0)==2&&s.RepairKitCount(0)==0&&s.State.items.Find(x=>x.id=="tutorial-metal").consumed,"Checkpoint restores remaining inventory without regenerating collected supplies or spent kits");
                     s.State.aircraft.fire=10;Check(!s.SaveCheckpoint(),"Unsafe fire checkpoint rejected, earlier save preserved");s.State.aircraft.fire=0;
                 }
                 catch(Exception e){report.error=e.ToString();}

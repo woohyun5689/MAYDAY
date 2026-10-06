@@ -48,7 +48,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4294747773829595128}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -124,6 +124,7 @@ Transform:
   - {fileID: 7487296156427812233}
   - {fileID: 3396497625824156893}
   - {fileID: 2200232444591477181}
+  - {fileID: 1575645705119942105}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2827848873022544840
@@ -160,8 +161,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.61, y: 0.63, z: 0.51}
-  m_Center: {x: 0, y: 0.27, z: 0}
+  m_Size: {x: 0.51500183, y: 0.75030476, z: 0.3455072}
+  m_Center: {x: 0, y: 0.34515238, z: 0.003250122}
 --- !u!1 &6682026557266410678
 GameObject:
   m_ObjectHideFlags: 0
@@ -210,7 +211,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6682026557266410678}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -252,6 +253,54 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &6760585073550902217
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1575645705119942105}
+  - component: {fileID: 9184528192171948694}
+  m_Layer: 0
+  m_Name: MAYDAY Item Visual
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1575645705119942105
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6760585073550902217}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 5314960843857301517}
+  m_Father: {fileID: 2268067273330415697}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &9184528192171948694
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6760585073550902217}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a97a8832904d529a9fd74967ad1c12a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Mayday.MaydayPropVisualBinding
+  sourcePrefab: {fileID: 833447379357104243, guid: 65ffaabe219f1684eb4464ab1e7c1faa, type: 3}
+  kind: 3
+  version: 1
 --- !u!1 &8223075168477385758
 GameObject:
   m_ObjectHideFlags: 0
@@ -300,7 +349,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8223075168477385758}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -342,3 +391,66 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1001 &2242325836176992104
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1575645705119942105}
+    m_Modifications:
+    - target: {fileID: 833447379357104243, guid: 65ffaabe219f1684eb4464ab1e7c1faa, type: 3}
+      propertyPath: m_Name
+      value: MAYDAY_FuelCan
+      objectReference: {fileID: 0}
+    - target: {fileID: 6259123657947952997, guid: 65ffaabe219f1684eb4464ab1e7c1faa, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6259123657947952997, guid: 65ffaabe219f1684eb4464ab1e7c1faa, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6259123657947952997, guid: 65ffaabe219f1684eb4464ab1e7c1faa, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6259123657947952997, guid: 65ffaabe219f1684eb4464ab1e7c1faa, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6259123657947952997, guid: 65ffaabe219f1684eb4464ab1e7c1faa, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6259123657947952997, guid: 65ffaabe219f1684eb4464ab1e7c1faa, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6259123657947952997, guid: 65ffaabe219f1684eb4464ab1e7c1faa, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6259123657947952997, guid: 65ffaabe219f1684eb4464ab1e7c1faa, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6259123657947952997, guid: 65ffaabe219f1684eb4464ab1e7c1faa, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6259123657947952997, guid: 65ffaabe219f1684eb4464ab1e7c1faa, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents:
+    - {fileID: 8167401122213315252, guid: 65ffaabe219f1684eb4464ab1e7c1faa, type: 3}
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 65ffaabe219f1684eb4464ab1e7c1faa, type: 3}
+--- !u!4 &5314960843857301517 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6259123657947952997, guid: 65ffaabe219f1684eb4464ab1e7c1faa, type: 3}
+  m_PrefabInstance: {fileID: 2242325836176992104}
+  m_PrefabAsset: {fileID: 0}

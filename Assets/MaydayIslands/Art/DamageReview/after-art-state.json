@@ -1,0 +1,215 @@
+{
+    "completedUtc": "2026-10-06T07:49:10.6342849Z",
+    "sourceScene": "Assets/MaydayIslands/Scenes/MaydayIslands.unity",
+    "prefix": "after",
+    "purpose": "Edit-mode appearance comparison; not a gameplay verification.",
+    "playModeEntered": false,
+    "testsExecuted": false,
+    "sourceSceneSaved": false,
+    "healthStates": [
+        "clean: 100/100/100/100/100",
+        "current: 35/55/70/70/45",
+        "severe: 20/20/20/20/20"
+    ],
+    "images": [
+        "Assets/MaydayIslands/Art/DamageReview/after-clean-overall.png",
+        "Assets/MaydayIslands/Art/DamageReview/after-clean-exterior-11m.png",
+        "Assets/MaydayIslands/Art/DamageReview/after-clean-hull-close.png",
+        "Assets/MaydayIslands/Art/DamageReview/after-clean-engine-close.png",
+        "Assets/MaydayIslands/Art/DamageReview/after-clean-fuel-close.png",
+        "Assets/MaydayIslands/Art/DamageReview/after-clean-electric-close.png",
+        "Assets/MaydayIslands/Art/DamageReview/after-clean-navigation-close.png",
+        "Assets/MaydayIslands/Art/DamageReview/after-current-overall.png",
+        "Assets/MaydayIslands/Art/DamageReview/after-current-exterior-11m.png",
+        "Assets/MaydayIslands/Art/DamageReview/after-current-hull-close.png",
+        "Assets/MaydayIslands/Art/DamageReview/after-current-engine-close.png",
+        "Assets/MaydayIslands/Art/DamageReview/after-current-fuel-close.png",
+        "Assets/MaydayIslands/Art/DamageReview/after-current-electric-close.png",
+        "Assets/MaydayIslands/Art/DamageReview/after-current-navigation-close.png",
+        "Assets/MaydayIslands/Art/DamageReview/after-severe-overall.png",
+        "Assets/MaydayIslands/Art/DamageReview/after-severe-exterior-11m.png",
+        "Assets/MaydayIslands/Art/DamageReview/after-severe-hull-close.png",
+        "Assets/MaydayIslands/Art/DamageReview/after-severe-engine-close.png",
+        "Assets/MaydayIslands/Art/DamageReview/after-severe-fuel-close.png",
+        "Assets/MaydayIslands/Art/DamageReview/after-severe-electric-close.png",
+        "Assets/MaydayIslands/Art/DamageReview/after-severe-navigation-close.png"
+    ],
+    "repairSites": [
+        {
+            "title": "왼쪽 엔진 하부",
+            "surface": "Engine_L_Mesh",
+            "system": 0,
+            "cabin": false,
+            "point": {
+                "x": -5.552943706512451,
+                "y": 1.100000023841858,
+                "z": 1.7999999523162842
+            },
+            "normal": {
+                "x": -0.6069987416267395,
+                "y": -0.7910561561584473,
+                "z": -0.07604426890611649
+            }
+        },
+        {
+            "title": "오른쪽 엔진 하부",
+            "surface": "Engine_R_Mesh",
+            "system": 0,
+            "cabin": false,
+            "point": {
+                "x": 5.552943706512451,
+                "y": 1.100000023841858,
+                "z": 1.7999999523162842
+            },
+            "normal": {
+                "x": 0.6069990396499634,
+                "y": -0.7910559177398682,
+                "z": -0.07604426145553589
+            }
+        },
+        {
+            "title": "오른쪽 뒤편 연료 주입구",
+            "surface": "Fuel cap",
+            "system": 1,
+            "cabin": false,
+            "point": {
+                "x": 1.1886788606643677,
+                "y": 0.19657865166664124,
+                "z": -3.6322929859161379
+            },
+            "normal": {
+                "x": 0.5324649214744568,
+                "y": -0.8079794645309448,
+                "z": -0.25229015946388247
+            }
+        },
+        {
+            "title": "오른쪽 조종실 아래 전기 계통",
+            "surface": "Fuselage_Lower",
+            "system": 2,
+            "cabin": false,
+            "point": {
+                "x": 1.472366213798523,
+                "y": 0.15000000596046449,
+                "z": 4.199999809265137
+            },
+            "normal": {
+                "x": 0.7466118335723877,
+                "y": -0.6651959419250488,
+                "z": 0.00923019926995039
+            }
+        },
+        {
+            "title": "조종실 입구 오른쪽 전기 계통",
+            "surface": "Cabin_Lining_Lower",
+            "system": 2,
+            "cabin": true,
+            "point": {
+                "x": 1.9023114442825318,
+                "y": 1.350000023841858,
+                "z": 4.199999809265137
+            },
+            "normal": {
+                "x": -0.9895851016044617,
+                "y": 0.14226599037647248,
+                "z": -0.021949978545308114
+            }
+        },
+        {
+            "title": "기수 아래 항법 계통",
+            "surface": "Nose",
+            "system": 3,
+            "cabin": false,
+            "point": {
+                "x": 0.0,
+                "y": 0.15000000596046449,
+                "z": 7.532504081726074
+            },
+            "normal": {
+                "x": 0.09253239631652832,
+                "y": -0.9676806926727295,
+                "z": 0.23458896577358247
+            }
+        },
+        {
+            "title": "조종석 계기판",
+            "surface": "Cockpit_Dashboard_Mesh",
+            "system": 3,
+            "cabin": true,
+            "point": {
+                "x": 0.0,
+                "y": 1.5,
+                "z": 6.385000228881836
+            },
+            "normal": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": -1.0
+            }
+        },
+        {
+            "title": "왼쪽 동체 외벽",
+            "surface": "Fuselage_Lower",
+            "system": 4,
+            "cabin": false,
+            "point": {
+                "x": -1.3908965587615967,
+                "y": 0.15000000596046449,
+                "z": -0.5
+            },
+            "normal": {
+                "x": -0.6343754529953003,
+                "y": -0.7724631428718567,
+                "z": -0.029469022527337076
+            }
+        },
+        {
+            "title": "오른쪽 동체 외벽",
+            "surface": "Fuselage_Lower",
+            "system": 4,
+            "cabin": false,
+            "point": {
+                "x": 1.3905470371246338,
+                "y": 0.15000000596046449,
+                "z": -0.5
+            },
+            "normal": {
+                "x": 0.6343836784362793,
+                "y": -0.772473156452179,
+                "z": -0.029025951400399209
+            }
+        },
+        {
+            "title": "왼쪽 기내 내벽",
+            "surface": "Cabin_Lining_Lower",
+            "system": 4,
+            "cabin": true,
+            "point": {
+                "x": -1.8970038890838624,
+                "y": 1.350000023841858,
+                "z": -0.5
+            },
+            "normal": {
+                "x": 0.9878813028335571,
+                "y": 0.14751623570919038,
+                "z": 0.04826473817229271
+            }
+        },
+        {
+            "title": "오른쪽 기내 내벽",
+            "surface": "Cabin_Lining_Lower",
+            "system": 4,
+            "cabin": true,
+            "point": {
+                "x": 1.8967618942260743,
+                "y": 1.350000023841858,
+                "z": -0.5
+            },
+            "normal": {
+                "x": -0.9878584146499634,
+                "y": 0.14751282334327699,
+                "z": 0.04874173179268837
+            }
+        }
+    ]
+}
