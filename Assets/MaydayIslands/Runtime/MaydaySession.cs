@@ -36,6 +36,7 @@ namespace Mayday
         readonly Dictionary<int,int> lastSequence=new();
         readonly Dictionary<int,float> lastShot=new();
         readonly Dictionary<int,RepairJob> jobs=new();
+        readonly Dictionary<int,RescueJob> rescues=new();
         MaydayDamageVisuals damageVisuals;
         float saveCooldown;
         string initialSnapshot;
@@ -44,6 +45,7 @@ namespace Mayday
         public string SaveOverride;
         [Serializable] class SaveEnvelope {public string checksum;public string payload;}
         class RepairJob {public int actor,system;public bool fromKit,restoreSupplyOnCancel;public float progress,lastInput;public List<string> resources=new();}
+        class RescueJob {public int target;public float progress,lastInput;}
 
         void Awake()
         {
@@ -89,7 +91,7 @@ namespace Mayday
             var actor=State.actors.Find(x=>x.id==id);if(actor==null)return;
             var held=Item(actor.held);if(held!=null)Drop(actor,held);
             if(State.aircraft.pilot==id){State.aircraft.pilot=-1;ResetPilotControls();Notify("조종자 연결 해제 · 조종석을 인계하세요");}
-            CancelActorJobs(id);TransferDepartingInventory(actor);State.actors.Remove(actor);
+            CancelActorJobs(id);CancelActorRescues(id);TransferDepartingInventory(actor);State.actors.Remove(actor);
             actorPreviousPosition.Remove(id);actorPreviousCabin.Remove(id);actorMotion.Remove(id);
         }
         public void BeginSolo(){Started=true;MenuOpen=MapOpen=HelpOpen=CraftingOpen=false;player.SnapToState();Notify("자유 비행 · E 재료 수집 · TAB 제작과 정비 · M 지도");}
@@ -104,7 +106,7 @@ namespace Mayday
         public void NewJourney()
         {
             if(!IsHost){Notify("새 여정은 호스트가 시작할 수 있습니다.");return;}
-            var ids=Network.ConnectedActorIds();State=JsonUtility.FromJson<WorldSnapshot>(initialSnapshot);jobs.Clear();ResetPilotControls();
+            var ids=Network.ConnectedActorIds();State=JsonUtility.FromJson<WorldSnapshot>(initialSnapshot);jobs.Clear();rescues.Clear();ResetPilotControls();
             InitializeFreeFlight(State,true);
             foreach(int id in ids)AddActor(id,"CREW "+(id+1));
             LastError="";Started=true;MenuOpen=MapOpen=HelpOpen=CraftingOpen=false;aircraft.Present(0);player.SnapToState();Network.TeleportAll();Notify("새 여정 · 금속을 모아 TAB에서 엔진 수리 키트를 만드세요.");
@@ -112,7 +114,7 @@ namespace Mayday
         public void Notify(string text)
         {Notice=text;NoticeUntil=Time.unscaledTime+6;Journal.Add(text);if(Journal.Count>32)Journal.RemoveAt(0);}
         public void Fail(string reason)
-        {if(State.aircraft.failed)return;State.aircraft.failed=true;State.aircraft.ignition=false;State.aircraft.throttle=0;CancelAllRepairs();LastError=reason;Notify(reason);}
+        {if(State.aircraft.failed)return;State.aircraft.failed=true;State.aircraft.ignition=false;State.aircraft.throttle=0;CancelAllRepairs();rescues.Clear();LastError=reason;Notify(reason);}
         public void Damage(int system,float amount)
         {
             var a=State.aircraft;if(a.failed||amount<=0||!float.IsFinite(amount))return;
@@ -141,6 +143,7 @@ namespace Mayday
             if(lastSequence.TryGetValue(actorId,out int seq)&&cmd.sequence<=seq)return false;
             lastSequence[actorId]=cmd.sequence;
             var actor=State.actors.Find(x=>x.id==actorId);if(actor==null)return false;
+            if(cmd.action=="rescue-stop"){rescues.Remove(actorId);return true;}
             if(cmd.action=="restore")return LoadCheckpoint();
             if(State.aircraft.failed||State.aircraft.won)return false;
             if(actor.down)return false;
@@ -165,7 +168,7 @@ namespace Mayday
             if(cmd.action=="start")
                 return StartAircraft(actorId);
             if(cmd.action=="ready"){actor.ready=!actor.ready;Notify(actor.name+(actor.ready?" 준비 완료":" 준비 취소"));return true;}
-            if(cmd.action=="rescue"){Rescue(actorId,(int)cmd.value,.02f);return true;}
+            if(cmd.action=="rescue")return cmd.value==(int)cmd.value&&RequestRescue(actor,(int)cmd.value);
             if(cmd.action=="route")
             {
                 int destination=(int)cmd.value;var a=State.aircraft;
@@ -449,7 +452,7 @@ namespace Mayday
             float dt=Time.fixedDeltaTime;State.elapsed+=dt;State.revision++;
             aircraft.Simulate(dt);
             if(State.aircraft.failed||State.aircraft.won)return;
-            TickFlightIncidents(dt);TickRepairs(dt);TickSurvival(dt);TickEnemies(dt);saveCooldown-=dt;
+            TickFlightIncidents(dt);TickRepairs(dt);TickSurvival(dt);TickRescues(dt);TickEnemies(dt);saveCooldown-=dt;
         }
         void TickSurvival(float dt)
         {
@@ -463,16 +466,45 @@ namespace Mayday
                 bool nearFire=actor.cabin&&State.aircraft.fire>0&&Vector3.Distance(actor.position,new(1.3f,.25f,-3.3f))<2;
                 actor.fireExposure=nearFire?actor.fireExposure+dt:0;
                 if(actor.health<=0||actor.fireExposure>=8)
-                {actor.down=true;if(State.aircraft.pilot==actor.id){State.aircraft.pilot=-1;ResetPilotControls();}CancelActorJobs(actor.id);Notify(actor.name+" 행동 불능 · 동료가 가까이에서 H를 유지하여 구조");}
+                {actor.down=true;actor.protection=0;if(State.aircraft.pilot==actor.id){State.aircraft.pilot=-1;ResetPilotControls();}CancelActorJobs(actor.id);CancelActorRescues(actor.id);InvalidateReady();Notify(actor.name+" 행동 불능 · 동료가 가까이에서 H를 유지하여 구조");}
             }
             if(State.actors.Count>0&&State.actors.All(x=>x.down))Fail("전원 행동 불능 · 체크포인트에서 재시도하세요.");
         }
-        public void Rescue(int actorId,int targetId,float dt)
+        bool CanRescue(ActorState actor,ActorState target)
         {
-            var actor=State.actors.Find(x=>x.id==actorId);var target=State.actors.Find(x=>x.id==targetId);
-            if(actor==null||target==null||actor.down||!target.down||Vector3.Distance(ActorWorld(actor),ActorWorld(target))>2.5f||State.aircraft.fire>0)return;
-            target.protection+=dt;
-            if(target.protection>=4){target.down=false;target.health=50;target.fireExposure=0;target.protection=3;Notify("동료 구조 완료");}
+            if(actor==null||target==null||actor.id==target.id||actor.down||!target.down||actor.cabin!=target.cabin||
+                State.aircraft.pilot==actor.id||IsRepairing(actor)||State.aircraft.fire>0||
+                Vector3.Distance(ActorWorld(actor),ActorWorld(target))>2.5f)return false;
+            Vector3 up=actor.cabin?aircraft.transform.up:Vector3.up;
+            Vector3 origin=ActorWorld(actor)+up*1.62f,delta=ActorWorld(target)+up*.9f-origin;
+            return !InteractionRaycast(actor,origin,delta.normalized,delta.magnitude,out var hit)||
+                (target.id==LocalActorId&&hit.collider.GetComponentInParent<MaydayPlayer>()==player);
+        }
+        bool RequestRescue(ActorState actor,int targetId)
+        {
+            var target=State.actors.Find(x=>x.id==targetId);
+            if(!CanRescue(actor,target)){rescues.Remove(actor.id);return false;}
+            if(!rescues.TryGetValue(actor.id,out var job)||job.target!=targetId||Time.unscaledTime-job.lastInput>.3f)
+                rescues[actor.id]=job=new RescueJob{target=targetId};
+            job.lastInput=Time.unscaledTime;return true;
+        }
+        void TickRescues(float dt)
+        {
+            // Input only declares a held action. Progress uses host simulation
+            // time, independently of frame rate, packet count or helper count.
+            foreach(var pair in rescues.ToArray())
+            {
+                var job=pair.Value;var actor=State.actors.Find(x=>x.id==pair.Key);var target=State.actors.Find(x=>x.id==job.target);
+                if(Time.unscaledTime-job.lastInput>.3f||!CanRescue(actor,target))
+                {rescues.Remove(pair.Key);continue;}
+                job.progress+=dt;if(job.progress<4)continue;
+                target.down=false;target.health=50;target.fireExposure=0;target.protection=3;
+                CancelActorRescues(target.id);InvalidateReady();Notify("동료 구조 완료");
+            }
+        }
+        void CancelActorRescues(int id)
+        {
+            foreach(int helper in rescues.Where(pair=>pair.Key==id||pair.Value.target==id).Select(pair=>pair.Key).ToArray())rescues.Remove(helper);
         }
         void TickEnemies(float dt)
         {
@@ -484,9 +516,25 @@ namespace Mayday
                 Vector3 diff=goal-e.position;diff.y=0;
                 if(diff.magnitude>1.8f){var step=diff.normalized*dt*(target!=null?2.7f:1.2f);if(!Physics.SphereCast(e.position,.45f,step.normalized,out _,step.magnitude,1))e.position+=step;}
                 e.yaw=diff.sqrMagnitude>.01f?Quaternion.LookRotation(diff).eulerAngles.y:e.yaw;
-                if(target!=null&&diff.magnitude<2.1f&&e.cooldown<=0&&target.protection<=0)
+                if(target!=null&&diff.magnitude<2.1f&&e.cooldown<=0&&target.protection<=0&&EnemyAttackClear(e,target))
                 {target.health=Mathf.Max(0,target.health-balance.enemyDamage);e.cooldown=balance.enemyAttackInterval;if(target.id==LocalActorId)Notify("경비 드론 공격 · 거리를 벌리거나 신호탄을 사용하세요");}
             }
+        }
+        bool EnemyAttackClear(EnemyState enemy,ActorState target)
+        {
+            Vector3 delta=ActorWorld(target)+Vector3.up*.9f-enemy.position;
+            if(delta.magnitude>=2.5f)return false;
+            // Check terrain and aircraft skin, not invisible interaction handles.
+            foreach(var hit in Physics.RaycastAll(enemy.position,delta.normalized,delta.magnitude,1|(1<<8),QueryTriggerInteraction.Ignore))
+            {
+                if(hit.collider.GetComponentInParent<WorldStation>())continue;
+                if(target.id==LocalActorId&&hit.collider.GetComponentInParent<MaydayPlayer>()==player)continue;
+                var item=hit.collider.GetComponentInParent<WorldItem>();
+                var itemState=item?Item(item.id):null;
+                if(itemState!=null&&itemState.owner>=0)continue;
+                return false;
+            }
+            return true;
         }
         void LateUpdate()
         {
@@ -629,7 +677,7 @@ namespace Mayday
                 {
                     var saved=JsonUtility.FromJson<SaveEnvelope>(File.ReadAllText(candidate));if(saved.checksum!=Hash(saved.payload))throw new IOException("저장 체크섬 오류");
                     var snapshot=JsonUtility.FromJson<WorldSnapshot>(saved.payload);if(!ValidateSnapshot(snapshot))throw new IOException("저장 상태 검증 실패");
-                    MigrateCraftingState(snapshot);InitializeFreeFlight(snapshot);State=snapshot;State.aircraft.pilot=-1;State.aircraft.countdown=-1;State.aircraft.ignition=false;ResetPilotControls();jobs.Clear();
+                    MigrateCraftingState(snapshot);InitializeFreeFlight(snapshot);State=snapshot;State.aircraft.pilot=-1;State.aircraft.countdown=-1;State.aircraft.ignition=false;ResetPilotControls();jobs.Clear();rescues.Clear();
                     // Reconcile connected identities, never retain a disconnected actor's held ownership.
                     var ids=Network.ConnectedActorIds();ids.Add(LocalActorId);
                     foreach(var old in State.actors.Where(x=>!ids.Contains(x.id)).ToArray())RemoveActor(old.id);
@@ -727,7 +775,7 @@ namespace Mayday
                     next.yaw=local.yaw;next.pitch=local.pitch;
                 }
             }
-            State=state;Started=true;if(teleport||repairStarted)player.SnapToState();
+            State=state;rescues.Clear();Started=true;if(teleport||repairStarted)player.SnapToState();
         }
     }
 }

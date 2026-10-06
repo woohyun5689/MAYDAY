@@ -297,6 +297,9 @@ namespace Mayday
         {
             var a=session.State.aircraft;
             if(a.failed||a.won)return;
+            // Parking returns before Weather(), so clear the whole prior flight's
+            // weather state here as well as during landing/taxi simulation.
+            if(!a.airborne)ClearGroundWeather();
             if(a.countdown>=0)
             {
                 string check=a.pilot<0?"조종석에 탑승하세요.":session.DepartureProblems();
@@ -469,7 +472,7 @@ namespace Mayday
         Vector3 Weather(float dt)
         {
             var state=session.State;var a=state.aircraft;
-            if(!a.airborne){state.weather=WeatherKind.Clear;state.weatherWarning=0;return Vector3.zero;}
+            if(!a.airborne)return Vector3.zero;
             state.weatherTime+=dt;
             if(state.weatherTime>65&&state.weather==WeatherKind.Clear&&state.weatherWarning<=0&&a.position.y>60&&a.fire<=0&&!NearAnyIsland(a.position,650))
             {state.weatherWarning=12;state.weatherCenter=a.position+Quaternion.Euler(0,a.heading,0)*new Vector3(0,0,620);state.weatherExposure=0;session.Notify("기상 예고 · 전방 먹구름 구역, 12초 후 영향. 감속하거나 옆으로 우회하세요.");}
@@ -495,13 +498,21 @@ namespace Mayday
                 default:return Vector3.zero;
             }
         }
+        void ClearGroundWeather()
+        {
+            var state=session.State;
+            state.weather=WeatherKind.Clear;
+            state.weatherTime=state.weatherWarning=state.weatherExposure=0;
+            lightningTimer=tornadoDamage=0;
+        }
         public void Present(float dt)
         {
             var a=session.State.aircraft;
             transform.SetPositionAndRotation(a.position,Quaternion.Euler(a.pitch,a.heading,a.roll));
+            bool powered=MaydayFlightDynamics.Powered(a);
             if(deliveredPlaneAnimator)
-                deliveredPlaneAnimator.speed=a.ignition&&!a.isolated[0]?1f+2f*a.throttle:.04f;
-            foreach(var prop in propellers)prop.Rotate(0,0,(a.ignition&&!a.isolated[0]?900+1800*a.throttle:30)*dt,Space.Self);
+                deliveredPlaneAnimator.speed=powered?1f+2f*a.throttle:.04f;
+            foreach(var prop in propellers)prop.Rotate(0,0,(powered?900+1800*a.throttle:30)*dt,Space.Self);
             SetEmission(smoke,a.health[0]<61||a.engineFault||a.fire>0?12:0);SetEmission(flames,a.fire>0?25:0);SetEmission(sparks,a.health[2]<40||a.electricalFault?8:0);
             bool exposed=session.State.weatherExposure>0;
             RenderSettings.fogDensity=exposed&&session.State.weather==WeatherKind.Fog?.007f:exposed&&session.State.weather==WeatherKind.Thunderstorm?.0018f:.00014f;

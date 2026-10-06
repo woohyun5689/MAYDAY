@@ -25,19 +25,21 @@ namespace Mayday
         }
         sealed class Peer
         {
-            public TcpClient socket;public NetworkStream stream;public int actor=-1;public float lastPose;
+            public TcpClient socket;public NetworkStream stream;public int actor=-1,generation;public float lastPose;
             public bool authenticated;public readonly object writeLock=new();
         }
-        struct Received {public Peer peer;public Message message;public bool internalEvent;}
+        struct Received {public Peer peer;public Message message;public bool internalEvent;public int generation;}
         readonly ConcurrentQueue<Received> incoming=new();
         readonly List<Peer> peers=new();
         readonly HashSet<int> teleports=new();
         TcpListener listener;
         Peer server;
         volatile bool stopping;
+        bool connecting;
+        int connectionGeneration;
         MaydaySession session;
         int nextActor=1;
-        float nextSnapshot,nextPose;
+        float nextSnapshot,nextPose,welcomeDeadline;
         public bool IsClient {get;private set;}
         public bool Connected {get;private set;}
         public string Status="오프라인 · 1인 시험 가능";
@@ -46,43 +48,72 @@ namespace Mayday
         void Start(){session=GetComponent<MaydaySession>();}
         public bool Host()
         {
-            if(Connected)return false;
+            if(Connected||connecting)return false;
             try
             {
+                int generation=Interlocked.Increment(ref connectionGeneration);
                 stopping=false;listener=new TcpListener(IPAddress.Any,Port);listener.Start(4);IsClient=false;Connected=true;
                 Status="LAN 호스트 · TCP "+Port;session.Started=true;session.MenuOpen=false;
-                new Thread(AcceptLoop){IsBackground=true,Name="Mayday LAN accept"}.Start();return true;
+                var acceptingListener=listener;
+                new Thread(()=>AcceptLoop(acceptingListener,generation)){IsBackground=true,Name="Mayday LAN accept"}.Start();return true;
             }
-            catch(Exception e){Status=e.Message;return false;}
+            catch(Exception e)
+            {
+                listener?.Stop();listener=null;stopping=true;Connected=false;IsClient=false;
+                Status=e.Message;return false;
+            }
         }
         public void Join(string address)
         {
-            if(Connected)return;Address=address;Status="연결 중…";stopping=false;
+            // Reserve the attempt before its worker starts. Repeated menu clicks
+            // must not create several crew connections or start hosting meanwhile.
+            if(Connected||connecting)return;
+            Address=address;Status="연결 중…";stopping=false;connecting=true;
+            int generation=Interlocked.Increment(ref connectionGeneration);
             new Thread(()=>
             {
+                TcpClient client=null;
                 try
                 {
-                    var client=new TcpClient();var result=client.BeginConnect(address,Port,null,null);
-                    if(!result.AsyncWaitHandle.WaitOne(5000)){client.Close();throw new TimeoutException("호스트 응답 없음");}
-                    client.EndConnect(result);var peer=CreatePeer(client);server=peer;
-                    incoming.Enqueue(new Received{peer=peer,message=new Message{type="client-connected"},internalEvent=true});ReadLoop(peer);
+                    client=new TcpClient();var result=client.BeginConnect(address,Port,null,null);
+                    using(var wait=result.AsyncWaitHandle)
+                    {
+                        if(!wait.WaitOne(5000))throw new TimeoutException("호스트 응답 없음");
+                        client.EndConnect(result);
+                    }
+                    if(stopping||generation!=Volatile.Read(ref connectionGeneration)){client.Close();return;}
+                    var peer=CreatePeer(client,generation);
+                    // Assign server on the main thread only after this attempt's
+                    // completion event has been accepted.
+                    incoming.Enqueue(new Received{peer=peer,message=new Message{type="client-connected"},internalEvent=true,generation=generation});ReadLoop(peer);
                 }
-                catch(Exception e){incoming.Enqueue(new Received{message=new Message{type="error",text=e.Message},internalEvent=true});}
+                catch(Exception e)
+                {
+                    client?.Close();
+                    incoming.Enqueue(new Received{message=new Message{type="error",text=e.Message},internalEvent=true,generation=generation});
+                }
             }){IsBackground=true,Name="Mayday LAN client"}.Start();
         }
-        Peer CreatePeer(TcpClient client)
-        {client.NoDelay=true;client.SendTimeout=200;return new Peer{socket=client,stream=client.GetStream()};}
-        void AcceptLoop()
+        Peer CreatePeer(TcpClient client,int generation)
+        {client.NoDelay=true;client.SendTimeout=200;return new Peer{socket=client,stream=client.GetStream(),generation=generation};}
+        void AcceptLoop(TcpListener acceptingListener,int generation)
         {
-            while(!stopping)
+            while(!stopping&&generation==Volatile.Read(ref connectionGeneration))
             {
                 try
                 {
-                    var peer=CreatePeer(listener.AcceptTcpClient());
-                    incoming.Enqueue(new Received{peer=peer,message=new Message{type="accepted"},internalEvent=true});
+                    var client=acceptingListener.AcceptTcpClient();
+                    if(stopping||generation!=Volatile.Read(ref connectionGeneration)){client.Close();break;}
+                    var peer=CreatePeer(client,generation);
+                    incoming.Enqueue(new Received{peer=peer,message=new Message{type="accepted"},internalEvent=true,generation=generation});
                     new Thread(()=>ReadLoop(peer)){IsBackground=true,Name="Mayday peer"}.Start();
                 }
-                catch{if(!stopping)incoming.Enqueue(new Received{message=new Message{type="error",text="연결 수신 오류"},internalEvent=true});break;}
+                catch
+                {
+                    if(!stopping&&generation==Volatile.Read(ref connectionGeneration))
+                        incoming.Enqueue(new Received{message=new Message{type="error",text="연결 수신 오류"},internalEvent=true,generation=generation});
+                    break;
+                }
             }
         }
         static bool ReadExact(Stream stream,byte[] data,int count)
@@ -92,16 +123,20 @@ namespace Mayday
             try
             {
                 var header=new byte[4];
-                while(!stopping&&ReadExact(peer.stream,header,4))
+                while(!stopping&&peer.generation==Volatile.Read(ref connectionGeneration)&&ReadExact(peer.stream,header,4))
                 {
                     int size=BitConverter.ToInt32(header,0);if(size<=0||size>512000)break;
                     var bytes=new byte[size];if(!ReadExact(peer.stream,bytes,size))break;
                     var message=JsonUtility.FromJson<Message>(Encoding.UTF8.GetString(bytes));
-                    if(message==null)break;incoming.Enqueue(new Received{peer=peer,message=message});
+                    if(message==null)break;incoming.Enqueue(new Received{peer=peer,message=message,generation=peer.generation});
                 }
             }
             catch(Exception){ }
-            finally{incoming.Enqueue(new Received{peer=peer,message=new Message{type="closed"},internalEvent=true});}
+            finally
+            {
+                peer.socket.Close();
+                incoming.Enqueue(new Received{peer=peer,message=new Message{type="closed"},internalEvent=true,generation=peer.generation});
+            }
         }
         bool Send(Peer peer,Message message)
         {
@@ -111,17 +146,28 @@ namespace Mayday
                 var data=Encoding.UTF8.GetBytes(JsonUtility.ToJson(message));var header=BitConverter.GetBytes(data.Length);
                 lock(peer.writeLock){peer.stream.Write(header,0,4);peer.stream.Write(data,0,data.Length);}return true;
             }
-            catch{incoming.Enqueue(new Received{peer=peer,message=new Message{type="closed"},internalEvent=true});return false;}
+            catch{incoming.Enqueue(new Received{peer=peer,message=new Message{type="closed"},internalEvent=true,generation=peer.generation});return false;}
         }
-        public void SendCommand(PlayerCommand cmd){if(IsClient)Send(server,new Message{type="command",command=cmd});}
+        public void SendCommand(PlayerCommand cmd){if(IsClient&&server!=null&&server.authenticated)Send(server,new Message{type="command",command=cmd});}
         public HashSet<int> ConnectedActorIds()=>new(peers.Where(x=>x.authenticated).Select(x=>x.actor));
         public void SendTeleport(int actorId)=>teleports.Add(actorId);
         public void TeleportAll(){foreach(var peer in peers)teleports.Add(peer.actor);}
         void Update()
         {
             if(session==null)session=GetComponent<MaydaySession>();
-            int limit=0;while(limit++<200&&incoming.TryDequeue(out var r))Handle(r.peer,r.message,r.internalEvent);
+            int limit=0;
+            while(limit++<200&&incoming.TryDequeue(out var r))
+            {
+                if(r.generation!=Volatile.Read(ref connectionGeneration)){r.peer?.socket.Close();continue;}
+                Handle(r.peer,r.message,r.internalEvent);
+            }
+            if(connecting&&IsClient&&Time.unscaledTime>welcomeDeadline)
+            {
+                Disconnect();Status="호스트 참가 응답 시간이 초과되었습니다. 다시 연결하세요.";
+                session.MenuOpen=true;session.Notify(Status);return;
+            }
             if(!Connected)return;
+            if(IsClient&&(server==null||!server.authenticated))return;
             if(IsClient&&Time.unscaledTime>nextPose)
             {nextPose=Time.unscaledTime+.05f;Send(server,new Message{type="pose",pose=session.LocalActor});}
             else if(!IsClient&&Time.unscaledTime>nextSnapshot)
@@ -138,10 +184,17 @@ namespace Mayday
             bool lifecycle=message.type=="error"||message.type=="accepted"||
                 message.type=="client-connected"||message.type=="closed";
             if(lifecycle&&!internalEvent)return;
-            if(message.type=="error"){Status=message.text;session.Notify(Status);return;}
+            if(message.type=="error")
+            {
+                if(connecting){Disconnect();session.MenuOpen=true;}
+                Status=message.text;session.Notify(Status);return;
+            }
             if(message.type=="accepted"){peers.Add(peer);return;}
             if(message.type=="client-connected")
-            {IsClient=true;Connected=true;Send(peer,new Message{type="hello",version=MaydayRules.Version});return;}
+            {
+                server=peer;IsClient=true;Connected=true;welcomeDeadline=Time.unscaledTime+10;
+                Send(peer,new Message{type="hello",version=MaydayRules.Version});return;
+            }
             if(message.type=="closed")
             {
                 peer?.socket.Close();
@@ -168,7 +221,9 @@ namespace Mayday
                         Status="참가할 게임 상태가 맞지 않습니다. 같은 게임 파일로 다시 연결하세요.";
                         Disconnect();session.MenuOpen=true;session.Notify(Status);return;
                     }
-                    session.LocalActorId=message.actor;session.ApplySnapshot(message.snapshot,true);session.MenuOpen=false;Status="LAN 연결 · CREW "+(message.actor+1);return;
+                    session.LocalActorId=message.actor;session.ApplySnapshot(message.snapshot,true);
+                    server.authenticated=true;connecting=false;welcomeDeadline=0;
+                    session.MenuOpen=false;Status="LAN 연결 · CREW "+(message.actor+1);return;
                 }
                 if(message.type=="snapshot"||message.type=="teleport")
                 {session.ApplySnapshot(message.snapshot,message.type=="teleport");if(message.text!=session.Notice)session.Notify(message.text);}
@@ -204,7 +259,8 @@ namespace Mayday
         }
         void ContinueOfflineAfterHostDisconnect()
         {
-            stopping=true;Connected=false;IsClient=false;server=null;teleports.Clear();
+            stopping=true;Connected=false;IsClient=false;connecting=false;welcomeDeadline=0;
+            Interlocked.Increment(ref connectionGeneration);server=null;teleports.Clear();
             var local=session.LocalActor;
             // The last host snapshot is now a separate, paused solo copy. Keep the
             // local hands and inventory; other crew leave through the same path as
@@ -229,8 +285,12 @@ namespace Mayday
         }
         public void Disconnect()
         {
-            stopping=true;listener?.Stop();listener=null;server?.socket.Close();server=null;
+            stopping=true;connecting=false;welcomeDeadline=0;Interlocked.Increment(ref connectionGeneration);
+            listener?.Stop();listener=null;server?.socket.Close();server=null;
             foreach(var peer in peers)peer.socket.Close();peers.Clear();Connected=false;IsClient=false;
+            // Accepted sockets may still be queued when the scene closes, before
+            // they have been registered in peers or assigned to server.
+            while(incoming.TryDequeue(out var pending))pending.peer?.socket.Close();
         }
         void OnDestroy()=>Disconnect();
     }

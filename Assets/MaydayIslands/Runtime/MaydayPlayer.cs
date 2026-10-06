@@ -15,10 +15,10 @@ namespace Mayday
         MaydaySession session;
         CharacterController exterior,cabinMotor;
         Vector3 proxyOrigin=new(0,-2000,0);
-        float yaw,pitch,vertical,sendTime,workTime,swimJumpUntil;
+        float yaw,pitch,vertical,sendTime,workTime,swimJumpUntil,rescueTime;
         int sequence;
         bool lastCabin;
-        bool hadWorldInput;
+        bool hadWorldInput,wasRescuing;
         int lastRepairSystem=-1;
         Vector2 repairLook;
         public int NextSequence()=>++sequence;
@@ -87,17 +87,19 @@ namespace Mayday
             }
             else if(session.Started&&Down(Key.F1))
             {
-                session.CloseCrafting();session.HelpOpen=!session.HelpOpen;session.MapOpen=session.MenuOpen=false;
+                session.CloseCrafting();session.HelpOpen=!session.HelpOpen;session.MapOpen=false;
             }
-            bool input=session.Started&&!session.MenuOpen&&!session.MapOpen&&!session.HelpOpen&&!session.CraftingOpen;
+            bool input=session.Started&&!a.failed&&!a.won&&!actor.down&&
+                !session.MenuOpen&&!session.MapOpen&&!session.HelpOpen&&!session.CraftingOpen;
             Cursor.lockState=input?CursorLockMode.Locked:CursorLockMode.None;Cursor.visible=!input;
             if(hadWorldInput&&!input&&a.pilot==actor.id)session.Submit(new PlayerCommand{action="flight",point=Vector3.zero});
             hadWorldInput=input;
             if(actor.cabin!=lastCabin)SnapToState();
-            if(!input||a.failed||a.won||actor.down){TargetId="";TargetText="";TargetStation=null;return;}
+            if(!input||a.failed||a.won||actor.down){StopRescueInput();TargetId="";TargetText="";TargetStation=null;return;}
             Vector2 delta=Mouse.current!=null?Mouse.current.delta.ReadValue():Vector2.zero;
             if(repairSystem>=0)
             {
+                StopRescueInput();
                 repairLook.x=Mathf.Clamp(repairLook.x+delta.x*Sensitivity,-12,12);
                 repairLook.y=Mathf.Clamp(repairLook.y-delta.y*Sensitivity,-8,8);
                 if(session.TryGetRepairContact(actor,out var point,out _))
@@ -117,6 +119,7 @@ namespace Mayday
             actor.yaw=yaw;actor.pitch=pitch;
             if(a.pilot==actor.id)
             {
+                StopRescueInput();
                 if(Down(Key.F))session.Submit(new PlayerCommand{action="leave-seat"});
                 if(Down(Key.V))ChaseCamera=!ChaseCamera;
                 if(Time.unscaledTime>=sendTime)
@@ -143,6 +146,7 @@ namespace Mayday
                     {
                         // The map belongs to this player's UI, including LAN clients.
                         session.CloseCrafting();session.MapOpen=true;session.MenuOpen=session.HelpOpen=false;
+                        StopRescueInput();
                         return;
                     }
                     else if(!string.IsNullOrEmpty(TargetId))session.Submit(new PlayerCommand{action=TargetStation?"interact":"pickup",target=TargetId});
@@ -158,11 +162,34 @@ namespace Mayday
                     {workTime=Time.unscaledTime+.1f;session.Submit(new PlayerCommand{action="work",target=TargetId});}
                     else if(left&&item!=null){workTime=Time.unscaledTime+.1f;session.Submit(new PlayerCommand{action="use",target=TargetId,direction=item.kind==(int)ItemKind.FlareGun?FlareAim(actor):view.transform.forward});}
                 }
-                if(Held(Key.H))foreach(var other in session.State.actors)if(other.down&&other.id!=actor.id)
-                    session.Submit(new PlayerCommand{action="rescue",value=other.id});
+                UpdateRescueInput(actor);
             }
             if(Down(Key.F5))session.Submit(new PlayerCommand{action="save"});
             if(Down(Key.T))session.Submit(new PlayerCommand{action="ready"});
+        }
+        void StopRescueInput()
+        {
+            if(wasRescuing)session.Submit(new PlayerCommand{action="rescue-stop"});
+            wasRescuing=false;rescueTime=0;
+        }
+        void UpdateRescueInput(ActorState actor)
+        {
+            if(!Held(Key.H)||session.IsRepairing(actor)||session.State.aircraft.pilot==actor.id)
+            {StopRescueInput();return;}
+            ActorState nearest=null;float closest=2.5f*2.5f;
+            Vector3 origin=session.ActorWorld(actor);
+            foreach(var other in session.State.actors)
+            {
+                if(other.id==actor.id||!other.down||other.cabin!=actor.cabin)continue;
+                float distance=(session.ActorWorld(other)-origin).sqrMagnitude;
+                if(distance>closest)continue;
+                closest=distance;nearest=other;
+            }
+            if(nearest==null){StopRescueInput();return;}
+            // Rescue duration belongs to the host simulation, not the render rate.
+            if(Time.unscaledTime<rescueTime)return;
+            rescueTime=Time.unscaledTime+.1f;wasRescuing=true;
+            session.Submit(new PlayerCommand{action="rescue",value=nearest.id});
         }
         Vector3 FlareAim(ActorState actor)
         {
@@ -203,8 +230,18 @@ namespace Mayday
             cc.Move((direction*speed+Vector3.up*vertical)*Mathf.Min(.05f,Time.deltaTime));
             if(actor.cabin)
             {
-                var local=cabinMotor.transform.position-proxyOrigin;
+                var original=cabinMotor.transform.position-proxyOrigin;
+                var local=original;
                 local.x=Mathf.Clamp(local.x,-1.48f,1.48f);local.z=Mathf.Clamp(local.z,-5.55f,6.1f);local.y=Mathf.Clamp(local.y,.19f,.95f);
+                // Keep the collision proxy at the same bounded position as the
+                // visible actor; otherwise it can drift beyond an open cabin end.
+                if((local-original).sqrMagnitude>.000001f)
+                {
+                    cabinMotor.enabled=false;
+                    cabinMotor.transform.position=proxyOrigin+local;
+                    cabinMotor.enabled=true;
+                    if(!Mathf.Approximately(local.y,original.y))vertical=0;
+                }
                 actor.position=local;
             }
             else

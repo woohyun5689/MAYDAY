@@ -64,7 +64,7 @@ namespace Mayday
             a.flightTime+=dt;
             // Deal with the current emergency first. Avoid stacking random faults
             // onto an engine-out glide, fire or fuel leak.
-            if(a.engineFault||a.fire>0||a.leak||a.fuel<=0)
+            if(a.engineFault||a.fire>0||a.leak||a.fuel<=0||a.health[0]<=0||a.health[1]<=0)
             {
                 a.incidentWarning=0;a.incidentSystem=-1;return;
             }

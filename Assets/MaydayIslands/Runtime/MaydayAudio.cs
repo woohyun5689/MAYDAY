@@ -33,7 +33,7 @@ namespace Mayday
         void Update()
         {
             if(!session)return;var a=session.State.aircraft;
-            engine.volume=Mathf.Lerp(engine.volume,a.ignition&&!a.isolated[0]&&a.fuel>0?.10f+a.throttle*.07f:0,Time.deltaTime*3);
+            engine.volume=Mathf.Lerp(engine.volume,MaydayFlightDynamics.Powered(a)?.10f+a.throttle*.07f:0,Time.deltaTime*3);
             engine.pitch=.65f+a.throttle*.85f;
             var desired=a.airborne?flightMusic:islandMusic;if(music.clip!=desired){music.clip=desired;music.Play();}
             if(session.Notice!=previousNotice){previousNotice=session.Notice;PlayCue(a.fire>0?260:660,.12f);}

@@ -29,10 +29,11 @@ namespace Mayday
             if(!s||s.LocalActor==null)return;Init();
             float scale=Mathf.Min(Screen.width/1920f,Screen.height/1080f);float ox=(Screen.width-1920*scale)/2,oy=(Screen.height-1080*scale)/2;
             GUI.matrix=Matrix4x4.TRS(new(ox,oy,0),Quaternion.identity,Vector3.one*scale);
-            if(s.MenuOpen||!s.Started)Menu();
+            // Help can cover the title/pause menu without starting or resuming a game.
+            if(s.HelpOpen)Help();
+            else if(s.MenuOpen||!s.Started)Menu();
             else if(s.CraftingOpen)CraftingUI.Draw(s,font);
             else if(s.MapOpen)Map();
-            else if(s.HelpOpen)Help();
             else Hud();
             if(s.State.aircraft.failed)Result();
         }
@@ -64,7 +65,7 @@ namespace Mayday
                 var field=new GUIStyle(GUI.skin.textField){font=font,fontSize=21,padding=new RectOffset(12,8,10,8)};
                 address=GUI.TextField(new Rect(78,688,330,48),address,64,field);
                 if(Button(422,686,176,52,"LAN 참가"))s.Network.Join(address.Trim());
-                if(Button(78,766,253,54,"조작 안내")){s.HelpOpen=true;s.MenuOpen=false;if(!s.Started)s.Started=true;}
+                if(Button(78,766,253,54,"조작 안내"))s.HelpOpen=true;
                 if(Button(345,766,253,54,"화면 설정"))settings=true;
                 Text(78,847,530,55,s.Network.Status,17,muted);
             }
@@ -154,8 +155,6 @@ namespace Mayday
             string destination=site.title+"  ·  "+distance.ToString("F1")+" m";
             string issue=reachable?s.RepairIssue(system):"";
             string guidance=reachable?(string.IsNullOrEmpty(issue)?"손상된 부위를 바라보고 E · 키트로 수리":issue):s.RepairLocationHint(system);
-            if(reachable&&string.IsNullOrEmpty(issue)&&!string.IsNullOrEmpty(s.LocalActor.held))
-                guidance="TAB에서 키트 사용 · E 수리는 G로 손을 비운 뒤";
             // Keep guidance on the HUD; damage is visible on the aircraft itself.
             Rect(580,751,760,102,ink);
             Text(601,760,718,29,"기체 점검 / "+destination,18,cream,true);
@@ -276,7 +275,7 @@ namespace Mayday
             Text(292,239,592,400,"지상 / 객실\n\nWASD 이동 · 마우스 시점\nSHIFT 달리기 · SPACE 점프 · V 지상 시점\nE 수집 / 탑승 / 부위 수리 · G 내려놓기\nTAB 제작대 / 가방 / 손상 부위 안내\nR 수리 취소 · 완료 전에는 키트 유지\n왼쪽 클릭 유지: 소화기\n왼쪽 클릭: 식량 / 식수 / 신호탄\nH 유지: 가까운 동료 구조",23);
             Text(979,239,590,400,"비행 / 공통\n\nSHIFT 점검·자동시동 / 유지하면 가속\nSPACE 유지: 감속·브레이크\nCTRL 출력 감소\nW 하강·가속 · S 상승·감속\nA / D 왼쪽 / 오른쪽으로 선회\nF 조종석 이탈 · V 시점 전환\nM 자유 비행 지도 · T 준비 · F5 저장\n연료 소비: 출력·고도·상승/하강 반영",23);
             Text(292,672,1280,176,"자유 비행: M에서 고른 섬은 참고 지점입니다. 정해진 순서나 최종 목적지 없이 원하는 방향으로 비행하세요.\n착륙·착수: SPACE로 감속하고 CTRL로 출력을 조절하세요. 12–24 m/s, 하강률 3 m/s 이하, 날개 수평을 권장합니다.\n해상 정비: SPACE로 완전히 멈춘 뒤 출입문에서 E로 나가 TAB 키트로 실제 부위를 수리합니다. R로 수리를 취소합니다.\n재출발: 탑승·공급 재개 → SHIFT 점검·자동시동·가속 → S 상승. 지상 18 m/s, 수상 20 m/s부터 이륙할 수 있습니다.",20,muted);
-            if(Button(292,867,1260,61,"이해했습니다   →",true)){s.HelpOpen=false;s.MenuOpen=false;}
+            if(Button(292,867,1260,61,"이해했습니다   →",true))s.HelpOpen=false;
         }
         void Result()
         {
