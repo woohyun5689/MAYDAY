@@ -1,0 +1,1028 @@
+[
+  {
+    "code": "S01",
+    "title": "쌍둔덕 숲섬",
+    "mesh_objects": 121,
+    "unique_meshes": 7,
+    "vertices_instanced": 19589,
+    "triangles_instanced": 37191,
+    "dimensions_m": [
+      81.054,
+      45.0,
+      31.848
+    ],
+    "blend": "Models/MAYDAY_S01.blend",
+    "glb": "Exports/MAYDAY_S01.glb",
+    "terrain_closed_manifold": true,
+    "family": "approved",
+    "mature_trees": 80,
+    "land_pieces": 1
+  },
+  {
+    "code": "S02",
+    "title": "세 기둥 암초섬",
+    "mesh_objects": 1,
+    "unique_meshes": 1,
+    "vertices_instanced": 302,
+    "triangles_instanced": 592,
+    "dimensions_m": [
+      65.0,
+      36.0,
+      36.198
+    ],
+    "blend": "Models/MAYDAY_S02.blend",
+    "glb": "Exports/MAYDAY_S02.glb",
+    "terrain_closed_manifold": true,
+    "family": "approved",
+    "mature_trees": 0,
+    "land_pieces": 3
+  },
+  {
+    "code": "S03",
+    "title": "갈고리 모래톱",
+    "mesh_objects": 12,
+    "unique_meshes": 10,
+    "vertices_instanced": 1153,
+    "triangles_instanced": 2207,
+    "dimensions_m": [
+      102.0,
+      29.0,
+      14.262
+    ],
+    "blend": "Models/MAYDAY_S03.blend",
+    "glb": "Exports/MAYDAY_S03.glb",
+    "terrain_closed_manifold": true,
+    "family": "approved",
+    "mature_trees": 3,
+    "land_pieces": 2
+  },
+  {
+    "code": "S04",
+    "title": "초승달 야영섬",
+    "mesh_objects": 77,
+    "unique_meshes": 8,
+    "vertices_instanced": 11553,
+    "triangles_instanced": 22055,
+    "dimensions_m": [
+      79.028,
+      53.0,
+      28.466
+    ],
+    "blend": "Models/MAYDAY_S04.blend",
+    "glb": "Exports/MAYDAY_S04.glb",
+    "terrain_closed_manifold": true,
+    "family": "approved",
+    "mature_trees": 49,
+    "land_pieces": 1
+  },
+  {
+    "code": "S05",
+    "title": "세곶 숲섬",
+    "mesh_objects": 103,
+    "unique_meshes": 7,
+    "vertices_instanced": 18197,
+    "triangles_instanced": 34609,
+    "dimensions_m": [
+      79.0,
+      69.0,
+      24.828
+    ],
+    "blend": "Models/MAYDAY_S05.blend",
+    "glb": "Exports/MAYDAY_S05.glb",
+    "terrain_closed_manifold": true,
+    "family": "forest",
+    "mature_trees": 68,
+    "land_pieces": 1
+  },
+  {
+    "code": "S06",
+    "title": "긴등 숲섬",
+    "mesh_objects": 90,
+    "unique_meshes": 7,
+    "vertices_instanced": 15661,
+    "triangles_instanced": 29754,
+    "dimensions_m": [
+      98.0,
+      38.0,
+      30.305
+    ],
+    "blend": "Models/MAYDAY_S06.blend",
+    "glb": "Exports/MAYDAY_S06.glb",
+    "terrain_closed_manifold": true,
+    "family": "forest",
+    "mature_trees": 60,
+    "land_pieces": 1
+  },
+  {
+    "code": "S07",
+    "title": "부채 숲섬",
+    "mesh_objects": 112,
+    "unique_meshes": 7,
+    "vertices_instanced": 19942,
+    "triangles_instanced": 37832,
+    "dimensions_m": [
+      75.0,
+      63.0,
+      27.167
+    ],
+    "blend": "Models/MAYDAY_S07.blend",
+    "glb": "Exports/MAYDAY_S07.glb",
+    "terrain_closed_manifold": true,
+    "family": "forest",
+    "mature_trees": 74,
+    "land_pieces": 1
+  },
+  {
+    "code": "S08",
+    "title": "한쪽턱 숲섬",
+    "mesh_objects": 96,
+    "unique_meshes": 7,
+    "vertices_instanced": 16644,
+    "triangles_instanced": 31633,
+    "dimensions_m": [
+      75.0,
+      54.0,
+      32.488
+    ],
+    "blend": "Models/MAYDAY_S08.blend",
+    "glb": "Exports/MAYDAY_S08.glb",
+    "terrain_closed_manifold": true,
+    "family": "forest",
+    "mature_trees": 63,
+    "land_pieces": 1
+  },
+  {
+    "code": "S09",
+    "title": "별잎 숲섬",
+    "mesh_objects": 81,
+    "unique_meshes": 7,
+    "vertices_instanced": 14084,
+    "triangles_instanced": 26871,
+    "dimensions_m": [
+      79.0,
+      69.915,
+      26.882
+    ],
+    "blend": "Models/MAYDAY_S09.blend",
+    "glb": "Exports/MAYDAY_S09.glb",
+    "terrain_closed_manifold": true,
+    "family": "forest",
+    "mature_trees": 56,
+    "land_pieces": 1
+  },
+  {
+    "code": "S10",
+    "title": "굽이 사주",
+    "mesh_objects": 12,
+    "unique_meshes": 10,
+    "vertices_instanced": 1332,
+    "triangles_instanced": 2523,
+    "dimensions_m": [
+      90.991,
+      37.003,
+      12.407
+    ],
+    "blend": "Models/MAYDAY_S10.blend",
+    "glb": "Exports/MAYDAY_S10.glb",
+    "terrain_closed_manifold": true,
+    "family": "sandbar",
+    "mature_trees": 4,
+    "land_pieces": 1
+  },
+  {
+    "code": "S11",
+    "title": "새부리 모래섬",
+    "mesh_objects": 22,
+    "unique_meshes": 16,
+    "vertices_instanced": 2533,
+    "triangles_instanced": 4812,
+    "dimensions_m": [
+      80.0,
+      45.0,
+      14.778
+    ],
+    "blend": "Models/MAYDAY_S11.blend",
+    "glb": "Exports/MAYDAY_S11.glb",
+    "terrain_closed_manifold": true,
+    "family": "sandbar",
+    "mature_trees": 7,
+    "land_pieces": 1
+  },
+  {
+    "code": "S12",
+    "title": "쌍꼬리 모래섬",
+    "mesh_objects": 23,
+    "unique_meshes": 19,
+    "vertices_instanced": 2049,
+    "triangles_instanced": 3795,
+    "dimensions_m": [
+      66.0,
+      47.0,
+      14.041
+    ],
+    "blend": "Models/MAYDAY_S12.blend",
+    "glb": "Exports/MAYDAY_S12.glb",
+    "terrain_closed_manifold": true,
+    "family": "sandbar",
+    "mature_trees": 6,
+    "land_pieces": 1
+  },
+  {
+    "code": "S13",
+    "title": "세마디 자갈톱",
+    "mesh_objects": 16,
+    "unique_meshes": 13,
+    "vertices_instanced": 1696,
+    "triangles_instanced": 3166,
+    "dimensions_m": [
+      88.956,
+      31.351,
+      14.071
+    ],
+    "blend": "Models/MAYDAY_S13.blend",
+    "glb": "Exports/MAYDAY_S13.glb",
+    "terrain_closed_manifold": true,
+    "family": "sandbar",
+    "mature_trees": 5,
+    "land_pieces": 1
+  },
+  {
+    "code": "S14",
+    "title": "사선 표류섬",
+    "mesh_objects": 8,
+    "unique_meshes": 7,
+    "vertices_instanced": 1205,
+    "triangles_instanced": 2291,
+    "dimensions_m": [
+      90.0,
+      60.0,
+      12.568
+    ],
+    "blend": "Models/MAYDAY_S14.blend",
+    "glb": "Exports/MAYDAY_S14.glb",
+    "terrain_closed_manifold": true,
+    "family": "sandbar",
+    "mature_trees": 3,
+    "land_pieces": 1
+  },
+  {
+    "code": "S15",
+    "title": "칼날 암벽섬",
+    "mesh_objects": 1,
+    "unique_meshes": 1,
+    "vertices_instanced": 460,
+    "triangles_instanced": 916,
+    "dimensions_m": [
+      84.0,
+      30.0,
+      31.85
+    ],
+    "blend": "Models/MAYDAY_S15.blend",
+    "glb": "Exports/MAYDAY_S15.glb",
+    "terrain_closed_manifold": true,
+    "family": "cliff",
+    "mature_trees": 0,
+    "land_pieces": 1
+  },
+  {
+    "code": "S16",
+    "title": "두 단 절벽섬",
+    "mesh_objects": 7,
+    "unique_meshes": 5,
+    "vertices_instanced": 1836,
+    "triangles_instanced": 3577,
+    "dimensions_m": [
+      68.0,
+      60.0,
+      28.0
+    ],
+    "blend": "Models/MAYDAY_S16.blend",
+    "glb": "Exports/MAYDAY_S16.glb",
+    "terrain_closed_manifold": true,
+    "family": "cliff",
+    "mature_trees": 4,
+    "land_pieces": 1
+  },
+  {
+    "code": "S17",
+    "title": "방패 바위섬",
+    "mesh_objects": 1,
+    "unique_meshes": 1,
+    "vertices_instanced": 948,
+    "triangles_instanced": 1892,
+    "dimensions_m": [
+      72.0,
+      67.0,
+      30.467
+    ],
+    "blend": "Models/MAYDAY_S17.blend",
+    "glb": "Exports/MAYDAY_S17.glb",
+    "terrain_closed_manifold": true,
+    "family": "cliff",
+    "mature_trees": 0,
+    "land_pieces": 1
+  },
+  {
+    "code": "S18",
+    "title": "톱니 능선섬",
+    "mesh_objects": 4,
+    "unique_meshes": 4,
+    "vertices_instanced": 1247,
+    "triangles_instanced": 2414,
+    "dimensions_m": [
+      70.0,
+      60.0,
+      32.939
+    ],
+    "blend": "Models/MAYDAY_S18.blend",
+    "glb": "Exports/MAYDAY_S18.glb",
+    "terrain_closed_manifold": true,
+    "family": "cliff",
+    "mature_trees": 2,
+    "land_pieces": 1
+  },
+  {
+    "code": "S19",
+    "title": "경사 암반섬",
+    "mesh_objects": 10,
+    "unique_meshes": 5,
+    "vertices_instanced": 2462,
+    "triangles_instanced": 4780,
+    "dimensions_m": [
+      83.0,
+      52.0,
+      31.644
+    ],
+    "blend": "Models/MAYDAY_S19.blend",
+    "glb": "Exports/MAYDAY_S19.glb",
+    "terrain_closed_manifold": true,
+    "family": "cliff",
+    "mature_trees": 6,
+    "land_pieces": 1
+  },
+  {
+    "code": "S20",
+    "title": "넓은 활 석호섬",
+    "mesh_objects": 57,
+    "unique_meshes": 6,
+    "vertices_instanced": 8960,
+    "triangles_instanced": 17007,
+    "dimensions_m": [
+      84.936,
+      45.75,
+      15.244
+    ],
+    "blend": "Models/MAYDAY_S20.blend",
+    "glb": "Exports/MAYDAY_S20.glb",
+    "terrain_closed_manifold": true,
+    "family": "lagoon",
+    "mature_trees": 38,
+    "land_pieces": 1
+  },
+  {
+    "code": "S21",
+    "title": "좁은 입구 만섬",
+    "mesh_objects": 59,
+    "unique_meshes": 6,
+    "vertices_instanced": 9096,
+    "triangles_instanced": 17368,
+    "dimensions_m": [
+      70.205,
+      68.56,
+      15.034
+    ],
+    "blend": "Models/MAYDAY_S21.blend",
+    "glb": "Exports/MAYDAY_S21.glb",
+    "terrain_closed_manifold": true,
+    "family": "lagoon",
+    "mature_trees": 42,
+    "land_pieces": 1
+  },
+  {
+    "code": "S22",
+    "title": "낫 모양 산호섬",
+    "mesh_objects": 32,
+    "unique_meshes": 4,
+    "vertices_instanced": 4983,
+    "triangles_instanced": 9559,
+    "dimensions_m": [
+      94.01,
+      44.533,
+      14.711
+    ],
+    "blend": "Models/MAYDAY_S22.blend",
+    "glb": "Exports/MAYDAY_S22.glb",
+    "terrain_closed_manifold": true,
+    "family": "lagoon",
+    "mature_trees": 22,
+    "land_pieces": 1
+  },
+  {
+    "code": "S23",
+    "title": "엇갈린 석호섬",
+    "mesh_objects": 52,
+    "unique_meshes": 6,
+    "vertices_instanced": 8113,
+    "triangles_instanced": 15476,
+    "dimensions_m": [
+      82.534,
+      63.827,
+      16.379
+    ],
+    "blend": "Models/MAYDAY_S23.blend",
+    "glb": "Exports/MAYDAY_S23.glb",
+    "terrain_closed_manifold": true,
+    "family": "lagoon",
+    "mature_trees": 34,
+    "land_pieces": 2
+  },
+  {
+    "code": "S24",
+    "title": "곁섬이 있는 만섬",
+    "mesh_objects": 68,
+    "unique_meshes": 7,
+    "vertices_instanced": 11044,
+    "triangles_instanced": 20985,
+    "dimensions_m": [
+      77.773,
+      68.772,
+      21.318
+    ],
+    "blend": "Models/MAYDAY_S24.blend",
+    "glb": "Exports/MAYDAY_S24.glb",
+    "terrain_closed_manifold": true,
+    "family": "lagoon",
+    "mature_trees": 48,
+    "land_pieces": 2
+  },
+  {
+    "code": "S25",
+    "title": "세 언덕 연결섬",
+    "mesh_objects": 89,
+    "unique_meshes": 6,
+    "vertices_instanced": 14815,
+    "triangles_instanced": 28339,
+    "dimensions_m": [
+      84.557,
+      45.615,
+      24.918
+    ],
+    "blend": "Models/MAYDAY_S25.blend",
+    "glb": "Exports/MAYDAY_S25.glb",
+    "terrain_closed_manifold": true,
+    "family": "linked",
+    "mature_trees": 60,
+    "land_pieces": 1
+  },
+  {
+    "code": "S26",
+    "title": "굽은 목 숲섬",
+    "mesh_objects": 80,
+    "unique_meshes": 6,
+    "vertices_instanced": 12381,
+    "triangles_instanced": 23131,
+    "dimensions_m": [
+      70.259,
+      61.712,
+      16.88
+    ],
+    "blend": "Models/MAYDAY_S26.blend",
+    "glb": "Exports/MAYDAY_S26.glb",
+    "terrain_closed_manifold": true,
+    "family": "linked",
+    "mature_trees": 54,
+    "land_pieces": 1
+  },
+  {
+    "code": "S27",
+    "title": "가느다란 허리섬",
+    "mesh_objects": 102,
+    "unique_meshes": 7,
+    "vertices_instanced": 17345,
+    "triangles_instanced": 33030,
+    "dimensions_m": [
+      86.0,
+      46.0,
+      26.019
+    ],
+    "blend": "Models/MAYDAY_S27.blend",
+    "glb": "Exports/MAYDAY_S27.glb",
+    "terrain_closed_manifold": true,
+    "family": "linked",
+    "mature_trees": 68,
+    "land_pieces": 1
+  },
+  {
+    "code": "S28",
+    "title": "계단목 연결섬",
+    "mesh_objects": 75,
+    "unique_meshes": 6,
+    "vertices_instanced": 12194,
+    "triangles_instanced": 23280,
+    "dimensions_m": [
+      78.157,
+      65.196,
+      20.075
+    ],
+    "blend": "Models/MAYDAY_S28.blend",
+    "glb": "Exports/MAYDAY_S28.glb",
+    "terrain_closed_manifold": true,
+    "family": "linked",
+    "mature_trees": 51,
+    "land_pieces": 1
+  },
+  {
+    "code": "S29",
+    "title": "길쭉한 구슬섬",
+    "mesh_objects": 69,
+    "unique_meshes": 7,
+    "vertices_instanced": 10889,
+    "triangles_instanced": 20764,
+    "dimensions_m": [
+      102.05,
+      27.971,
+      23.025
+    ],
+    "blend": "Models/MAYDAY_S29.blend",
+    "glb": "Exports/MAYDAY_S29.glb",
+    "terrain_closed_manifold": true,
+    "family": "linked",
+    "mature_trees": 45,
+    "land_pieces": 1
+  },
+  {
+    "code": "S30",
+    "title": "쌍봉 암초",
+    "mesh_objects": 1,
+    "unique_meshes": 1,
+    "vertices_instanced": 346,
+    "triangles_instanced": 684,
+    "dimensions_m": [
+      59.854,
+      35.279,
+      25.522
+    ],
+    "blend": "Models/MAYDAY_S30.blend",
+    "glb": "Exports/MAYDAY_S30.glb",
+    "terrain_closed_manifold": true,
+    "family": "stacks",
+    "mature_trees": 0,
+    "land_pieces": 2
+  },
+  {
+    "code": "S31",
+    "title": "삼각 암주 군도",
+    "mesh_objects": 1,
+    "unique_meshes": 1,
+    "vertices_instanced": 452,
+    "triangles_instanced": 892,
+    "dimensions_m": [
+      77.119,
+      47.484,
+      32.939
+    ],
+    "blend": "Models/MAYDAY_S31.blend",
+    "glb": "Exports/MAYDAY_S31.glb",
+    "terrain_closed_manifold": true,
+    "family": "stacks",
+    "mature_trees": 0,
+    "land_pieces": 3
+  },
+  {
+    "code": "S32",
+    "title": "사선 네 암주",
+    "mesh_objects": 1,
+    "unique_meshes": 1,
+    "vertices_instanced": 472,
+    "triangles_instanced": 928,
+    "dimensions_m": [
+      82.621,
+      61.426,
+      28.907
+    ],
+    "blend": "Models/MAYDAY_S32.blend",
+    "glb": "Exports/MAYDAY_S32.glb",
+    "terrain_closed_manifold": true,
+    "family": "stacks",
+    "mature_trees": 0,
+    "land_pieces": 4
+  },
+  {
+    "code": "S33",
+    "title": "다섯 봉우리 암초",
+    "mesh_objects": 1,
+    "unique_meshes": 1,
+    "vertices_instanced": 570,
+    "triangles_instanced": 1120,
+    "dimensions_m": [
+      71.085,
+      59.877,
+      35.906
+    ],
+    "blend": "Models/MAYDAY_S33.blend",
+    "glb": "Exports/MAYDAY_S33.glb",
+    "terrain_closed_manifold": true,
+    "family": "stacks",
+    "mature_trees": 0,
+    "land_pieces": 5
+  },
+  {
+    "code": "S34",
+    "title": "일곱 바위 군도",
+    "mesh_objects": 1,
+    "unique_meshes": 1,
+    "vertices_instanced": 620,
+    "triangles_instanced": 1212,
+    "dimensions_m": [
+      86.691,
+      53.678,
+      31.936
+    ],
+    "blend": "Models/MAYDAY_S34.blend",
+    "glb": "Exports/MAYDAY_S34.glb",
+    "terrain_closed_manifold": true,
+    "family": "stacks",
+    "mature_trees": 0,
+    "land_pieces": 7
+  },
+  {
+    "code": "S35",
+    "title": "갈라진 물길섬",
+    "mesh_objects": 97,
+    "unique_meshes": 7,
+    "vertices_instanced": 16759,
+    "triangles_instanced": 31497,
+    "dimensions_m": [
+      81.602,
+      64.176,
+      24.765
+    ],
+    "blend": "Models/MAYDAY_S35.blend",
+    "glb": "Exports/MAYDAY_S35.glb",
+    "terrain_closed_manifold": true,
+    "family": "wetland",
+    "mature_trees": 65,
+    "land_pieces": 1
+  },
+  {
+    "code": "S36",
+    "title": "세갈래 습지섬",
+    "mesh_objects": 111,
+    "unique_meshes": 6,
+    "vertices_instanced": 19054,
+    "triangles_instanced": 35499,
+    "dimensions_m": [
+      80.0,
+      68.575,
+      17.777
+    ],
+    "blend": "Models/MAYDAY_S36.blend",
+    "glb": "Exports/MAYDAY_S36.glb",
+    "terrain_closed_manifold": true,
+    "family": "wetland",
+    "mature_trees": 74,
+    "land_pieces": 1
+  },
+  {
+    "code": "S37",
+    "title": "굽이 수로섬",
+    "mesh_objects": 100,
+    "unique_meshes": 7,
+    "vertices_instanced": 17284,
+    "triangles_instanced": 32490,
+    "dimensions_m": [
+      88.242,
+      52.114,
+      22.041
+    ],
+    "blend": "Models/MAYDAY_S37.blend",
+    "glb": "Exports/MAYDAY_S37.glb",
+    "terrain_closed_manifold": true,
+    "family": "wetland",
+    "mature_trees": 68,
+    "land_pieces": 1
+  },
+  {
+    "code": "S38",
+    "title": "횡단 물길섬",
+    "mesh_objects": 113,
+    "unique_meshes": 7,
+    "vertices_instanced": 19855,
+    "triangles_instanced": 37359,
+    "dimensions_m": [
+      83.0,
+      65.0,
+      21.903
+    ],
+    "blend": "Models/MAYDAY_S38.blend",
+    "glb": "Exports/MAYDAY_S38.glb",
+    "terrain_closed_manifold": true,
+    "family": "wetland",
+    "mature_trees": 76,
+    "land_pieces": 1
+  },
+  {
+    "code": "S39",
+    "title": "물길 삼각주섬",
+    "mesh_objects": 91,
+    "unique_meshes": 7,
+    "vertices_instanced": 15842,
+    "triangles_instanced": 29587,
+    "dimensions_m": [
+      77.0,
+      72.0,
+      22.448
+    ],
+    "blend": "Models/MAYDAY_S39.blend",
+    "glb": "Exports/MAYDAY_S39.glb",
+    "terrain_closed_manifold": true,
+    "family": "wetland",
+    "mature_trees": 60,
+    "land_pieces": 1
+  },
+  {
+    "code": "S40",
+    "title": "낮은 세 여울",
+    "mesh_objects": 1,
+    "unique_meshes": 1,
+    "vertices_instanced": 418,
+    "triangles_instanced": 824,
+    "dimensions_m": [
+      77.0,
+      35.816,
+      5.853
+    ],
+    "blend": "Models/MAYDAY_S40.blend",
+    "glb": "Exports/MAYDAY_S40.glb",
+    "terrain_closed_manifold": true,
+    "family": "tidal",
+    "mature_trees": 0,
+    "land_pieces": 3
+  },
+  {
+    "code": "S41",
+    "title": "길쭉한 돌판 여울",
+    "mesh_objects": 3,
+    "unique_meshes": 3,
+    "vertices_instanced": 1032,
+    "triangles_instanced": 1997,
+    "dimensions_m": [
+      93.0,
+      34.0,
+      10.862
+    ],
+    "blend": "Models/MAYDAY_S41.blend",
+    "glb": "Exports/MAYDAY_S41.glb",
+    "terrain_closed_manifold": true,
+    "family": "tidal",
+    "mature_trees": 1,
+    "land_pieces": 1
+  },
+  {
+    "code": "S42",
+    "title": "부서진 산호 띠",
+    "mesh_objects": 1,
+    "unique_meshes": 1,
+    "vertices_instanced": 498,
+    "triangles_instanced": 984,
+    "dimensions_m": [
+      78.424,
+      52.798,
+      6.213
+    ],
+    "blend": "Models/MAYDAY_S42.blend",
+    "glb": "Exports/MAYDAY_S42.glb",
+    "terrain_closed_manifold": true,
+    "family": "tidal",
+    "mature_trees": 0,
+    "land_pieces": 3
+  },
+  {
+    "code": "S43",
+    "title": "발자국 자갈 군도",
+    "mesh_objects": 1,
+    "unique_meshes": 1,
+    "vertices_instanced": 376,
+    "triangles_instanced": 736,
+    "dimensions_m": [
+      85.384,
+      49.485,
+      6.607
+    ],
+    "blend": "Models/MAYDAY_S43.blend",
+    "glb": "Exports/MAYDAY_S43.glb",
+    "terrain_closed_manifold": true,
+    "family": "tidal",
+    "mature_trees": 0,
+    "land_pieces": 4
+  },
+  {
+    "code": "S44",
+    "title": "낮은 고리 여울",
+    "mesh_objects": 3,
+    "unique_meshes": 2,
+    "vertices_instanced": 804,
+    "triangles_instanced": 1580,
+    "dimensions_m": [
+      68.31,
+      55.23,
+      10.831
+    ],
+    "blend": "Models/MAYDAY_S44.blend",
+    "glb": "Exports/MAYDAY_S44.glb",
+    "terrain_closed_manifold": true,
+    "family": "tidal",
+    "mature_trees": 2,
+    "land_pieces": 2
+  },
+  {
+    "code": "S45",
+    "title": "세 손가락 만섬",
+    "mesh_objects": 69,
+    "unique_meshes": 7,
+    "vertices_instanced": 11914,
+    "triangles_instanced": 22707,
+    "dimensions_m": [
+      84.641,
+      69.0,
+      30.622
+    ],
+    "blend": "Models/MAYDAY_S45.blend",
+    "glb": "Exports/MAYDAY_S45.glb",
+    "terrain_closed_manifold": true,
+    "family": "inlet",
+    "mature_trees": 46,
+    "land_pieces": 1
+  },
+  {
+    "code": "S46",
+    "title": "쌍갈래 협만섬",
+    "mesh_objects": 75,
+    "unique_meshes": 7,
+    "vertices_instanced": 12877,
+    "triangles_instanced": 24433,
+    "dimensions_m": [
+      79.346,
+      69.23,
+      26.306
+    ],
+    "blend": "Models/MAYDAY_S46.blend",
+    "glb": "Exports/MAYDAY_S46.glb",
+    "terrain_closed_manifold": true,
+    "family": "inlet",
+    "mature_trees": 51,
+    "land_pieces": 1
+  },
+  {
+    "code": "S47",
+    "title": "깊은 쐐기 만섬",
+    "mesh_objects": 82,
+    "unique_meshes": 7,
+    "vertices_instanced": 14345,
+    "triangles_instanced": 27345,
+    "dimensions_m": [
+      84.0,
+      71.0,
+      29.654
+    ],
+    "blend": "Models/MAYDAY_S47.blend",
+    "glb": "Exports/MAYDAY_S47.glb",
+    "terrain_closed_manifold": true,
+    "family": "inlet",
+    "mature_trees": 54,
+    "land_pieces": 1
+  },
+  {
+    "code": "S48",
+    "title": "지그재그 곶섬",
+    "mesh_objects": 73,
+    "unique_meshes": 7,
+    "vertices_instanced": 12639,
+    "triangles_instanced": 23832,
+    "dimensions_m": [
+      82.0,
+      60.0,
+      24.693
+    ],
+    "blend": "Models/MAYDAY_S48.blend",
+    "glb": "Exports/MAYDAY_S48.glb",
+    "terrain_closed_manifold": true,
+    "family": "inlet",
+    "mature_trees": 48,
+    "land_pieces": 1
+  },
+  {
+    "code": "S49",
+    "title": "게발 해안섬",
+    "mesh_objects": 85,
+    "unique_meshes": 7,
+    "vertices_instanced": 14788,
+    "triangles_instanced": 28126,
+    "dimensions_m": [
+      79.0,
+      68.0,
+      29.028
+    ],
+    "blend": "Models/MAYDAY_S49.blend",
+    "glb": "Exports/MAYDAY_S49.glb",
+    "terrain_closed_manifold": true,
+    "family": "inlet",
+    "mature_trees": 57,
+    "land_pieces": 1
+  },
+  {
+    "code": "S50",
+    "title": "작은 분화구섬",
+    "mesh_objects": 13,
+    "unique_meshes": 6,
+    "vertices_instanced": 3152,
+    "triangles_instanced": 6115,
+    "dimensions_m": [
+      79.0,
+      71.0,
+      30.377
+    ],
+    "blend": "Models/MAYDAY_S50.blend",
+    "glb": "Exports/MAYDAY_S50.glb",
+    "terrain_closed_manifold": true,
+    "family": "peaks",
+    "mature_trees": 8,
+    "land_pieces": 1
+  },
+  {
+    "code": "S51",
+    "title": "안부 두 봉우리섬",
+    "mesh_objects": 45,
+    "unique_meshes": 6,
+    "vertices_instanced": 7957,
+    "triangles_instanced": 15243,
+    "dimensions_m": [
+      86.0,
+      50.0,
+      34.905
+    ],
+    "blend": "Models/MAYDAY_S51.blend",
+    "glb": "Exports/MAYDAY_S51.glb",
+    "terrain_closed_manifold": true,
+    "family": "peaks",
+    "mature_trees": 29,
+    "land_pieces": 1
+  },
+  {
+    "code": "S52",
+    "title": "세 능선 봉우리섬",
+    "mesh_objects": 49,
+    "unique_meshes": 6,
+    "vertices_instanced": 9030,
+    "triangles_instanced": 17318,
+    "dimensions_m": [
+      83.0,
+      71.0,
+      36.825
+    ],
+    "blend": "Models/MAYDAY_S52.blend",
+    "glb": "Exports/MAYDAY_S52.glb",
+    "terrain_closed_manifold": true,
+    "family": "peaks",
+    "mature_trees": 32,
+    "land_pieces": 1
+  },
+  {
+    "code": "S53",
+    "title": "한쪽 절벽 산섬",
+    "mesh_objects": 30,
+    "unique_meshes": 7,
+    "vertices_instanced": 5958,
+    "triangles_instanced": 11387,
+    "dimensions_m": [
+      78.0,
+      71.0,
+      40.329
+    ],
+    "blend": "Models/MAYDAY_S53.blend",
+    "glb": "Exports/MAYDAY_S53.glb",
+    "terrain_closed_manifold": true,
+    "family": "peaks",
+    "mature_trees": 19,
+    "land_pieces": 1
+  },
+  {
+    "code": "S54",
+    "title": "무너진 분화구섬",
+    "mesh_objects": 19,
+    "unique_meshes": 6,
+    "vertices_instanced": 3510,
+    "triangles_instanced": 6757,
+    "dimensions_m": [
+      73.48,
+      64.168,
+      33.486
+    ],
+    "blend": "Models/MAYDAY_S54.blend",
+    "glb": "Exports/MAYDAY_S54.glb",
+    "terrain_closed_manifold": true,
+    "family": "peaks",
+    "mature_trees": 12,
+    "land_pieces": 1
+  }
+]

@@ -1,0 +1,26 @@
+{
+    "completedUtc": "2026-10-07T06:17:21.5475667Z",
+    "changed": false,
+    "playModeEntered": false,
+    "testsExecuted": false,
+    "views": [
+        {
+            "title": "Scene",
+            "mode": "Textured",
+            "grid": true,
+            "gizmos": true,
+            "position": {
+                "x": 927.9366455078125,
+                "y": 38.329383850097659,
+                "z": 4284.41064453125
+            },
+            "pivot": {
+                "x": 373.7333679199219,
+                "y": 155.05653381347657,
+                "z": 5146.79296875
+            },
+            "size": 515.86572265625
+        }
+    ],
+    "selected": []
+}

@@ -1,0 +1,135 @@
+[
+  {
+    "code": "P01",
+    "glb_reimport": "pass",
+    "mesh_count": 1,
+    "bounds_match_within_m": 0.01,
+    "preview_stage_excluded": true
+  },
+  {
+    "code": "B01",
+    "glb_reimport": "pass",
+    "mesh_count": 1,
+    "bounds_match_within_m": 0.01,
+    "preview_stage_excluded": true
+  },
+  {
+    "code": "B02",
+    "glb_reimport": "pass",
+    "mesh_count": 1,
+    "bounds_match_within_m": 0.01,
+    "preview_stage_excluded": true
+  },
+  {
+    "code": "W01",
+    "glb_reimport": "pass",
+    "mesh_count": 1,
+    "bounds_match_within_m": 0.01,
+    "preview_stage_excluded": true
+  },
+  {
+    "code": "U01",
+    "glb_reimport": "pass",
+    "mesh_count": 1,
+    "bounds_match_within_m": 0.01,
+    "preview_stage_excluded": true
+  },
+  {
+    "code": "U02",
+    "glb_reimport": "pass",
+    "mesh_count": 1,
+    "bounds_match_within_m": 0.01,
+    "preview_stage_excluded": true
+  },
+  {
+    "code": "S01",
+    "glb_reimport": "pass",
+    "mesh_count": 145,
+    "bounds_match_within_m": 0.01,
+    "preview_stage_excluded": true
+  },
+  {
+    "code": "S02",
+    "glb_reimport": "pass",
+    "mesh_count": 16,
+    "bounds_match_within_m": 0.01,
+    "preview_stage_excluded": true
+  },
+  {
+    "code": "S03",
+    "glb_reimport": "pass",
+    "mesh_count": 62,
+    "bounds_match_within_m": 0.01,
+    "preview_stage_excluded": true
+  },
+  {
+    "code": "S04",
+    "glb_reimport": "pass",
+    "mesh_count": 99,
+    "bounds_match_within_m": 0.01,
+    "preview_stage_excluded": true
+  },
+  {
+    "code": "I01",
+    "glb_reimport": "pass",
+    "mesh_count": 103,
+    "bounds_match_within_m": 0.01,
+    "preview_stage_excluded": true
+  },
+  {
+    "code": "I02",
+    "glb_reimport": "pass",
+    "mesh_count": 50,
+    "bounds_match_within_m": 0.01,
+    "preview_stage_excluded": true
+  },
+  {
+    "code": "I03",
+    "glb_reimport": "pass",
+    "mesh_count": 84,
+    "bounds_match_within_m": 0.01,
+    "preview_stage_excluded": true
+  },
+  {
+    "code": "I04",
+    "glb_reimport": "pass",
+    "mesh_count": 30,
+    "bounds_match_within_m": 0.01,
+    "preview_stage_excluded": true
+  },
+  {
+    "code": "I05",
+    "glb_reimport": "pass",
+    "mesh_count": 78,
+    "bounds_match_within_m": 0.01,
+    "preview_stage_excluded": true
+  },
+  {
+    "code": "I06",
+    "glb_reimport": "pass",
+    "mesh_count": 81,
+    "bounds_match_within_m": 0.01,
+    "preview_stage_excluded": true
+  },
+  {
+    "code": "I07",
+    "glb_reimport": "pass",
+    "mesh_count": 26,
+    "bounds_match_within_m": 0.01,
+    "preview_stage_excluded": true
+  },
+  {
+    "code": "I08",
+    "glb_reimport": "pass",
+    "mesh_count": 62,
+    "bounds_match_within_m": 0.01,
+    "preview_stage_excluded": true
+  },
+  {
+    "code": "I09",
+    "glb_reimport": "pass",
+    "mesh_count": 129,
+    "bounds_match_within_m": 0.01,
+    "preview_stage_excluded": true
+  }
+]

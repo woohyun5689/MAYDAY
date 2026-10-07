@@ -1,0 +1,11 @@
+{
+  "purpose": "Read-only reference hashes at blueprint creation; not a pre/post game-change audit",
+  "files": {
+    "README_MAYDAY.md": "15d322ea0f3eb0ed0b17fddc2a1370f7fa55de571bf5cdd9efe4d28d4633ea9b",
+    "Assets/MaydayIslands/Runtime/MaydayModels.cs": "e93ec1ac11d9b2998a9ab45b080839d75a9d99bec4ac79e07d82ac1ab8f35540",
+    "Assets/MaydayIslands/Runtime/MaydayArchipelago.cs": "6ce7c05f936858dc271bffc5f69cda5464c6df53d24250c8b5672bb0173bf9e6",
+    "Assets/MaydayIslands/Runtime/MaydayArchipelagoGeometry.cs": "f6d983bef7e56f4f549c826e4c35d85e716567586334c0f783d081e0b0ccbaa7",
+    "Assets/MaydayIslands/Runtime/MaydayWorldBuilder.cs": "79b98bdebc64eb5999e17b49679d29987a7728a60e307770ffb212090ca45ecb",
+    "Assets/MaydayIslands/Runtime/MaydayData.cs": "0dad7edbddd59066b3f7f1d6e7b25e0c35318aa752e58d5cd304ee56d2c492b4"
+  }
+}

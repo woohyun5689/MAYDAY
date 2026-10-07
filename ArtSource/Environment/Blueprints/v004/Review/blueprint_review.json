@@ -1,0 +1,66 @@
+{
+  "version": "v004",
+  "pdf_pages": 14,
+  "svg_files": 14,
+  "rendered_pages": 14,
+  "checks": [
+    {
+      "island": "S01",
+      "mature_trees": 72,
+      "mix": {
+        "P01": 12,
+        "B01": 32,
+        "B02": 22,
+        "W01": 6
+      },
+      "understory": {
+        "U01": 54,
+        "U02": 18
+      }
+    },
+    {
+      "island": "S02",
+      "mature_trees": 0,
+      "mix": {
+        "P01": 0,
+        "B01": 0,
+        "B02": 0,
+        "W01": 0
+      },
+      "understory": {
+        "U01": 0,
+        "U02": 0
+      }
+    },
+    {
+      "island": "S03",
+      "mature_trees": 5,
+      "mix": {
+        "P01": 2,
+        "B01": 1,
+        "B02": 0,
+        "W01": 2
+      },
+      "understory": {
+        "U01": 4,
+        "U02": 1
+      }
+    },
+    {
+      "island": "S04",
+      "mature_trees": 48,
+      "mix": {
+        "P01": 12,
+        "B01": 20,
+        "B02": 8,
+        "W01": 8
+      },
+      "understory": {
+        "U01": 36,
+        "U02": 12
+      }
+    }
+  ],
+  "visual_review": "All 14 rendered pages inspected in four review boards. No visible clipping or text overlap. Tree silhouettes and island mixtures reviewed.",
+  "scope": "Design artifact only; no game integration"
+}

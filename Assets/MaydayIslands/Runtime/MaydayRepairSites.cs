@@ -390,7 +390,7 @@ namespace Mayday
             foreach(var surface in repairSurfaces)
             {
                 if(!surface.renderer||!surface.renderer.enabled||!surface.renderer.gameObject.activeInHierarchy)continue;
-                if(RayRepairSurface(surface,ray,distance,out _,out _))return false;
+                if(RayRepairSurface(surface,ray,distance,out _,out _,anyHit:true))return false;
             }
             return true;
         }
@@ -426,7 +426,8 @@ namespace Mayday
             return true;
         }
 
-        static bool RayRepairSurface(RepairSurface surface,Ray ray,float maxDistance,out float distance,out Vector3 normal)
+        static bool RayRepairSurface(RepairSurface surface,Ray ray,float maxDistance,out float distance,out Vector3 normal,
+            bool anyHit=false)
         {
             distance=maxDistance;normal=default;
             if(maxDistance<=0||!surface.bounds.IntersectRay(ray,out float boxDistance)||boxDistance>maxDistance)return false;
@@ -449,6 +450,9 @@ namespace Mayday
                 if(v<-.00001f||u+v>1.00001f)continue;
                 float hit=Vector3.Dot(edge2,q)*inverse;
                 if(hit<.0001f||hit>distance)continue;
+                // Reach checks only need a blocker; contact projection still
+                // scans for the nearest hit to keep the hammer on the skin.
+                if(anyHit)return true;
                 distance=hit;normal=Vector3.Cross(edge1,edge2).normalized;
                 if(Vector3.Dot(normal,ray.direction)>0)normal=-normal;
                 found=true;

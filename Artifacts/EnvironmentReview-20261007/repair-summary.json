@@ -1,0 +1,19 @@
+{
+  "scope": "9 major models, 49 small models; 9 major and 108 small island placements",
+  "checks": "Static geometry inspection and Unity editor renders; no Play Mode, gameplay tests or player build.",
+  "repairs": [
+    "Single closed terrain under the three runways, without overlapping foundations",
+    "URP shadow bias and clipping, with two-sided palm foliage",
+    "Uniform small-island scaling and grounded vegetation",
+    "Unified landmark transforms and relocated windmill clearance",
+    "Direct Unity mesh buffer updates for both saved and visible geometry",
+    "Grounded runway paint without cast shadows"
+  ],
+  "scene_saved": true,
+  "runways": [
+    "I01",
+    "I06",
+    "I09"
+  ],
+  "loot_distribution": "36 main-island supplies and 54 small-island supplies; new-journey randomization retained"
+}

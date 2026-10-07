@@ -1,0 +1,15 @@
+{
+  "version": "v003",
+  "pages": 10,
+  "svg_files": 10,
+  "representative_tree_counts": [
+    72,
+    0,
+    5,
+    48
+  ],
+  "visual_review": "10 rendered pages reviewed",
+  "geometry": "four distinct height and coastline functions",
+  "major_islands": "nine terrain proportion concepts, details pending",
+  "game_integration": false
+}

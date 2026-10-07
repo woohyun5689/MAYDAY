@@ -120,6 +120,7 @@ namespace Mayday.Editor
                     material.SetShaderPassEnabled("ShadowCaster", false);
                 }
                 EditorUtility.SetDirty(material);
+                global::Mayday.Editor.MaydayAllModelSurfaces.ConfigureModeled(material,path);
                 materials.Add(spec.name, material);
             }
             return materials;

@@ -1,0 +1,422 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d42ef831c9057940b9201d21f020827, type: 3}
+  m_Name: ApprovedEnvironment
+  m_EditorClassIdentifier: Assembly-CSharp::Mayday.MaydayEnvironmentCatalog
+  models:
+  - code: I01
+    sourceVersion: v002
+    runway: 1
+    supply: {x: -68, y: 12, z: -80}
+    halfWidth: 162.069
+    halfLength: 273.81934
+  - code: I02
+    sourceVersion: v002
+    runway: 0
+    supply: {x: 76.182884, y: 1.5832685, z: -111.58517}
+    halfWidth: 166.61926
+    halfLength: 189.3154
+  - code: I03
+    sourceVersion: v002
+    runway: 0
+    supply: {x: 71.97338, y: 0.80589074, z: 18.613113}
+    halfWidth: 182
+    halfLength: 123
+  - code: I04
+    sourceVersion: v002
+    runway: 0
+    supply: {x: -8.385089, y: 1.5470201, z: -209.70146}
+    halfWidth: 101.248116
+    halfLength: 228
+  - code: I05
+    sourceVersion: v002
+    runway: 0
+    supply: {x: 128.50171, y: 0.73116475, z: 1.9185134}
+    halfWidth: 170.65804
+    halfLength: 222
+  - code: I06
+    sourceVersion: v002
+    runway: 1
+    supply: {x: -68, y: 12, z: -80}
+    halfWidth: 171.48285
+    halfLength: 228
+  - code: I07
+    sourceVersion: v002
+    runway: 0
+    supply: {x: -17.037226, y: 6.951206, z: 0.2822202}
+    halfWidth: 158.21982
+    halfLength: 197.78566
+  - code: I08
+    sourceVersion: v002
+    runway: 0
+    supply: {x: -71.5657, y: 9.479754, z: -81.36106}
+    halfWidth: 114
+    halfLength: 270.03812
+  - code: I09
+    sourceVersion: v002
+    runway: 1
+    supply: {x: -68, y: 12, z: -80}
+    halfWidth: 181.80466
+    halfLength: 228.09444
+  - code: S01
+    sourceVersion: v004
+    runway: 0
+    supply: {x: 21.14792, y: 8.555093, z: -2.213197}
+    halfWidth: 39.333637
+    halfLength: 24.317478
+  - code: S02
+    sourceVersion: v004
+    runway: 0
+    supply: {x: 11.973811, y: 18.209463, z: -0.25301185}
+    halfWidth: 38.13018
+    halfLength: 21.53295
+  - code: S03
+    sourceVersion: v004
+    runway: 0
+    supply: {x: -18.48144, y: 0.42287812, z: -9.430746}
+    halfWidth: 39.474983
+    halfLength: 15.296763
+  - code: S04
+    sourceVersion: v004
+    runway: 0
+    supply: {x: 22.058142, y: 2.9324486, z: 12.521537}
+    halfWidth: 40.995564
+    halfLength: 32.451927
+  - code: S05
+    sourceVersion: v004
+    runway: 0
+    supply: {x: 9.774278, y: 6.069107, z: -0.9897149}
+    halfWidth: 40.44857
+    halfLength: 35.424545
+  - code: S06
+    sourceVersion: v004
+    runway: 0
+    supply: {x: -28.79848, y: 1.5613488, z: -2.7831738}
+    halfWidth: 40.000473
+    halfLength: 17.156567
+  - code: S07
+    sourceVersion: v004
+    runway: 0
+    supply: {x: -4.0644326, y: 5.9385056, z: -11.108916}
+    halfWidth: 35.95547
+    halfLength: 29.998142
+  - code: S08
+    sourceVersion: v004
+    runway: 0
+    supply: {x: 11.988194, y: 7.2939095, z: 0.0631327}
+    halfWidth: 38.16918
+    halfLength: 27.46721
+  - code: S09
+    sourceVersion: v004
+    runway: 0
+    supply: {x: -23.598001, y: 2.0167296, z: -21.328917}
+    halfWidth: 37.626205
+    halfLength: 31.690147
+  - code: S10
+    sourceVersion: v004
+    runway: 0
+    supply: {x: -26.396698, y: 0.40236315, z: 2.3983212}
+    halfWidth: 39.32867
+    halfLength: 18.659292
+  - code: S11
+    sourceVersion: v004
+    runway: 0
+    supply: {x: -19.56626, y: 3.0346973, z: -6.995098}
+    halfWidth: 38.099106
+    halfLength: 21.270409
+  - code: S12
+    sourceVersion: v004
+    runway: 0
+    supply: {x: 3.2371883, y: 1.2099293, z: -9.424484}
+    halfWidth: 35.131332
+    halfLength: 36.678936
+  - code: S13
+    sourceVersion: v004
+    runway: 0
+    supply: {x: -25.399347, y: 2.7761977, z: -1.109542}
+    halfWidth: 40.331947
+    halfLength: 20.934856
+  - code: S14
+    sourceVersion: v004
+    runway: 0
+    supply: {x: 9.398125, y: 0.88858145, z: -0.28743103}
+    halfWidth: 37.60801
+    halfLength: 29.134214
+  - code: S15
+    sourceVersion: v004
+    runway: 0
+    supply: {x: -15.063443, y: 21.636908, z: 0.23340492}
+    halfWidth: 39.05762
+    halfLength: 16.823748
+  - code: S16
+    sourceVersion: v004
+    runway: 0
+    supply: {x: 9.528588, y: 8.91953, z: -0.27869144}
+    halfWidth: 37.535458
+    halfLength: 32.06753
+  - code: S17
+    sourceVersion: v004
+    runway: 0
+    supply: {x: 8.887825, y: 23.949516, z: -10.166043}
+    halfWidth: 36.369675
+    halfLength: 36.568413
+  - code: S18
+    sourceVersion: v004
+    runway: 0
+    supply: {x: 11.367035, y: 11.466724, z: -17.573715}
+    halfWidth: 36.203037
+    halfLength: 32.13536
+  - code: S19
+    sourceVersion: v004
+    runway: 0
+    supply: {x: -27.697168, y: 2.0047915, z: -14.343712}
+    halfWidth: 36.524536
+    halfLength: 24.87945
+  - code: S20
+    sourceVersion: v004
+    runway: 0
+    supply: {x: -28.228989, y: 1.5317246, z: -9.724945}
+    halfWidth: 37.832275
+    halfLength: 26.910513
+  - code: S21
+    sourceVersion: v004
+    runway: 0
+    supply: {x: -32.636127, y: 0.4014711, z: 5.672661}
+    halfWidth: 38.649033
+    halfLength: 39.141296
+  - code: S23
+    sourceVersion: v004
+    runway: 0
+    supply: {x: 14.997315, y: 1.4429708, z: -7.0802817}
+    halfWidth: 38.85679
+    halfLength: 30.482426
+  - code: S24
+    sourceVersion: v004
+    runway: 0
+    supply: {x: -23.91236, y: 1.6676574, z: -11.4940405}
+    halfWidth: 39.557858
+    halfLength: 28.784218
+  - code: S25
+    sourceVersion: v004
+    runway: 0
+    supply: {x: -1.126381, y: 5.037471, z: 1.1134003}
+    halfWidth: 39.693977
+    halfLength: 23.836224
+  - code: S26
+    sourceVersion: v004
+    runway: 0
+    supply: {x: 17.547684, y: 2.9748373, z: -8.778716}
+    halfWidth: 32.918987
+    halfLength: 30.670103
+  - code: S29
+    sourceVersion: v004
+    runway: 0
+    supply: {x: -6.752814, y: 3.2748823, z: 4.344188}
+    halfWidth: 40.98925
+    halfLength: 13.1494255
+  - code: S30
+    sourceVersion: v004
+    runway: 0
+    supply: {x: -30.431345, y: 9.704235, z: 6.0858707}
+    halfWidth: 41.070404
+    halfLength: 22.562595
+  - code: S32
+    sourceVersion: v004
+    runway: 0
+    supply: {x: -3.8335931, y: 9.554268, z: 2.1940515}
+    halfWidth: 35.675423
+    halfLength: 25.270174
+  - code: S33
+    sourceVersion: v004
+    runway: 0
+    supply: {x: 26.276392, y: 2.9865844, z: 23.228956}
+    halfWidth: 34.434937
+    halfLength: 25.612398
+  - code: S34
+    sourceVersion: v004
+    runway: 0
+    supply: {x: 17.279411, y: 12.074566, z: 1.7537833}
+    halfWidth: 37.46077
+    halfLength: 25.674059
+  - code: S35
+    sourceVersion: v004
+    runway: 0
+    supply: {x: 13.880428, y: 2.2244365, z: -9.293553}
+    halfWidth: 36.94388
+    halfLength: 31.003098
+  - code: S36
+    sourceVersion: v004
+    runway: 0
+    supply: {x: 17.367804, y: 2.3837442, z: -6.1085496}
+    halfWidth: 37.371944
+    halfLength: 32.43133
+  - code: S37
+    sourceVersion: v004
+    runway: 0
+    supply: {x: 16.77176, y: 2.3172994, z: -4.9353976}
+    halfWidth: 38.786137
+    halfLength: 23.19965
+  - code: S38
+    sourceVersion: v004
+    runway: 0
+    supply: {x: 16.362139, y: 2.4295754, z: -5.8066764}
+    halfWidth: 38.51819
+    halfLength: 30.398151
+  - code: S39
+    sourceVersion: v004
+    runway: 0
+    supply: {x: -13.999886, y: 2.38425, z: -9.524544}
+    halfWidth: 34.03119
+    halfLength: 36.48632
+  - code: S40
+    sourceVersion: v004
+    runway: 0
+    supply: {x: 0.97215587, y: 0.9193435, z: -7.8027654}
+    halfWidth: 38.703754
+    halfLength: 23.70599
+  - code: S41
+    sourceVersion: v004
+    runway: 0
+    supply: {x: 22.977747, y: 0.9363432, z: 0.35892066}
+    halfWidth: 39.294533
+    halfLength: 17.386332
+  - code: S42
+    sourceVersion: v004
+    runway: 0
+    supply: {x: 4.450992, y: 0.40123165, z: 20.920961}
+    halfWidth: 40.393616
+    halfLength: 26.344894
+  - code: S43
+    sourceVersion: v004
+    runway: 0
+    supply: {x: -21.33622, y: 0.41514632, z: -14.306302}
+    halfWidth: 38.35565
+    halfLength: 22.103722
+  - code: S44
+    sourceVersion: v004
+    runway: 0
+    supply: {x: -19.666573, y: 0.9709324, z: -7.569653}
+    halfWidth: 37.464104
+    halfLength: 20.411955
+  - code: S45
+    sourceVersion: v004
+    runway: 0
+    supply: {x: -24.931818, y: 2.3316987, z: -14.866054}
+    halfWidth: 38.037964
+    halfLength: 33.532238
+  - code: S46
+    sourceVersion: v004
+    runway: 0
+    supply: {x: -25.307976, y: 2.2070227, z: -16.298874}
+    halfWidth: 34.870945
+    halfLength: 31.974514
+  - code: S48
+    sourceVersion: v004
+    runway: 0
+    supply: {x: -24.164251, y: 2.8769236, z: -13.569122}
+    halfWidth: 37.320934
+    halfLength: 27.580015
+  - code: S49
+    sourceVersion: v004
+    runway: 0
+    supply: {x: -22.945686, y: 2.885451, z: -12.666111}
+    halfWidth: 36.56358
+    halfLength: 30.807604
+  - code: S50
+    sourceVersion: v004
+    runway: 0
+    supply: {x: 0.6147638, y: 5.1188006, z: -0.56377244}
+    halfWidth: 40.853416
+    halfLength: 37.341835
+  - code: S51
+    sourceVersion: v004
+    runway: 0
+    supply: {x: -1.4347047, y: 5.1389766, z: -0.8564078}
+    halfWidth: 39.962738
+    halfLength: 24.090012
+  - code: S52
+    sourceVersion: v004
+    runway: 0
+    supply: {x: 12.531976, y: 11.994091, z: -10.371692}
+    halfWidth: 35.575184
+    halfLength: 31.961487
+  - code: S53
+    sourceVersion: v004
+    runway: 0
+    supply: {x: -21.50274, y: 3.6616611, z: -17.976686}
+    halfWidth: 38.123413
+    halfLength: 33.740757
+  - code: S54
+    sourceVersion: v004
+    runway: 0
+    supply: {x: 29.610794, y: 7.79843, z: 10.308232}
+    halfWidth: 40.9222
+    halfLength: 37.525467
+  prefabs:
+  - {fileID: 5273207665533684689, guid: 0b6a34970a5be0341b74f7c33222e765, type: 3}
+  - {fileID: 2849247070124808497, guid: 7e4103549b66278409686ab33de9b350, type: 3}
+  - {fileID: 5971778372357577288, guid: b0d6ce5730b61514ba927a75cb5a964d, type: 3}
+  - {fileID: 4341869890692180898, guid: 33193d4d79a02b0409c91a2081f9f102, type: 3}
+  - {fileID: 5496636611905870674, guid: 7192f8c91928c4a42a9f1fe9c02bde96, type: 3}
+  - {fileID: 6075265453544971999, guid: 268009413e9ff164388096aa99f6dfca, type: 3}
+  - {fileID: 5136917544811427555, guid: ace2ece0d3e39424a8ba913188f25d21, type: 3}
+  - {fileID: 5349187953994805686, guid: c478e40eee3db974086e4c6fc641b730, type: 3}
+  - {fileID: 573951842571552044, guid: a299debf2412b4c408883e92939a6d0e, type: 3}
+  - {fileID: 3657915424494659157, guid: c202c17f838adb344b9108747ce3d243, type: 3}
+  - {fileID: 8086807640339230084, guid: c53bea443c3ac794f848e38a4a898da5, type: 3}
+  - {fileID: 4716315672172543899, guid: 45ec948bbd33f3448a22e13a07731ed9, type: 3}
+  - {fileID: 4304274573954502523, guid: 85172538649e00e47b41bfd0b2ff7ec7, type: 3}
+  - {fileID: 8866114552902383040, guid: 65815aced7fc225429f8e4a6896a71ea, type: 3}
+  - {fileID: 8926736787093828591, guid: 0ae599a8044ac32428c51ce019e9482d, type: 3}
+  - {fileID: 5147311683907630618, guid: 979e5dfb4d72ce24481727997e8d4681, type: 3}
+  - {fileID: 1762107919671265232, guid: 34bd449887451134c82970d5462951ac, type: 3}
+  - {fileID: 9180052044592595071, guid: 723c0a466df011147a5822aeef9772d5, type: 3}
+  - {fileID: 2908373933633693081, guid: db9a7c61a0d10844da972c1120497f66, type: 3}
+  - {fileID: 8365874240895965321, guid: d7941baf226f6b443bcb170fc4479b6e, type: 3}
+  - {fileID: 4078908182170459979, guid: 35cb8563222b570419445ad8145dd6ef, type: 3}
+  - {fileID: 3552213761274862692, guid: 90829f10f561bd64a83d4247c6e10164, type: 3}
+  - {fileID: 797362638629202148, guid: 3525fe3ef20d1c342b814a142fbcb309, type: 3}
+  - {fileID: 6171690072483707570, guid: d17f54dce05f3874186ae21a28426702, type: 3}
+  - {fileID: 8748315392846811444, guid: 3a384aa9846e56c4d9fae69b96ab5b79, type: 3}
+  - {fileID: 1687536222847948769, guid: 261ef117790869f4e8ae6b3ec1257237, type: 3}
+  - {fileID: 4726375412330727068, guid: e12b14c75f24b4d4e96e9984d61db440, type: 3}
+  - {fileID: 318638699337581900, guid: f1e24fd7d86882b4b8541988f37655be, type: 3}
+  - {fileID: 8443588147920548875, guid: fa36f1c2a101eab4bbfe9f708ca28125, type: 3}
+  - {fileID: 5516815527420595685, guid: eee49738b2af4be40bb29d6453f6fa1e, type: 3}
+  - {fileID: 5044739636350478394, guid: 4e775e32b3166dd479d9e0aca506fc09, type: 3}
+  - {fileID: 1579235560693833264, guid: bc3181faa8b5aad41badb62094fc977c, type: 3}
+  - {fileID: 3609211435479421384, guid: 31fb3753b725d1b4dac51c2758733ec5, type: 3}
+  - {fileID: 598560014127404195, guid: 7e8c553725cbbd64f824ef8e511d68c0, type: 3}
+  - {fileID: 881998820831340387, guid: d1faf5540ef26d841b25b878852f128f, type: 3}
+  - {fileID: 373368629450007212, guid: f4be5e16960dad9458c4183c924da77d, type: 3}
+  - {fileID: 633448055481525458, guid: 0cbb911050297844e93ffdfafdb56b18, type: 3}
+  - {fileID: 7277199720528866323, guid: 8ab026758925d034eaf8005553704b30, type: 3}
+  - {fileID: 9107969627964877994, guid: 77de07b7a4fbc204c92356c23bc582d3, type: 3}
+  - {fileID: 2401825376098522862, guid: a386c0db9f3031f408a72f422b03f23c, type: 3}
+  - {fileID: 8486279890470732255, guid: 9a1eea0e8c74d7249b181e06e95dcbae, type: 3}
+  - {fileID: 4746094667642991263, guid: 7fa1296f82dd1d94fa2a49990d01d1ad, type: 3}
+  - {fileID: 3507884161457793208, guid: bf2db8ab07862084a90e51aba67ec08d, type: 3}
+  - {fileID: 5440198168936377406, guid: 566f63307ac89d34b94bb6ae276b9fd5, type: 3}
+  - {fileID: 8183189476167047115, guid: d5f0b29ef3ae70e439d273114db8f2ea, type: 3}
+  - {fileID: 1571271320500024890, guid: 7fb799e1f992dd8429d1f0f758854da6, type: 3}
+  - {fileID: 7777388491598010127, guid: 507ce20c0e64bb14c84a32bb0f840d48, type: 3}
+  - {fileID: 3053329310555685590, guid: 59290cf3f3632fc4a89566658fb310dd, type: 3}
+  - {fileID: 3338934031726327345, guid: 0b2fb98552e574b41aabfec31ea0d618, type: 3}
+  - {fileID: 1486761383507455629, guid: 330f5c2d3a984a94abc9c8b1a11e26ec, type: 3}
+  - {fileID: 1797314362944333987, guid: 9b675885e6b71e14787cbfd6126d78b3, type: 3}
+  - {fileID: 6898989472106016831, guid: 6b897a7692fcd284db0c9050cd6bd240, type: 3}
+  - {fileID: 427426803842572632, guid: f1cb5d12d9f549e4d88f4e9e6393593e, type: 3}
+  - {fileID: 5982627857709708090, guid: 354179226428f1047ac32a6a7915154b, type: 3}
+  - {fileID: 4971467933153499852, guid: 89f2d6d0549c885458748c8c23178a52, type: 3}
+  - {fileID: 541523281489150979, guid: 01701d1cb9efa534493ac96187d0fa31, type: 3}
+  - {fileID: 4407407455875970117, guid: 3e905b1408974c54ea68293e6e243438, type: 3}
+  - {fileID: 7095368481245450386, guid: 62004cea7bbb51144a896f84f6c9869a, type: 3}

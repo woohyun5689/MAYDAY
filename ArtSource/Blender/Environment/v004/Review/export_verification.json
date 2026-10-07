@@ -1,0 +1,345 @@
+[
+  {
+    "code": "S01",
+    "roundtrip": "pass",
+    "meshes": 121,
+    "dimension_tolerance_m": 0.01,
+    "preview_stage_excluded": true
+  },
+  {
+    "code": "S02",
+    "roundtrip": "pass",
+    "meshes": 1,
+    "dimension_tolerance_m": 0.01,
+    "preview_stage_excluded": true
+  },
+  {
+    "code": "S03",
+    "roundtrip": "pass",
+    "meshes": 12,
+    "dimension_tolerance_m": 0.01,
+    "preview_stage_excluded": true
+  },
+  {
+    "code": "S04",
+    "roundtrip": "pass",
+    "meshes": 77,
+    "dimension_tolerance_m": 0.01,
+    "preview_stage_excluded": true
+  },
+  {
+    "code": "S05",
+    "roundtrip": "pass",
+    "meshes": 103,
+    "dimension_tolerance_m": 0.01,
+    "preview_stage_excluded": true
+  },
+  {
+    "code": "S06",
+    "roundtrip": "pass",
+    "meshes": 90,
+    "dimension_tolerance_m": 0.01,
+    "preview_stage_excluded": true
+  },
+  {
+    "code": "S07",
+    "roundtrip": "pass",
+    "meshes": 112,
+    "dimension_tolerance_m": 0.01,
+    "preview_stage_excluded": true
+  },
+  {
+    "code": "S08",
+    "roundtrip": "pass",
+    "meshes": 96,
+    "dimension_tolerance_m": 0.01,
+    "preview_stage_excluded": true
+  },
+  {
+    "code": "S09",
+    "roundtrip": "pass",
+    "meshes": 83,
+    "dimension_tolerance_m": 0.01,
+    "preview_stage_excluded": true
+  },
+  {
+    "code": "S10",
+    "roundtrip": "pass",
+    "meshes": 12,
+    "dimension_tolerance_m": 0.01,
+    "preview_stage_excluded": true
+  },
+  {
+    "code": "S11",
+    "roundtrip": "pass",
+    "meshes": 22,
+    "dimension_tolerance_m": 0.01,
+    "preview_stage_excluded": true
+  },
+  {
+    "code": "S12",
+    "roundtrip": "pass",
+    "meshes": 23,
+    "dimension_tolerance_m": 0.01,
+    "preview_stage_excluded": true
+  },
+  {
+    "code": "S13",
+    "roundtrip": "pass",
+    "meshes": 16,
+    "dimension_tolerance_m": 0.01,
+    "preview_stage_excluded": true
+  },
+  {
+    "code": "S14",
+    "roundtrip": "pass",
+    "meshes": 14,
+    "dimension_tolerance_m": 0.01,
+    "preview_stage_excluded": true
+  },
+  {
+    "code": "S15",
+    "roundtrip": "pass",
+    "meshes": 1,
+    "dimension_tolerance_m": 0.01,
+    "preview_stage_excluded": true
+  },
+  {
+    "code": "S16",
+    "roundtrip": "pass",
+    "meshes": 7,
+    "dimension_tolerance_m": 0.01,
+    "preview_stage_excluded": true
+  },
+  {
+    "code": "S17",
+    "roundtrip": "pass",
+    "meshes": 1,
+    "dimension_tolerance_m": 0.01,
+    "preview_stage_excluded": true
+  },
+  {
+    "code": "S18",
+    "roundtrip": "pass",
+    "meshes": 4,
+    "dimension_tolerance_m": 0.01,
+    "preview_stage_excluded": true
+  },
+  {
+    "code": "S19",
+    "roundtrip": "pass",
+    "meshes": 10,
+    "dimension_tolerance_m": 0.01,
+    "preview_stage_excluded": true
+  },
+  {
+    "code": "S20",
+    "roundtrip": "pass",
+    "meshes": 57,
+    "dimension_tolerance_m": 0.01,
+    "preview_stage_excluded": true
+  },
+  {
+    "code": "S21",
+    "roundtrip": "pass",
+    "meshes": 59,
+    "dimension_tolerance_m": 0.01,
+    "preview_stage_excluded": true
+  },
+  {
+    "code": "S23",
+    "roundtrip": "pass",
+    "meshes": 48,
+    "dimension_tolerance_m": 0.01,
+    "preview_stage_excluded": true
+  },
+  {
+    "code": "S24",
+    "roundtrip": "pass",
+    "meshes": 73,
+    "dimension_tolerance_m": 0.01,
+    "preview_stage_excluded": true
+  },
+  {
+    "code": "S25",
+    "roundtrip": "pass",
+    "meshes": 89,
+    "dimension_tolerance_m": 0.01,
+    "preview_stage_excluded": true
+  },
+  {
+    "code": "S26",
+    "roundtrip": "pass",
+    "meshes": 80,
+    "dimension_tolerance_m": 0.01,
+    "preview_stage_excluded": true
+  },
+  {
+    "code": "S29",
+    "roundtrip": "pass",
+    "meshes": 69,
+    "dimension_tolerance_m": 0.01,
+    "preview_stage_excluded": true
+  },
+  {
+    "code": "S30",
+    "roundtrip": "pass",
+    "meshes": 1,
+    "dimension_tolerance_m": 0.01,
+    "preview_stage_excluded": true
+  },
+  {
+    "code": "S32",
+    "roundtrip": "pass",
+    "meshes": 1,
+    "dimension_tolerance_m": 0.01,
+    "preview_stage_excluded": true
+  },
+  {
+    "code": "S33",
+    "roundtrip": "pass",
+    "meshes": 1,
+    "dimension_tolerance_m": 0.01,
+    "preview_stage_excluded": true
+  },
+  {
+    "code": "S34",
+    "roundtrip": "pass",
+    "meshes": 1,
+    "dimension_tolerance_m": 0.01,
+    "preview_stage_excluded": true
+  },
+  {
+    "code": "S35",
+    "roundtrip": "pass",
+    "meshes": 97,
+    "dimension_tolerance_m": 0.01,
+    "preview_stage_excluded": true
+  },
+  {
+    "code": "S36",
+    "roundtrip": "pass",
+    "meshes": 111,
+    "dimension_tolerance_m": 0.01,
+    "preview_stage_excluded": true
+  },
+  {
+    "code": "S37",
+    "roundtrip": "pass",
+    "meshes": 100,
+    "dimension_tolerance_m": 0.01,
+    "preview_stage_excluded": true
+  },
+  {
+    "code": "S38",
+    "roundtrip": "pass",
+    "meshes": 112,
+    "dimension_tolerance_m": 0.01,
+    "preview_stage_excluded": true
+  },
+  {
+    "code": "S39",
+    "roundtrip": "pass",
+    "meshes": 91,
+    "dimension_tolerance_m": 0.01,
+    "preview_stage_excluded": true
+  },
+  {
+    "code": "S40",
+    "roundtrip": "pass",
+    "meshes": 1,
+    "dimension_tolerance_m": 0.01,
+    "preview_stage_excluded": true
+  },
+  {
+    "code": "S41",
+    "roundtrip": "pass",
+    "meshes": 3,
+    "dimension_tolerance_m": 0.01,
+    "preview_stage_excluded": true
+  },
+  {
+    "code": "S42",
+    "roundtrip": "pass",
+    "meshes": 1,
+    "dimension_tolerance_m": 0.01,
+    "preview_stage_excluded": true
+  },
+  {
+    "code": "S43",
+    "roundtrip": "pass",
+    "meshes": 1,
+    "dimension_tolerance_m": 0.01,
+    "preview_stage_excluded": true
+  },
+  {
+    "code": "S44",
+    "roundtrip": "pass",
+    "meshes": 4,
+    "dimension_tolerance_m": 0.01,
+    "preview_stage_excluded": true
+  },
+  {
+    "code": "S45",
+    "roundtrip": "pass",
+    "meshes": 69,
+    "dimension_tolerance_m": 0.01,
+    "preview_stage_excluded": true
+  },
+  {
+    "code": "S46",
+    "roundtrip": "pass",
+    "meshes": 75,
+    "dimension_tolerance_m": 0.01,
+    "preview_stage_excluded": true
+  },
+  {
+    "code": "S48",
+    "roundtrip": "pass",
+    "meshes": 73,
+    "dimension_tolerance_m": 0.01,
+    "preview_stage_excluded": true
+  },
+  {
+    "code": "S49",
+    "roundtrip": "pass",
+    "meshes": 85,
+    "dimension_tolerance_m": 0.01,
+    "preview_stage_excluded": true
+  },
+  {
+    "code": "S50",
+    "roundtrip": "pass",
+    "meshes": 13,
+    "dimension_tolerance_m": 0.01,
+    "preview_stage_excluded": true
+  },
+  {
+    "code": "S51",
+    "roundtrip": "pass",
+    "meshes": 45,
+    "dimension_tolerance_m": 0.01,
+    "preview_stage_excluded": true
+  },
+  {
+    "code": "S52",
+    "roundtrip": "pass",
+    "meshes": 49,
+    "dimension_tolerance_m": 0.01,
+    "preview_stage_excluded": true
+  },
+  {
+    "code": "S53",
+    "roundtrip": "pass",
+    "meshes": 30,
+    "dimension_tolerance_m": 0.01,
+    "preview_stage_excluded": true
+  },
+  {
+    "code": "S54",
+    "roundtrip": "pass",
+    "meshes": 19,
+    "dimension_tolerance_m": 0.01,
+    "preview_stage_excluded": true
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "models": 49,
+  "removed": [
+    "S22",
+    "S27",
+    "S28",
+    "S31",
+    "S47"
+  ],
+  "refined": [
+    "S09",
+    "S14",
+    "S20",
+    "S23",
+    "S24",
+    "S33",
+    "S38",
+    "S40",
+    "S44"
+  ],
+  "unchanged_files_preserved": 40,
+  "roundtrip_pass": 49,
+  "closed_terrain_meshes": 49,
+  "game_integration": false
+}

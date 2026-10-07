@@ -298,14 +298,15 @@ namespace Mayday
         float Severity(int system)
         {
             var a=session.State.aircraft;
-            float progress=session.State.repairProgress!=null&&session.State.repairProgress.Length>system
-                ?Mathf.Clamp01(session.State.repairProgress[system]):0;
-            float health=a.health[system];
-            health=Mathf.Lerp(health,MaydayRules.RepairResult(health,a.airborne),progress);
-            float damage=1-health/100;
+            // Repair progress drives the HUD and hammer animation, not geometry.
+            // Interpolating it here rebuilt torn panels, recooked the collider and
+            // reprojected every contact throughout a repair (and again on cancel).
+            // Actual health/fault changes restore the skin when the kit completes;
+            // new damage and fire still update while a repair is in progress.
+            float damage=1-a.health[system]/100;
             float fault=system==0&&a.engineFault?.65f:system==1&&a.leak?.58f:
                 system==2&&a.electricalFault?.60f:0;
-            damage=Mathf.Max(damage,fault*(1-progress));
+            damage=Mathf.Max(damage,fault);
             if(system==0&&a.fire>0)damage=Mathf.Max(damage,.78f);
             return Mathf.InverseLerp(.06f,.92f,damage);
         }

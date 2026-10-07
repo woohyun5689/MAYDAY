@@ -1,0 +1,432 @@
+Reloading external rigs...
+Reloading external metarigs...
+11:04:58 | INFO: Data are loaded, start creating Blender stuff
+11:04:58 | INFO: Blender create Mesh node VEG_B01
+11:04:58 | INFO: Blender create Mesh node VEG_B02
+11:04:58 | INFO: Blender create Mesh node VEG_P01
+11:04:58 | INFO: Blender create Mesh node S01_Terrain
+11:04:58 | INFO: Blender create Mesh node VEG_U01
+11:04:58 | INFO: Blender create Mesh node VEG_U02
+11:04:58 | INFO: Blender create Mesh node VEG_W01
+11:04:58 | INFO: glTF import finished in 0.08s
+11:04:58 | INFO: Data are loaded, start creating Blender stuff
+11:04:58 | INFO: Blender create Mesh node S02_Terrain
+11:04:58 | INFO: glTF import finished in 0.01s
+11:04:58 | INFO: Data are loaded, start creating Blender stuff
+11:04:58 | INFO: Blender create Mesh node Icosphere
+11:04:58 | INFO: Blender create Mesh node Icosphere.001
+11:04:58 | INFO: Blender create Mesh node Icosphere.002
+11:04:58 | INFO: Blender create Mesh node Icosphere.003
+11:04:58 | INFO: Blender create Mesh node Icosphere.004
+11:04:58 | INFO: Blender create Mesh node Icosphere.005
+11:04:58 | INFO: Blender create Mesh node S03_Terrain
+11:04:58 | INFO: Blender create Mesh node VEG_U01
+11:04:58 | INFO: Blender create Mesh node VEG_U02
+11:04:58 | INFO: Blender create Mesh node VEG_W01
+11:04:58 | INFO: glTF import finished in 0.04s
+11:04:59 | INFO: Data are loaded, start creating Blender stuff
+11:04:59 | INFO: Blender create Mesh node Cylinder
+11:04:59 | INFO: Blender create Mesh node Torn_camp_tarp
+11:04:59 | INFO: Blender create Mesh node VEG_B01
+11:04:59 | INFO: Blender create Mesh node VEG_B02
+11:04:59 | INFO: Blender create Mesh node S04_Terrain
+11:04:59 | INFO: Blender create Mesh node VEG_U01
+11:04:59 | INFO: Blender create Mesh node VEG_U02
+11:04:59 | INFO: Blender create Mesh node VEG_W01
+11:04:59 | INFO: glTF import finished in 0.07s
+11:04:59 | INFO: Data are loaded, start creating Blender stuff
+11:04:59 | INFO: Blender create Mesh node VEG_B01
+11:04:59 | INFO: Blender create Mesh node VEG_B02
+11:04:59 | INFO: Blender create Mesh node VEG_P01
+11:04:59 | INFO: Blender create Mesh node S05_Terrain
+11:04:59 | INFO: Blender create Mesh node VEG_U01
+11:04:59 | INFO: Blender create Mesh node VEG_U02
+11:04:59 | INFO: Blender create Mesh node VEG_W01
+11:04:59 | INFO: glTF import finished in 0.07s
+11:04:59 | INFO: Data are loaded, start creating Blender stuff
+11:04:59 | INFO: Blender create Mesh node VEG_B01
+11:04:59 | INFO: Blender create Mesh node VEG_B02
+11:04:59 | INFO: Blender create Mesh node VEG_P01
+11:04:59 | INFO: Blender create Mesh node S06_Terrain
+11:04:59 | INFO: Blender create Mesh node VEG_U01
+11:04:59 | INFO: Blender create Mesh node VEG_U02
+11:04:59 | INFO: Blender create Mesh node VEG_W01
+11:04:59 | INFO: glTF import finished in 0.07s
+11:04:59 | INFO: Data are loaded, start creating Blender stuff
+11:04:59 | INFO: Blender create Mesh node VEG_B01
+11:04:59 | INFO: Blender create Mesh node VEG_B02
+11:04:59 | INFO: Blender create Mesh node VEG_P01
+11:04:59 | INFO: Blender create Mesh node S07_Terrain
+11:04:59 | INFO: Blender create Mesh node VEG_U01
+11:04:59 | INFO: Blender create Mesh node VEG_U02
+11:04:59 | INFO: Blender create Mesh node VEG_W01
+11:04:59 | INFO: glTF import finished in 0.08s
+11:04:59 | INFO: Data are loaded, start creating Blender stuff
+11:04:59 | INFO: Blender create Mesh node VEG_B01
+11:04:59 | INFO: Blender create Mesh node VEG_B02
+11:04:59 | INFO: Blender create Mesh node VEG_P01
+11:04:59 | INFO: Blender create Mesh node S08_Terrain
+11:04:59 | INFO: Blender create Mesh node VEG_U01
+11:04:59 | INFO: Blender create Mesh node VEG_U02
+11:04:59 | INFO: Blender create Mesh node VEG_W01
+11:04:59 | INFO: glTF import finished in 0.08s
+11:04:59 | INFO: Data are loaded, start creating Blender stuff
+11:04:59 | INFO: Blender create Mesh node VEG_B01
+11:04:59 | INFO: Blender create Mesh node VEG_B02
+11:04:59 | INFO: Blender create Mesh node VEG_P01
+11:04:59 | INFO: Blender create Mesh node S09_Terrain
+11:04:59 | INFO: Blender create Mesh node VEG_U01
+11:04:59 | INFO: Blender create Mesh node VEG_U02
+11:04:59 | INFO: Blender create Mesh node VEG_W01
+11:04:59 | INFO: glTF import finished in 0.07s
+11:04:59 | INFO: Data are loaded, start creating Blender stuff
+11:04:59 | INFO: Blender create Mesh node Cylinder.001
+11:04:59 | INFO: Blender create Mesh node Cylinder.002
+11:04:59 | INFO: Blender create Mesh node Icosphere.004
+11:04:59 | INFO: Blender create Mesh node Icosphere.005
+11:04:59 | INFO: Blender create Mesh node Icosphere.006
+11:04:59 | INFO: Blender create Mesh node VEG_P01
+11:04:59 | INFO: Blender create Mesh node S10_Terrain
+11:04:59 | INFO: Blender create Mesh node VEG_U01
+11:04:59 | INFO: Blender create Mesh node VEG_U02
+11:04:59 | INFO: Blender create Mesh node VEG_W01
+11:04:59 | INFO: glTF import finished in 0.05s
+11:05:00 | INFO: Data are loaded, start creating Blender stuff
+11:05:00 | INFO: Blender create Mesh node VEG_B01
+11:05:00 | INFO: Blender create Mesh node Cylinder.003
+11:05:00 | INFO: Blender create Mesh node Cylinder.004
+11:05:00 | INFO: Blender create Mesh node Cylinder.005
+11:05:00 | INFO: Blender create Mesh node Icosphere.007
+11:05:00 | INFO: Blender create Mesh node Icosphere.008
+11:05:00 | INFO: Blender create Mesh node Icosphere.009
+11:05:00 | INFO: Blender create Mesh node Icosphere.010
+11:05:00 | INFO: Blender create Mesh node Icosphere.011
+11:05:00 | INFO: Blender create Mesh node Icosphere.012
+11:05:00 | INFO: Blender create Mesh node Icosphere.013
+11:05:00 | INFO: Blender create Mesh node VEG_P01
+11:05:00 | INFO: Blender create Mesh node S11_Terrain
+11:05:00 | INFO: Blender create Mesh node VEG_U01
+11:05:00 | INFO: Blender create Mesh node VEG_U02
+11:05:00 | INFO: Blender create Mesh node VEG_W01
+11:05:00 | INFO: glTF import finished in 0.06s
+11:05:00 | INFO: Data are loaded, start creating Blender stuff
+11:05:00 | INFO: Blender create Mesh node VEG_B01
+11:05:00 | INFO: Blender create Mesh node Cylinder.006
+11:05:00 | INFO: Blender create Mesh node Cylinder.007
+11:05:00 | INFO: Blender create Mesh node Icosphere.014
+11:05:00 | INFO: Blender create Mesh node Icosphere.015
+11:05:00 | INFO: Blender create Mesh node Icosphere.016
+11:05:00 | INFO: Blender create Mesh node Icosphere.017
+11:05:00 | INFO: Blender create Mesh node Icosphere.018
+11:05:00 | INFO: Blender create Mesh node Icosphere.019
+11:05:00 | INFO: Blender create Mesh node Icosphere.020
+11:05:00 | INFO: Blender create Mesh node Icosphere.021
+11:05:00 | INFO: Blender create Mesh node Icosphere.022
+11:05:00 | INFO: Blender create Mesh node Icosphere.023
+11:05:00 | INFO: Blender create Mesh node Icosphere.024
+11:05:00 | INFO: Blender create Mesh node VEG_P01
+11:05:00 | INFO: Blender create Mesh node S12_Terrain
+11:05:00 | INFO: Blender create Mesh node VEG_U01
+11:05:00 | INFO: Blender create Mesh node VEG_U02
+11:05:00 | INFO: Blender create Mesh node VEG_W01
+11:05:00 | INFO: glTF import finished in 0.06s
+11:05:00 | INFO: Data are loaded, start creating Blender stuff
+11:05:00 | INFO: Blender create Mesh node VEG_B01
+11:05:00 | INFO: Blender create Mesh node Cylinder.008
+11:05:00 | INFO: Blender create Mesh node Icosphere.025
+11:05:00 | INFO: Blender create Mesh node Icosphere.026
+11:05:00 | INFO: Blender create Mesh node Icosphere.027
+11:05:00 | INFO: Blender create Mesh node Icosphere.028
+11:05:00 | INFO: Blender create Mesh node Icosphere.029
+11:05:00 | INFO: Blender create Mesh node Icosphere.030
+11:05:00 | INFO: Blender create Mesh node VEG_P01
+11:05:00 | INFO: Blender create Mesh node S13_Terrain
+11:05:00 | INFO: Blender create Mesh node VEG_U01
+11:05:00 | INFO: Blender create Mesh node VEG_U02
+11:05:00 | INFO: Blender create Mesh node VEG_W01
+11:05:00 | INFO: glTF import finished in 0.06s
+11:05:00 | INFO: Data are loaded, start creating Blender stuff
+11:05:00 | INFO: Blender create Mesh node Cylinder.009
+11:05:00 | INFO: Blender create Mesh node Icosphere.031
+11:05:00 | INFO: Blender create Mesh node VEG_P01
+11:05:00 | INFO: Blender create Mesh node S14_Terrain
+11:05:00 | INFO: Blender create Mesh node VEG_U01
+11:05:00 | INFO: Blender create Mesh node VEG_U02
+11:05:00 | INFO: Blender create Mesh node VEG_W01
+11:05:00 | INFO: glTF import finished in 0.04s
+11:05:00 | INFO: Data are loaded, start creating Blender stuff
+11:05:00 | INFO: Blender create Mesh node S15_Terrain
+11:05:00 | INFO: glTF import finished in 0.01s
+11:05:00 | INFO: Data are loaded, start creating Blender stuff
+11:05:00 | INFO: Blender create Mesh node VEG_B01
+11:05:00 | INFO: Blender create Mesh node VEG_B02
+11:05:00 | INFO: Blender create Mesh node S16_Terrain
+11:05:00 | INFO: Blender create Mesh node VEG_U01
+11:05:00 | INFO: Blender create Mesh node VEG_U02
+11:05:00 | INFO: glTF import finished in 0.05s
+11:05:00 | INFO: Data are loaded, start creating Blender stuff
+11:05:00 | INFO: Blender create Mesh node S17_Terrain
+11:05:00 | INFO: glTF import finished in 0.01s
+11:05:00 | INFO: Data are loaded, start creating Blender stuff
+11:05:00 | INFO: Blender create Mesh node VEG_B01
+11:05:00 | INFO: Blender create Mesh node VEG_P01
+11:05:00 | INFO: Blender create Mesh node S18_Terrain
+11:05:00 | INFO: Blender create Mesh node VEG_U02
+11:05:00 | INFO: glTF import finished in 0.03s
+11:05:00 | INFO: Data are loaded, start creating Blender stuff
+11:05:00 | INFO: Blender create Mesh node VEG_B01
+11:05:00 | INFO: Blender create Mesh node VEG_B02
+11:05:00 | INFO: Blender create Mesh node S19_Terrain
+11:05:00 | INFO: Blender create Mesh node VEG_U01
+11:05:00 | INFO: Blender create Mesh node VEG_U02
+11:05:00 | INFO: glTF import finished in 0.05s
+11:05:01 | INFO: Data are loaded, start creating Blender stuff
+11:05:01 | INFO: Blender create Mesh node VEG_B01
+11:05:01 | INFO: Blender create Mesh node VEG_P01
+11:05:01 | INFO: Blender create Mesh node S20_Terrain
+11:05:01 | INFO: Blender create Mesh node VEG_U01
+11:05:01 | INFO: Blender create Mesh node VEG_U02
+11:05:01 | INFO: Blender create Mesh node VEG_W01
+11:05:01 | INFO: glTF import finished in 0.06s
+11:05:01 | INFO: Data are loaded, start creating Blender stuff
+11:05:01 | INFO: Blender create Mesh node VEG_B01
+11:05:01 | INFO: Blender create Mesh node VEG_P01
+11:05:01 | INFO: Blender create Mesh node S21_Terrain
+11:05:01 | INFO: Blender create Mesh node VEG_U01
+11:05:01 | INFO: Blender create Mesh node VEG_U02
+11:05:01 | INFO: Blender create Mesh node VEG_W01
+11:05:01 | INFO: glTF import finished in 0.06s
+11:05:01 | INFO: Data are loaded, start creating Blender stuff
+11:05:01 | INFO: Blender create Mesh node S22_Terrain
+11:05:01 | INFO: Blender create Mesh node VEG_U01
+11:05:01 | INFO: Blender create Mesh node VEG_U02
+11:05:01 | INFO: Blender create Mesh node VEG_W01
+11:05:01 | INFO: glTF import finished in 0.04s
+11:05:01 | INFO: Data are loaded, start creating Blender stuff
+11:05:01 | INFO: Blender create Mesh node VEG_B01
+11:05:01 | INFO: Blender create Mesh node VEG_P01
+11:05:01 | INFO: Blender create Mesh node S23_Terrain
+11:05:01 | INFO: Blender create Mesh node VEG_U01
+11:05:01 | INFO: Blender create Mesh node VEG_U02
+11:05:01 | INFO: Blender create Mesh node VEG_W01
+11:05:01 | INFO: glTF import finished in 0.05s
+11:05:01 | INFO: Data are loaded, start creating Blender stuff
+11:05:01 | INFO: Blender create Mesh node VEG_B01
+11:05:01 | INFO: Blender create Mesh node VEG_B02
+11:05:01 | INFO: Blender create Mesh node VEG_P01
+11:05:01 | INFO: Blender create Mesh node S24_Terrain
+11:05:01 | INFO: Blender create Mesh node VEG_U01
+11:05:01 | INFO: Blender create Mesh node VEG_U02
+11:05:01 | INFO: Blender create Mesh node VEG_W01
+11:05:01 | INFO: glTF import finished in 0.07s
+11:05:01 | INFO: Data are loaded, start creating Blender stuff
+11:05:01 | INFO: Blender create Mesh node VEG_B01
+11:05:01 | INFO: Blender create Mesh node VEG_B02
+11:05:01 | INFO: Blender create Mesh node S25_Terrain
+11:05:01 | INFO: Blender create Mesh node VEG_U01
+11:05:01 | INFO: Blender create Mesh node VEG_U02
+11:05:01 | INFO: Blender create Mesh node VEG_W01
+11:05:01 | INFO: glTF import finished in 0.07s
+11:05:01 | INFO: Data are loaded, start creating Blender stuff
+11:05:01 | INFO: Blender create Mesh node VEG_B01
+11:05:01 | INFO: Blender create Mesh node VEG_P01
+11:05:01 | INFO: Blender create Mesh node S26_Terrain
+11:05:01 | INFO: Blender create Mesh node VEG_U01
+11:05:01 | INFO: Blender create Mesh node VEG_U02
+11:05:01 | INFO: Blender create Mesh node VEG_W01
+11:05:01 | INFO: glTF import finished in 0.06s
+11:05:01 | INFO: Data are loaded, start creating Blender stuff
+11:05:01 | INFO: Blender create Mesh node VEG_B01
+11:05:02 | INFO: Blender create Mesh node VEG_B02
+11:05:02 | INFO: Blender create Mesh node VEG_P01
+11:05:02 | INFO: Blender create Mesh node S27_Terrain
+11:05:02 | INFO: Blender create Mesh node VEG_U01
+11:05:02 | INFO: Blender create Mesh node VEG_U02
+11:05:02 | INFO: Blender create Mesh node VEG_W01
+11:05:02 | INFO: glTF import finished in 0.07s
+11:05:02 | INFO: Data are loaded, start creating Blender stuff
+11:05:02 | INFO: Blender create Mesh node VEG_B01
+11:05:02 | INFO: Blender create Mesh node VEG_P01
+11:05:02 | INFO: Blender create Mesh node S28_Terrain
+11:05:02 | INFO: Blender create Mesh node VEG_U01
+11:05:02 | INFO: Blender create Mesh node VEG_U02
+11:05:02 | INFO: Blender create Mesh node VEG_W01
+11:05:02 | INFO: glTF import finished in 0.06s
+11:05:02 | INFO: Data are loaded, start creating Blender stuff
+11:05:02 | INFO: Blender create Mesh node VEG_B01
+11:05:02 | INFO: Blender create Mesh node VEG_B02
+11:05:02 | INFO: Blender create Mesh node VEG_P01
+11:05:02 | INFO: Blender create Mesh node S29_Terrain
+11:05:02 | INFO: Blender create Mesh node VEG_U01
+11:05:02 | INFO: Blender create Mesh node VEG_U02
+11:05:02 | INFO: Blender create Mesh node VEG_W01
+11:05:02 | INFO: glTF import finished in 0.07s
+11:05:02 | INFO: Data are loaded, start creating Blender stuff
+11:05:02 | INFO: Blender create Mesh node S30_Terrain
+11:05:02 | INFO: glTF import finished in 0.01s
+11:05:02 | INFO: Data are loaded, start creating Blender stuff
+11:05:02 | INFO: Blender create Mesh node S31_Terrain
+11:05:02 | INFO: glTF import finished in 0.01s
+11:05:02 | INFO: Data are loaded, start creating Blender stuff
+11:05:02 | INFO: Blender create Mesh node S32_Terrain
+11:05:02 | INFO: glTF import finished in 0.01s
+11:05:02 | INFO: Data are loaded, start creating Blender stuff
+11:05:02 | INFO: Blender create Mesh node S33_Terrain
+11:05:02 | INFO: glTF import finished in 0.01s
+11:05:02 | INFO: Data are loaded, start creating Blender stuff
+11:05:02 | INFO: Blender create Mesh node S34_Terrain
+11:05:02 | INFO: glTF import finished in 0.01s
+11:05:02 | INFO: Data are loaded, start creating Blender stuff
+11:05:02 | INFO: Blender create Mesh node VEG_B01
+11:05:02 | INFO: Blender create Mesh node VEG_B02
+11:05:02 | INFO: Blender create Mesh node VEG_P01
+11:05:02 | INFO: Blender create Mesh node S35_Terrain
+11:05:02 | INFO: Blender create Mesh node VEG_U01
+11:05:02 | INFO: Blender create Mesh node VEG_U02
+11:05:02 | INFO: Blender create Mesh node VEG_W01
+11:05:02 | INFO: glTF import finished in 0.08s
+11:05:02 | INFO: Data are loaded, start creating Blender stuff
+11:05:02 | INFO: Blender create Mesh node VEG_B01
+11:05:02 | INFO: Blender create Mesh node VEG_P01
+11:05:02 | INFO: Blender create Mesh node S36_Terrain
+11:05:02 | INFO: Blender create Mesh node VEG_U01
+11:05:02 | INFO: Blender create Mesh node VEG_U02
+11:05:02 | INFO: Blender create Mesh node VEG_W01
+11:05:02 | INFO: glTF import finished in 0.06s
+11:05:03 | INFO: Data are loaded, start creating Blender stuff
+11:05:03 | INFO: Blender create Mesh node VEG_B01
+11:05:03 | INFO: Blender create Mesh node VEG_B02
+11:05:03 | INFO: Blender create Mesh node VEG_P01
+11:05:03 | INFO: Blender create Mesh node S37_Terrain
+11:05:03 | INFO: Blender create Mesh node VEG_U01
+11:05:03 | INFO: Blender create Mesh node VEG_U02
+11:05:03 | INFO: Blender create Mesh node VEG_W01
+11:05:03 | INFO: glTF import finished in 0.10s
+11:05:03 | INFO: Data are loaded, start creating Blender stuff
+11:05:03 | INFO: Blender create Mesh node VEG_B01
+11:05:03 | INFO: Blender create Mesh node VEG_B02
+11:05:03 | INFO: Blender create Mesh node VEG_P01
+11:05:03 | INFO: Blender create Mesh node S38_Terrain
+11:05:03 | INFO: Blender create Mesh node VEG_U01
+11:05:03 | INFO: Blender create Mesh node VEG_U02
+11:05:03 | INFO: Blender create Mesh node VEG_W01
+11:05:03 | INFO: glTF import finished in 0.08s
+11:05:03 | INFO: Data are loaded, start creating Blender stuff
+11:05:03 | INFO: Blender create Mesh node VEG_B01
+11:05:03 | INFO: Blender create Mesh node VEG_B02
+11:05:03 | INFO: Blender create Mesh node VEG_P01
+11:05:03 | INFO: Blender create Mesh node S39_Terrain
+11:05:03 | INFO: Blender create Mesh node VEG_U01
+11:05:03 | INFO: Blender create Mesh node VEG_U02
+11:05:03 | INFO: Blender create Mesh node VEG_W01
+11:05:03 | INFO: glTF import finished in 0.08s
+11:05:03 | INFO: Data are loaded, start creating Blender stuff
+11:05:03 | INFO: Blender create Mesh node S40_Terrain
+11:05:03 | INFO: glTF import finished in 0.01s
+11:05:03 | INFO: Data are loaded, start creating Blender stuff
+11:05:03 | INFO: Blender create Mesh node VEG_P01
+11:05:03 | INFO: Blender create Mesh node S41_Terrain
+11:05:03 | INFO: Blender create Mesh node VEG_U02
+11:05:03 | INFO: glTF import finished in 0.02s
+11:05:03 | INFO: Data are loaded, start creating Blender stuff
+11:05:03 | INFO: Blender create Mesh node S42_Terrain
+11:05:03 | INFO: glTF import finished in 0.01s
+11:05:03 | INFO: Data are loaded, start creating Blender stuff
+11:05:03 | INFO: Blender create Mesh node S43_Terrain
+11:05:03 | INFO: glTF import finished in 0.01s
+11:05:03 | INFO: Data are loaded, start creating Blender stuff
+11:05:03 | INFO: Blender create Mesh node S44_Terrain
+11:05:03 | INFO: Blender create Mesh node VEG_W01
+11:05:03 | INFO: glTF import finished in 0.02s
+11:05:03 | INFO: Data are loaded, start creating Blender stuff
+11:05:03 | INFO: Blender create Mesh node VEG_B01
+11:05:03 | INFO: Blender create Mesh node VEG_B02
+11:05:03 | INFO: Blender create Mesh node VEG_P01
+11:05:03 | INFO: Blender create Mesh node S45_Terrain
+11:05:03 | INFO: Blender create Mesh node VEG_U01
+11:05:03 | INFO: Blender create Mesh node VEG_U02
+11:05:03 | INFO: Blender create Mesh node VEG_W01
+11:05:03 | INFO: glTF import finished in 0.07s
+11:05:04 | INFO: Data are loaded, start creating Blender stuff
+11:05:04 | INFO: Blender create Mesh node VEG_B01
+11:05:04 | INFO: Blender create Mesh node VEG_B02
+11:05:04 | INFO: Blender create Mesh node VEG_P01
+11:05:04 | INFO: Blender create Mesh node S46_Terrain
+11:05:04 | INFO: Blender create Mesh node VEG_U01
+11:05:04 | INFO: Blender create Mesh node VEG_U02
+11:05:04 | INFO: Blender create Mesh node VEG_W01
+11:05:04 | INFO: glTF import finished in 0.07s
+11:05:04 | INFO: Data are loaded, start creating Blender stuff
+11:05:04 | INFO: Blender create Mesh node VEG_B01
+11:05:04 | INFO: Blender create Mesh node VEG_B02
+11:05:04 | INFO: Blender create Mesh node VEG_P01
+11:05:04 | INFO: Blender create Mesh node S47_Terrain
+11:05:04 | INFO: Blender create Mesh node VEG_U01
+11:05:04 | INFO: Blender create Mesh node VEG_U02
+11:05:04 | INFO: Blender create Mesh node VEG_W01
+11:05:04 | INFO: glTF import finished in 0.07s
+11:05:04 | INFO: Data are loaded, start creating Blender stuff
+11:05:04 | INFO: Blender create Mesh node VEG_B01
+11:05:04 | INFO: Blender create Mesh node VEG_B02
+11:05:04 | INFO: Blender create Mesh node VEG_P01
+11:05:04 | INFO: Blender create Mesh node S48_Terrain
+11:05:04 | INFO: Blender create Mesh node VEG_U01
+11:05:04 | INFO: Blender create Mesh node VEG_U02
+11:05:04 | INFO: Blender create Mesh node VEG_W01
+11:05:04 | INFO: glTF import finished in 0.07s
+11:05:04 | INFO: Data are loaded, start creating Blender stuff
+11:05:04 | INFO: Blender create Mesh node VEG_B01
+11:05:04 | INFO: Blender create Mesh node VEG_B02
+11:05:04 | INFO: Blender create Mesh node VEG_P01
+11:05:04 | INFO: Blender create Mesh node S49_Terrain
+11:05:04 | INFO: Blender create Mesh node VEG_U01
+11:05:04 | INFO: Blender create Mesh node VEG_U02
+11:05:04 | INFO: Blender create Mesh node VEG_W01
+11:05:04 | INFO: glTF import finished in 0.07s
+11:05:04 | INFO: Data are loaded, start creating Blender stuff
+11:05:04 | INFO: Blender create Mesh node VEG_B01
+11:05:04 | INFO: Blender create Mesh node VEG_B02
+11:05:04 | INFO: Blender create Mesh node S50_Terrain
+11:05:04 | INFO: Blender create Mesh node VEG_U01
+11:05:04 | INFO: Blender create Mesh node VEG_U02
+11:05:04 | INFO: Blender create Mesh node VEG_W01
+11:05:04 | INFO: glTF import finished in 0.07s
+11:05:04 | INFO: Data are loaded, start creating Blender stuff
+11:05:04 | INFO: Blender create Mesh node VEG_B01
+11:05:04 | INFO: Blender create Mesh node VEG_B02
+11:05:04 | INFO: Blender create Mesh node S51_Terrain
+11:05:04 | INFO: Blender create Mesh node VEG_U01
+11:05:04 | INFO: Blender create Mesh node VEG_U02
+11:05:04 | INFO: Blender create Mesh node VEG_W01
+11:05:04 | INFO: glTF import finished in 0.06s
+11:05:04 | INFO: Data are loaded, start creating Blender stuff
+11:05:04 | INFO: Blender create Mesh node VEG_B01
+11:05:04 | INFO: Blender create Mesh node VEG_B02
+11:05:04 | INFO: Blender create Mesh node S52_Terrain
+11:05:04 | INFO: Blender create Mesh node VEG_U01
+11:05:04 | INFO: Blender create Mesh node VEG_U02
+11:05:04 | INFO: Blender create Mesh node VEG_W01
+11:05:04 | INFO: glTF import finished in 0.07s
+11:05:05 | INFO: Data are loaded, start creating Blender stuff
+11:05:05 | INFO: Blender create Mesh node VEG_B01
+11:05:05 | INFO: Blender create Mesh node VEG_B02
+11:05:05 | INFO: Blender create Mesh node VEG_P01
+11:05:05 | INFO: Blender create Mesh node S53_Terrain
+11:05:05 | INFO: Blender create Mesh node VEG_U01
+11:05:05 | INFO: Blender create Mesh node VEG_U02
+11:05:05 | INFO: Blender create Mesh node VEG_W01
+11:05:05 | INFO: glTF import finished in 0.07s
+11:05:05 | INFO: Data are loaded, start creating Blender stuff
+11:05:05 | INFO: Blender create Mesh node VEG_B01
+11:05:05 | INFO: Blender create Mesh node VEG_B02
+11:05:05 | INFO: Blender create Mesh node S54_Terrain
+11:05:05 | INFO: Blender create Mesh node VEG_U01
+11:05:05 | INFO: Blender create Mesh node VEG_U02
+11:05:05 | INFO: Blender create Mesh node VEG_W01
+11:05:05 | INFO: glTF import finished in 0.06s
+ROUNDTRIP_PASS 54
+Info: Saved as "MAYDAY_SmallIslands_54_v003.blend"
+LIBRARY_COMPLETE 11 scenes
+Blender 5.1.2 (hash ec6e62d40fa9 built 2026-05-19 01:37:34)
+
+Blender quit

@@ -1,0 +1,1629 @@
+{
+  "scope": "58 environment models, static mesh inspection only; no game tests or Play Mode",
+  "models": [
+    {
+      "code": "I01",
+      "groups": [
+        {
+          "name": "Terrain",
+          "triangles": 94840,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "duplicate_triangles": 0,
+          "signed_volume": 1572747.318
+        },
+        {
+          "name": "Vegetation",
+          "triangles": 67064,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        },
+        {
+          "name": "Relics",
+          "triangles": 0,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        }
+      ],
+      "trunks": 143
+    },
+    {
+      "code": "I02",
+      "groups": [
+        {
+          "name": "Terrain",
+          "triangles": 16272,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "duplicate_triangles": 0,
+          "signed_volume": 876462.492
+        },
+        {
+          "name": "Vegetation",
+          "triangles": 81419,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        },
+        {
+          "name": "Relics",
+          "triangles": 212,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        }
+      ],
+      "trunks": 177
+    },
+    {
+      "code": "I03",
+      "groups": [
+        {
+          "name": "Terrain",
+          "triangles": 9972,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "duplicate_triangles": 0,
+          "signed_volume": 259028.844
+        },
+        {
+          "name": "Vegetation",
+          "triangles": 23004,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        },
+        {
+          "name": "Relics",
+          "triangles": 960,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        }
+      ],
+      "trunks": 50
+    },
+    {
+      "code": "I04",
+      "groups": [
+        {
+          "name": "Terrain",
+          "triangles": 11448,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "duplicate_triangles": 0,
+          "signed_volume": 1590227.917
+        },
+        {
+          "name": "Vegetation",
+          "triangles": 16297,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        },
+        {
+          "name": "Relics",
+          "triangles": 412,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        }
+      ],
+      "trunks": 34
+    },
+    {
+      "code": "I05",
+      "groups": [
+        {
+          "name": "Terrain",
+          "triangles": 14760,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "duplicate_triangles": 0,
+          "signed_volume": 364105.84
+        },
+        {
+          "name": "Vegetation",
+          "triangles": 41140,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        },
+        {
+          "name": "Relics",
+          "triangles": 532,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        }
+      ],
+      "trunks": 96
+    },
+    {
+      "code": "I06",
+      "groups": [
+        {
+          "name": "Terrain",
+          "triangles": 98760,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "duplicate_triangles": 0,
+          "signed_volume": 1571820.842
+        },
+        {
+          "name": "Vegetation",
+          "triangles": 72096,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        },
+        {
+          "name": "Relics",
+          "triangles": 224,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        }
+      ],
+      "trunks": 147
+    },
+    {
+      "code": "I07",
+      "groups": [
+        {
+          "name": "Terrain",
+          "triangles": 23292,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "duplicate_triangles": 0,
+          "signed_volume": 2298229.15
+        },
+        {
+          "name": "Vegetation",
+          "triangles": 2084,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        },
+        {
+          "name": "Relics",
+          "triangles": 404,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        }
+      ],
+      "trunks": 4
+    },
+    {
+      "code": "I08",
+      "groups": [
+        {
+          "name": "Terrain",
+          "triangles": 20376,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "duplicate_triangles": 0,
+          "signed_volume": 1940009.066
+        },
+        {
+          "name": "Vegetation",
+          "triangles": 55757,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        },
+        {
+          "name": "Relics",
+          "triangles": 180,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        }
+      ],
+      "trunks": 116
+    },
+    {
+      "code": "I09",
+      "groups": [
+        {
+          "name": "Terrain",
+          "triangles": 119064,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "duplicate_triangles": 0,
+          "signed_volume": 1535051.582
+        },
+        {
+          "name": "Vegetation",
+          "triangles": 97179,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        },
+        {
+          "name": "Relics",
+          "triangles": 2170,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        }
+      ],
+      "trunks": 215
+    },
+    {
+      "code": "S01",
+      "groups": [
+        {
+          "name": "Terrain",
+          "triangles": 1196,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "duplicate_triangles": 0,
+          "signed_volume": 21677.201
+        },
+        {
+          "name": "Vegetation",
+          "triangles": 22941,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        },
+        {
+          "name": "Relics",
+          "triangles": 0,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        }
+      ],
+      "trunks": 52
+    },
+    {
+      "code": "S02",
+      "groups": [
+        {
+          "name": "Terrain",
+          "triangles": 592,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "duplicate_triangles": 0,
+          "signed_volume": 17346.156
+        },
+        {
+          "name": "Vegetation",
+          "triangles": 0,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        },
+        {
+          "name": "Relics",
+          "triangles": 0,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        }
+      ],
+      "trunks": 0
+    },
+    {
+      "code": "S03",
+      "groups": [
+        {
+          "name": "Terrain",
+          "triangles": 636,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "duplicate_triangles": 0,
+          "signed_volume": 2201.232
+        },
+        {
+          "name": "Vegetation",
+          "triangles": 0,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        },
+        {
+          "name": "Relics",
+          "triangles": 120,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        }
+      ],
+      "trunks": 0
+    },
+    {
+      "code": "S04",
+      "groups": [
+        {
+          "name": "Terrain",
+          "triangles": 1060,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "duplicate_triangles": 0,
+          "signed_volume": 19122.119
+        },
+        {
+          "name": "Vegetation",
+          "triangles": 16641,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        },
+        {
+          "name": "Relics",
+          "triangles": 30,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        }
+      ],
+      "trunks": 37
+    },
+    {
+      "code": "S05",
+      "groups": [
+        {
+          "name": "Terrain",
+          "triangles": 1800,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "duplicate_triangles": 0,
+          "signed_volume": 23923.684
+        },
+        {
+          "name": "Vegetation",
+          "triangles": 24014,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        },
+        {
+          "name": "Relics",
+          "triangles": 0,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        }
+      ],
+      "trunks": 50
+    },
+    {
+      "code": "S06",
+      "groups": [
+        {
+          "name": "Terrain",
+          "triangles": 1400,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "duplicate_triangles": 0,
+          "signed_volume": 10715.388
+        },
+        {
+          "name": "Vegetation",
+          "triangles": 20799,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        },
+        {
+          "name": "Relics",
+          "triangles": 0,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        }
+      ],
+      "trunks": 41
+    },
+    {
+      "code": "S07",
+      "groups": [
+        {
+          "name": "Terrain",
+          "triangles": 1964,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "duplicate_triangles": 0,
+          "signed_volume": 21879.087
+        },
+        {
+          "name": "Vegetation",
+          "triangles": 27778,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        },
+        {
+          "name": "Relics",
+          "triangles": 0,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        }
+      ],
+      "trunks": 58
+    },
+    {
+      "code": "S08",
+      "groups": [
+        {
+          "name": "Terrain",
+          "triangles": 1680,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "duplicate_triangles": 0,
+          "signed_volume": 25413.451
+        },
+        {
+          "name": "Vegetation",
+          "triangles": 19844,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        },
+        {
+          "name": "Relics",
+          "triangles": 0,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        }
+      ],
+      "trunks": 44
+    },
+    {
+      "code": "S09",
+      "groups": [
+        {
+          "name": "Terrain",
+          "triangles": 1840,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "duplicate_triangles": 0,
+          "signed_volume": 20632.648
+        },
+        {
+          "name": "Vegetation",
+          "triangles": 21781,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        },
+        {
+          "name": "Relics",
+          "triangles": 0,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        }
+      ],
+      "trunks": 49
+    },
+    {
+      "code": "S10",
+      "groups": [
+        {
+          "name": "Terrain",
+          "triangles": 736,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "duplicate_triangles": 0,
+          "signed_volume": 2966.741
+        },
+        {
+          "name": "Vegetation",
+          "triangles": 276,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        },
+        {
+          "name": "Relics",
+          "triangles": 116,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        }
+      ],
+      "trunks": 1
+    },
+    {
+      "code": "S11",
+      "groups": [
+        {
+          "name": "Terrain",
+          "triangles": 1056,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "duplicate_triangles": 0,
+          "signed_volume": 6834.868
+        },
+        {
+          "name": "Vegetation",
+          "triangles": 0,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        },
+        {
+          "name": "Relics",
+          "triangles": 224,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        }
+      ],
+      "trunks": 0
+    },
+    {
+      "code": "S12",
+      "groups": [
+        {
+          "name": "Terrain",
+          "triangles": 948,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "duplicate_triangles": 0,
+          "signed_volume": 8862.463
+        },
+        {
+          "name": "Vegetation",
+          "triangles": 2571,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        },
+        {
+          "name": "Relics",
+          "triangles": 276,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        }
+      ],
+      "trunks": 6
+    },
+    {
+      "code": "S13",
+      "groups": [
+        {
+          "name": "Terrain",
+          "triangles": 780,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "duplicate_triangles": 0,
+          "signed_volume": 4269.122
+        },
+        {
+          "name": "Vegetation",
+          "triangles": 0,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        },
+        {
+          "name": "Relics",
+          "triangles": 148,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        }
+      ],
+      "trunks": 0
+    },
+    {
+      "code": "S14",
+      "groups": [
+        {
+          "name": "Terrain",
+          "triangles": 1412,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "duplicate_triangles": 0,
+          "signed_volume": 7647.121
+        },
+        {
+          "name": "Vegetation",
+          "triangles": 1508,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        },
+        {
+          "name": "Relics",
+          "triangles": 176,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        }
+      ],
+      "trunks": 3
+    },
+    {
+      "code": "S15",
+      "groups": [
+        {
+          "name": "Terrain",
+          "triangles": 916,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "duplicate_triangles": 0,
+          "signed_volume": 22600.408
+        },
+        {
+          "name": "Vegetation",
+          "triangles": 0,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        },
+        {
+          "name": "Relics",
+          "triangles": 0,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        }
+      ],
+      "trunks": 0
+    },
+    {
+      "code": "S16",
+      "groups": [
+        {
+          "name": "Terrain",
+          "triangles": 1588,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "duplicate_triangles": 0,
+          "signed_volume": 47836.265
+        },
+        {
+          "name": "Vegetation",
+          "triangles": 389,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        },
+        {
+          "name": "Relics",
+          "triangles": 0,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        }
+      ],
+      "trunks": 0
+    },
+    {
+      "code": "S17",
+      "groups": [
+        {
+          "name": "Terrain",
+          "triangles": 1892,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "duplicate_triangles": 0,
+          "signed_volume": 81473.986
+        },
+        {
+          "name": "Vegetation",
+          "triangles": 0,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        },
+        {
+          "name": "Relics",
+          "triangles": 0,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        }
+      ],
+      "trunks": 0
+    },
+    {
+      "code": "S18",
+      "groups": [
+        {
+          "name": "Terrain",
+          "triangles": 1416,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "duplicate_triangles": 0,
+          "signed_volume": 41418.732
+        },
+        {
+          "name": "Vegetation",
+          "triangles": 998,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        },
+        {
+          "name": "Relics",
+          "triangles": 0,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        }
+      ],
+      "trunks": 2
+    },
+    {
+      "code": "S19",
+      "groups": [
+        {
+          "name": "Terrain",
+          "triangles": 1684,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "duplicate_triangles": 0,
+          "signed_volume": 27479.476
+        },
+        {
+          "name": "Vegetation",
+          "triangles": 2473,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        },
+        {
+          "name": "Relics",
+          "triangles": 0,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        }
+      ],
+      "trunks": 5
+    },
+    {
+      "code": "S20",
+      "groups": [
+        {
+          "name": "Terrain",
+          "triangles": 1044,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "duplicate_triangles": 0,
+          "signed_volume": 5954.353
+        },
+        {
+          "name": "Vegetation",
+          "triangles": 11877,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        },
+        {
+          "name": "Relics",
+          "triangles": 0,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        }
+      ],
+      "trunks": 28
+    },
+    {
+      "code": "S21",
+      "groups": [
+        {
+          "name": "Terrain",
+          "triangles": 1284,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "duplicate_triangles": 0,
+          "signed_volume": 11107.725
+        },
+        {
+          "name": "Vegetation",
+          "triangles": 12509,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        },
+        {
+          "name": "Relics",
+          "triangles": 0,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        }
+      ],
+      "trunks": 33
+    },
+    {
+      "code": "S23",
+      "groups": [
+        {
+          "name": "Terrain",
+          "triangles": 1084,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "duplicate_triangles": 0,
+          "signed_volume": 6754.523
+        },
+        {
+          "name": "Vegetation",
+          "triangles": 10222,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        },
+        {
+          "name": "Relics",
+          "triangles": 0,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        }
+      ],
+      "trunks": 26
+    },
+    {
+      "code": "S24",
+      "groups": [
+        {
+          "name": "Terrain",
+          "triangles": 1536,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "duplicate_triangles": 0,
+          "signed_volume": 7752.395
+        },
+        {
+          "name": "Vegetation",
+          "triangles": 14106,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        },
+        {
+          "name": "Relics",
+          "triangles": 0,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        }
+      ],
+      "trunks": 33
+    },
+    {
+      "code": "S25",
+      "groups": [
+        {
+          "name": "Terrain",
+          "triangles": 1036,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "duplicate_triangles": 0,
+          "signed_volume": 10397.672
+        },
+        {
+          "name": "Vegetation",
+          "triangles": 17919,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        },
+        {
+          "name": "Relics",
+          "triangles": 0,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        }
+      ],
+      "trunks": 38
+    },
+    {
+      "code": "S26",
+      "groups": [
+        {
+          "name": "Terrain",
+          "triangles": 932,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "duplicate_triangles": 0,
+          "signed_volume": 7222.336
+        },
+        {
+          "name": "Vegetation",
+          "triangles": 13394,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        },
+        {
+          "name": "Relics",
+          "triangles": 0,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        }
+      ],
+      "trunks": 32
+    },
+    {
+      "code": "S29",
+      "groups": [
+        {
+          "name": "Terrain",
+          "triangles": 940,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "duplicate_triangles": 0,
+          "signed_volume": 4446.262
+        },
+        {
+          "name": "Vegetation",
+          "triangles": 13397,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        },
+        {
+          "name": "Relics",
+          "triangles": 0,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        }
+      ],
+      "trunks": 29
+    },
+    {
+      "code": "S30",
+      "groups": [
+        {
+          "name": "Terrain",
+          "triangles": 684,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "duplicate_triangles": 0,
+          "signed_volume": 23554.187
+        },
+        {
+          "name": "Vegetation",
+          "triangles": 0,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        },
+        {
+          "name": "Relics",
+          "triangles": 0,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        }
+      ],
+      "trunks": 0
+    },
+    {
+      "code": "S32",
+      "groups": [
+        {
+          "name": "Terrain",
+          "triangles": 928,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "duplicate_triangles": 0,
+          "signed_volume": 10141.131
+        },
+        {
+          "name": "Vegetation",
+          "triangles": 0,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        },
+        {
+          "name": "Relics",
+          "triangles": 0,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        }
+      ],
+      "trunks": 0
+    },
+    {
+      "code": "S33",
+      "groups": [
+        {
+          "name": "Terrain",
+          "triangles": 1416,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "duplicate_triangles": 0,
+          "signed_volume": 14218.735
+        },
+        {
+          "name": "Vegetation",
+          "triangles": 0,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        },
+        {
+          "name": "Relics",
+          "triangles": 0,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        }
+      ],
+      "trunks": 0
+    },
+    {
+      "code": "S34",
+      "groups": [
+        {
+          "name": "Terrain",
+          "triangles": 1212,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "duplicate_triangles": 0,
+          "signed_volume": 15037.543
+        },
+        {
+          "name": "Vegetation",
+          "triangles": 0,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        },
+        {
+          "name": "Relics",
+          "triangles": 0,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        }
+      ],
+      "trunks": 0
+    },
+    {
+      "code": "S35",
+      "groups": [
+        {
+          "name": "Terrain",
+          "triangles": 2120,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "duplicate_triangles": 0,
+          "signed_volume": 20314.683
+        },
+        {
+          "name": "Vegetation",
+          "triangles": 24579,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        },
+        {
+          "name": "Relics",
+          "triangles": 0,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        }
+      ],
+      "trunks": 55
+    },
+    {
+      "code": "S36",
+      "groups": [
+        {
+          "name": "Terrain",
+          "triangles": 2320,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "duplicate_triangles": 0,
+          "signed_volume": 20389.156
+        },
+        {
+          "name": "Vegetation",
+          "triangles": 26528,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        },
+        {
+          "name": "Relics",
+          "triangles": 0,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        }
+      ],
+      "trunks": 59
+    },
+    {
+      "code": "S37",
+      "groups": [
+        {
+          "name": "Terrain",
+          "triangles": 1996,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "duplicate_triangles": 0,
+          "signed_volume": 14913.682
+        },
+        {
+          "name": "Vegetation",
+          "triangles": 22519,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        },
+        {
+          "name": "Relics",
+          "triangles": 0,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        }
+      ],
+      "trunks": 51
+    },
+    {
+      "code": "S38",
+      "groups": [
+        {
+          "name": "Terrain",
+          "triangles": 2300,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "duplicate_triangles": 0,
+          "signed_volume": 21570.909
+        },
+        {
+          "name": "Vegetation",
+          "triangles": 28402,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        },
+        {
+          "name": "Relics",
+          "triangles": 0,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        }
+      ],
+      "trunks": 64
+    },
+    {
+      "code": "S39",
+      "groups": [
+        {
+          "name": "Terrain",
+          "triangles": 2292,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "duplicate_triangles": 0,
+          "signed_volume": 18242.797
+        },
+        {
+          "name": "Vegetation",
+          "triangles": 23159,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        },
+        {
+          "name": "Relics",
+          "triangles": 0,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        }
+      ],
+      "trunks": 50
+    },
+    {
+      "code": "S40",
+      "groups": [
+        {
+          "name": "Terrain",
+          "triangles": 1380,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "duplicate_triangles": 0,
+          "signed_volume": 8430.001
+        },
+        {
+          "name": "Vegetation",
+          "triangles": 0,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        },
+        {
+          "name": "Relics",
+          "triangles": 0,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        }
+      ],
+      "trunks": 0
+    },
+    {
+      "code": "S41",
+      "groups": [
+        {
+          "name": "Terrain",
+          "triangles": 1388,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "duplicate_triangles": 0,
+          "signed_volume": 6795.889
+        },
+        {
+          "name": "Vegetation",
+          "triangles": 0,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        },
+        {
+          "name": "Relics",
+          "triangles": 0,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        }
+      ],
+      "trunks": 0
+    },
+    {
+      "code": "S42",
+      "groups": [
+        {
+          "name": "Terrain",
+          "triangles": 984,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "duplicate_triangles": 0,
+          "signed_volume": 3764.423
+        },
+        {
+          "name": "Vegetation",
+          "triangles": 0,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        },
+        {
+          "name": "Relics",
+          "triangles": 0,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        }
+      ],
+      "trunks": 0
+    },
+    {
+      "code": "S43",
+      "groups": [
+        {
+          "name": "Terrain",
+          "triangles": 736,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "duplicate_triangles": 0,
+          "signed_volume": 2397.383
+        },
+        {
+          "name": "Vegetation",
+          "triangles": 0,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        },
+        {
+          "name": "Relics",
+          "triangles": 0,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        }
+      ],
+      "trunks": 0
+    },
+    {
+      "code": "S44",
+      "groups": [
+        {
+          "name": "Terrain",
+          "triangles": 1224,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "duplicate_triangles": 0,
+          "signed_volume": 6535.106
+        },
+        {
+          "name": "Vegetation",
+          "triangles": 389,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        },
+        {
+          "name": "Relics",
+          "triangles": 0,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        }
+      ],
+      "trunks": 1
+    },
+    {
+      "code": "S45",
+      "groups": [
+        {
+          "name": "Terrain",
+          "triangles": 2072,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "duplicate_triangles": 0,
+          "signed_volume": 17224.222
+        },
+        {
+          "name": "Vegetation",
+          "triangles": 18786,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        },
+        {
+          "name": "Relics",
+          "triangles": 0,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        }
+      ],
+      "trunks": 42
+    },
+    {
+      "code": "S46",
+      "groups": [
+        {
+          "name": "Terrain",
+          "triangles": 1728,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "duplicate_triangles": 0,
+          "signed_volume": 14892.883
+        },
+        {
+          "name": "Vegetation",
+          "triangles": 18407,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        },
+        {
+          "name": "Relics",
+          "triangles": 0,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        }
+      ],
+      "trunks": 40
+    },
+    {
+      "code": "S48",
+      "groups": [
+        {
+          "name": "Terrain",
+          "triangles": 1740,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "duplicate_triangles": 0,
+          "signed_volume": 16329.328
+        },
+        {
+          "name": "Vegetation",
+          "triangles": 18692,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        },
+        {
+          "name": "Relics",
+          "triangles": 0,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        }
+      ],
+      "trunks": 39
+    },
+    {
+      "code": "S49",
+      "groups": [
+        {
+          "name": "Terrain",
+          "triangles": 1808,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "duplicate_triangles": 0,
+          "signed_volume": 19192.417
+        },
+        {
+          "name": "Vegetation",
+          "triangles": 22530,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        },
+        {
+          "name": "Relics",
+          "triangles": 0,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        }
+      ],
+      "trunks": 48
+    },
+    {
+      "code": "S50",
+      "groups": [
+        {
+          "name": "Terrain",
+          "triangles": 2328,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "duplicate_triangles": 0,
+          "signed_volume": 70452.595
+        },
+        {
+          "name": "Vegetation",
+          "triangles": 3009,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        },
+        {
+          "name": "Relics",
+          "triangles": 0,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        }
+      ],
+      "trunks": 6
+    },
+    {
+      "code": "S51",
+      "groups": [
+        {
+          "name": "Terrain",
+          "triangles": 1740,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "duplicate_triangles": 0,
+          "signed_volume": 34693.753
+        },
+        {
+          "name": "Vegetation",
+          "triangles": 9915,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        },
+        {
+          "name": "Relics",
+          "triangles": 0,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        }
+      ],
+      "trunks": 22
+    },
+    {
+      "code": "S52",
+      "groups": [
+        {
+          "name": "Terrain",
+          "triangles": 1980,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "duplicate_triangles": 0,
+          "signed_volume": 31603.298
+        },
+        {
+          "name": "Vegetation",
+          "triangles": 10158,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        },
+        {
+          "name": "Relics",
+          "triangles": 0,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        }
+      ],
+      "trunks": 21
+    },
+    {
+      "code": "S53",
+      "groups": [
+        {
+          "name": "Terrain",
+          "triangles": 2040,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "duplicate_triangles": 0,
+          "signed_volume": 53260.07
+        },
+        {
+          "name": "Vegetation",
+          "triangles": 7230,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        },
+        {
+          "name": "Relics",
+          "triangles": 0,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        }
+      ],
+      "trunks": 14
+    },
+    {
+      "code": "S54",
+      "groups": [
+        {
+          "name": "Terrain",
+          "triangles": 1356,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "duplicate_triangles": 0,
+          "signed_volume": 37724.003
+        },
+        {
+          "name": "Vegetation",
+          "triangles": 4268,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        },
+        {
+          "name": "Relics",
+          "triangles": 0,
+          "nonfinite_vertices": 0,
+          "degenerate_triangles": 0
+        }
+      ],
+      "trunks": 10
+    }
+  ]
+}

@@ -142,6 +142,9 @@ namespace Mayday
                 var label=transform.Find("Sign "+(station.index+1).ToString("00"));
                 if(label)label.localPosition=new Vector3(-.37f,shelfY+.09f,point.z);
             }
+            foreach(var item in GetComponentsInChildren<WorldItem>(true))
+                if(item.kind==ItemKind.Extinguisher)
+                    item.transform.localPosition=ExtinguisherCabinPosition(item,item.transform.localPosition);
         }
 
         // Repairs now live in the crafting UI. Retain semantic station/item IDs for
@@ -190,7 +193,31 @@ namespace Mayday
             var point=deliveredDoor?new Vector3(0,0,3.2f):new Vector3(-.7f,0,-4.7f);
             point.y=CabinFloorHeight(point)+.09f;return point;
         }
-        public float CabinFloorHeight(Vector3 localPoint)
+        public static Vector3 ExtinguisherHome(int index)=>new(.78f,.385f,-2.55f+index*.6f);
+        public Vector3 ExtinguisherCabinPosition(WorldItem item,Vector3 localPoint)
+        {
+            // The prototype's rear deck extends outside the delivered tapered hull.
+            // Migrate only the two original fixture positions, retaining item IDs/charge.
+            int index=item.id=="extinguisher-0"?0:item.id=="extinguisher-1"?1:-1;
+            if(index>=0&&(localPoint-new Vector3(.35f+index*.5f,.2f,-5.45f)).sqrMagnitude<.0225f)
+                localPoint=ExtinguisherHome(index);
+            // The main cabin has full-width floor here; keep the complete bottle
+            // footprint inside it when dropped, including near the tapered tail.
+            localPoint.x=Mathf.Clamp(localPoint.x,-.8f,.8f);
+            localPoint.z=Mathf.Clamp(localPoint.z,-2.7f,3.1f);
+            var box=item.GetComponent<BoxCollider>();
+            var bounds=box?new Bounds(box.center,box.size):new Bounds(new Vector3(0,.32f,0),new Vector3(.35f,.71f,.29f));
+            float support=FloorSurfaceHeight(localPoint,true);
+            for(int corner=0;corner<4;corner++)
+            {
+                var offset=new Vector3((corner&1)==0?bounds.min.x:bounds.max.x,0,(corner&2)==0?bounds.min.z:bounds.max.z);
+                support=Mathf.Max(support,FloorSurfaceHeight(localPoint+offset,true));
+            }
+            localPoint.y=support+.005f-bounds.min.y;
+            return localPoint;
+        }
+        public float CabinFloorHeight(Vector3 localPoint)=>FloorSurfaceHeight(localPoint,false);
+        float FloorSurfaceHeight(Vector3 localPoint,bool includeBackFaces)
         {
             // Sample the actual floor triangles in aircraft coordinates. This also
             // works during Awake, before Unity registers the new physics collider,
@@ -204,7 +231,9 @@ namespace Mayday
                     // Match the floor collider's downward, front-face raycast.
                     // Downward-facing triangles are not walking support, even
                     // when an authored back face lies above the visible floor.
-                    if(Vector3.Cross(b-a,c-a).y<=0)continue;
+                    // Props rest above the visible top, even if the authored top
+                    // face has reversed winding. Walking keeps its existing rules.
+                    if(!includeBackFaces&&Vector3.Cross(b-a,c-a).y<=0)continue;
                     float denominator=(b.z-c.z)*(a.x-c.x)+(c.x-b.x)*(a.z-c.z);
                     if(Mathf.Abs(denominator)<.000001f)continue;
                     float u=((b.z-c.z)*(localPoint.x-c.x)+(c.x-b.x)*(localPoint.z-c.z))/denominator;
@@ -272,7 +301,7 @@ namespace Mayday
         {
             island=-1;
             for(int i=0;i<MaydayRules.Islands.Length;i++)
-            { var local=position-MaydayRules.Islands[i].center;if(Mathf.Abs(local.x)<12&&Mathf.Abs(local.z)<190){island=i;return true;} }
+            { if(!MaydayArchipelago.HasRunway(i))continue;var local=position-MaydayRules.Islands[i].center;if(Mathf.Abs(local.x)<12&&Mathf.Abs(local.z)<190){island=i;return true;} }
             return false;
         }
         public float EstimateFuel(int destination)
@@ -455,7 +484,7 @@ namespace Mayday
         }
         public bool OverOpenWater(Vector3 position)
         {
-            float top=MaydayRules.GroundHeight+60;
+            float top=Mathf.Max(250,position.y+60);
             foreach(var hit in Physics.RaycastAll(new Vector3(position.x,top,position.z),Vector3.down,top-MaydayRules.SeaLevel+.1f,1,QueryTriggerInteraction.Ignore))
                 if(IsEnvironmentCollider(hit.collider)&&hit.point.y>MaydayRules.SeaLevel+.05f)return false;
             return true;

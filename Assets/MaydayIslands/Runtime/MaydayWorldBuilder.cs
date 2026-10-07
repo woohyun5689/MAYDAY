@@ -13,17 +13,17 @@ namespace Mayday
             var environment=MaydayModels.Root(MaydayArchipelago.EnvironmentName,root.transform);
             var sea=MaydayModels.Box("Open sea",environment.transform,new(-200,0,2300),new(16000,.18f,16000),MaydayModels.Mat("Turquoise ocean",new(.05f,.48f,.58f),.3f,.78f),false);
             var waterShader=Shader.Find("Mayday/Ocean");if(waterShader){var water=new Material(waterShader){name="Living turquoise sea"};sea.GetComponent<Renderer>().sharedMaterial=water;}
-            var sun=MaydayModels.Root("Golden afternoon sun",root.transform);sun.transform.rotation=Quaternion.Euler(42,-32,0);
-            var light=sun.AddComponent<Light>();light.type=LightType.Directional;light.color=new(1,.91f,.76f);light.intensity=2;light.shadows=LightShadows.Soft;
+            var sun=MaydayModels.Root("Golden afternoon sun",root.transform,new(0,500,0));sun.transform.rotation=Quaternion.Euler(42,-32,0);
+            var light=sun.AddComponent<Light>();light.type=LightType.Directional;light.color=new(1,.97f,.94f);light.intensity=1.3f;light.shadows=LightShadows.Soft;light.shadowStrength=.90f;
             RenderSettings.sun=light;RenderSettings.ambientMode=AmbientMode.Trilight;
-            RenderSettings.ambientSkyColor=new(.52f,.76f,.86f);RenderSettings.ambientEquatorColor=new(.41f,.57f,.59f);RenderSettings.ambientGroundColor=new(.26f,.29f,.23f);
-            RenderSettings.fog=true;RenderSettings.fogMode=FogMode.ExponentialSquared;RenderSettings.fogColor=new(.56f,.79f,.84f);RenderSettings.fogDensity=.00014f;
-            var sky=new Material(Shader.Find("Skybox/Procedural")){name="Island afternoon sky"};sky.SetFloat("_SunSize",.025f);sky.SetColor("_SkyTint",new(.4f,.64f,.77f));sky.SetColor("_GroundColor",new(.35f,.58f,.65f));sky.SetFloat("_AtmosphereThickness",.75f);RenderSettings.skybox=sky;
+            RenderSettings.ambientSkyColor=new(.55f,.62f,.68f);RenderSettings.ambientEquatorColor=new(.43f,.48f,.42f);RenderSettings.ambientGroundColor=new(.23f,.23f,.19f);
+            RenderSettings.fog=true;RenderSettings.fogMode=FogMode.ExponentialSquared;RenderSettings.fogColor=new(.60f,.68f,.70f);RenderSettings.fogDensity=.00014f;
+            var sky=new Material(Shader.Find("Skybox/Procedural")){name="Island afternoon sky"};sky.SetFloat("_SunSize",.025f);sky.SetColor("_SkyTint",new(.48f,.55f,.62f));sky.SetColor("_GroundColor",new(.28f,.32f,.31f));sky.SetFloat("_AtmosphereThickness",1.05f);sky.SetFloat("_Exposure",1);RenderSettings.skybox=sky;
             var post=MaydayModels.Root("Atmosphere",root.transform).AddComponent<Volume>();post.isGlobal=true;
             post.sharedProfile=ScriptableObject.CreateInstance<VolumeProfile>();post.sharedProfile.name="Mayday atmosphere";
             var tonemap=post.sharedProfile.Add<Tonemapping>();tonemap.mode.Override(TonemappingMode.ACES);
-            var bloom=post.sharedProfile.Add<Bloom>();bloom.intensity.Override(.18f);bloom.threshold.Override(1.2f);
-            var color=post.sharedProfile.Add<ColorAdjustments>();color.postExposure.Override(.15f);color.saturation.Override(8);
+            var bloom=post.sharedProfile.Add<Bloom>();bloom.intensity.Override(.015f);bloom.threshold.Override(1.8f);bloom.scatter.Override(.28f);bloom.clamp.Override(3);
+            var color=post.sharedProfile.Add<ColorAdjustments>();color.postExposure.Override(0);color.saturation.Override(-3);color.contrast.Override(1);
             for(int i=0;i<MaydayRules.Islands.Length;i++)BuildIsland(environment.transform,i);
             MaydayArchipelagoGeometry.BuildAllIslets(environment.transform);
             var aircraft=MaydayModels.Aircraft(root.transform);session.aircraft=aircraft.AddComponent<AircraftController>();
@@ -32,7 +32,7 @@ namespace Mayday
             for(int i=0;i<2;i++)
             {
                 MaydayModels.Item(p,"tool-"+i,ItemKind.Tool,1,new(-.7f+i*.48f,.3f,-5.45f));
-                MaydayModels.Item(p,"extinguisher-"+i,ItemKind.Extinguisher,100,new(.35f+i*.5f,.2f,-5.45f));
+                MaydayModels.Item(p,"extinguisher-"+i,ItemKind.Extinguisher,100,AircraftController.ExtinguisherHome(i));
             }
             MaydayModels.Label(p,"TOOLS / FIRE",new(0,1.07f,-5.82f),.24f,Color.white,new(0,180,0));
             var player=MaydayModels.Root("Local explorer",root.transform,new(-8,12.4f,-112));
@@ -44,40 +44,29 @@ namespace Mayday
             root.AddComponent<MaydayUI>();root.AddComponent<MaydayNetwork>();root.AddComponent<MaydayAudio>();root.AddComponent<MaydaySmokeTest>();
             return root;
         }
-        static void BuildIsland(Transform parent,int index)
+        public static void BuildIsland(Transform parent,int index)
         {
             var d=MaydayRules.Islands[index];var island=MaydayModels.Root(d.id+" • "+d.title,parent,d.center);var p=island.transform;
             MaydayArchipelagoGeometry.BuildMain(p,index);
-            var sand=MaydayModels.Mat("Golden sand",new(.81f,.70f,.45f));
-            var road=MaydayModels.Mat("Runway asphalt",new(.15f,.23f,.24f));
-            MaydayModels.Box("Runway 36 / 18",p,new(0,12.13f,0),new(24,.2f,380),road);
-            MaydayModels.Box("Apron",p,new(-36,12.12f,-107),new(50,.16f,72),road);
-            for(int j=-8;j<=8;j++)MaydayModels.Box("Runway centre dash",p,new(0,12.245f,j*20),new(.55f,.025f,9),MaydayModels.Cream,false);
-            for(int s=-1;s<=1;s+=2)
-            {
-                MaydayModels.Box("Runway edge",p,new(s*10.8f,12.245f,0),new(.22f,.025f,376),MaydayModels.Cream,false);
-                for(int j=-9;j<=9;j++)MaydayModels.Shape("Runway edge light",p,PrimitiveType.Sphere,new(s*12.5f,12.35f,j*20),new(.32f,.25f,.32f),MaydayModels.Gold,false);
-                for(int j=0;j<4;j++)MaydayModels.Box("Threshold keys",p,new(s*(2+j*2.1f),12.26f,-170),new(1.2f,.025f,12),MaydayModels.Cream,false);
-            }
-            MaydayModels.Label(p,"36",new(0,12.27f,-142),8,Color.white,new(90,0,0));
-            BuildHangar(p,new(-73,12,-83),index);
-            MaydayModels.Box("Footpath to supplies",p,new(-46,12.09f,-85),new(65,.08f,5),sand,false);
-            var sign=MaydayModels.Root("Airfield sign",p,new(-32,12,-137));
-            MaydayModels.Box("Post A",sign.transform,new(-2,1.7f,0),new(.2f,3.4f,.2f),MaydayModels.Wood);
-            MaydayModels.Box("Post B",sign.transform,new(2,1.7f,0),new(.2f,3.4f,.2f),MaydayModels.Wood);
-            MaydayModels.Box("Board",sign.transform,new(0,2.8f,0),new(6.5f,1.45f,.14f),MaydayModels.Teal);
-            MaydayModels.Label(sign.transform,d.id+" / "+d.subtitle,new(0,2.85f,-.085f),.32f,Color.white);
-            // Fixed supply IDs survive visits and checkpoint restoration.
+            if(MaydayArchipelago.HasRunway(index))BuildAbandonedRunway(p,index);
+            Vector3 supply=MaydayArchipelago.MainSupplyAnchor(index);
             var kinds=new[]{ItemKind.Metal,ItemKind.Metal,ItemKind.Electronics,ItemKind.Sealant,ItemKind.Fuel,ItemKind.Fuel,ItemKind.Fuel,ItemKind.Ration,ItemKind.Water,ItemKind.FlareGun};
             for(int j=0;j<kinds.Length;j++)
             {
                 float amount=kinds[j]==ItemKind.Fuel?20:kinds[j]==ItemKind.FlareGun?8:kinds[j]<=ItemKind.Sealant?4:1;
                 Vector3 position=j>=6?p.InverseTransformPoint(MaydayArchipelago.SupplyPosition(index,j)):
-                    new Vector3(-68+(j%5)*1.55f,12.4f,-80+(j/5)*3.5f);
+                    supply+new Vector3((j%3-1)*1.65f,.08f,(j/3)*2);
                 var item=MaydayModels.Item(p,d.id+"-supply-"+j,kinds[j],amount,position);
                 if(j>=6)item.transform.rotation=Quaternion.Euler(0,MaydayArchipelago.SupplyShore(index,j==6||j==9).rotation,0);
             }
-            // Tutorial supplies are visible beside the apron, before the longer warehouse trip.
+            // Loose salvage around an abandoned camp; stable IDs retain inventory semantics.
+            for(int j=0;j<3;j++)MaydayModels.Box("Washed-up broken crate",p,supply+new Vector3(3+j*.85f,.25f,3),new(.7f,.5f,.9f),MaydayModels.Wood,true,new(0,13+j*29,0));
+            var service=supply+new Vector3(-4,0,1);
+            var log=supply+new Vector3(3,0,-3);
+            MaydayModels.Station(p,d.id+"-service","남겨진 정비 상자 · 소화기 충전",StationKind.Service,index,service+Vector3.up,new(2,2,1));
+            MaydayModels.Box("Abandoned service chest",p,service+Vector3.up*.5f,new(1.8f,1,.8f),MaydayModels.Red);
+            MaydayModels.Station(p,d.id+"-save","남겨진 항해 기록 · 체크포인트",StationKind.Checkpoint,index,log+Vector3.up,new(1.2f,1.8f,1));
+            MaydayModels.Box("Weathered log case",p,log+Vector3.up*.45f,new(.8f,.9f,.5f),MaydayModels.Wood);
             if(index==0)
             {
                 MaydayModels.Box("Tutorial work table",p,new(-10,12.35f,-103),new(4,.7f,1.1f),MaydayModels.Wood);
@@ -85,21 +74,31 @@ namespace Mayday
                 MaydayModels.Item(p,"tutorial-fuel",ItemKind.Fuel,20,new(-9,12.72f,-103));
                 MaydayModels.Label(p,"01  SUPPLIES",new(-10,14,-102.8f),.45f,MaydayModels.Teal.color);
             }
-            MaydayModels.Station(p,d.id+"-service","지상 서비스 · 소화기 충전",StationKind.Service,index,new(-79,13,-88),new(2,2,1));
-            MaydayModels.Box("Service chest",p,new(-79,12.5f,-88),new(1.8f,1,.8f),MaydayModels.Red);
-            MaydayModels.Station(p,d.id+"-save","안전 착륙 체크포인트",StationKind.Checkpoint,index,new(-32,13,-105),new(1.2f,1.8f,1));
-            MaydayModels.Box("Flight log kiosk",p,new(-32,12.8f,-105),new(.8f,1.6f,.5f),MaydayModels.Teal);
-            MaydayModels.Label(p,"FLIGHT LOG",new(-32,14,-105),.3f,MaydayModels.Teal.color);
-            // Landmark families distinguish the experimental islands without making them required stops.
-            if(index==3)BuildLighthouse(p,new(67,12,100));
-            else if(index==2)BuildShipwreck(p,new(116,3,186));
-            else if(index==5)BuildWindmill(p,new(78,12,115));
-            else if(index==7)BuildTower(p,new(68,12,70),true);
-            else if(index==8)BuildGreenhouse(p,new(60,12,74));
-            else BuildTower(p,new(39,12,-95),false);
-            var windsock=MaydayModels.Root("Windsock",p,new(22,12,-155));
-            MaydayModels.Shape("Mast",windsock.transform,PrimitiveType.Cylinder,new(0,3,0),new(.12f,3,.12f),MaydayModels.Cream);
-            for(int j=0;j<5;j++)MaydayModels.Shape("Sock stripe",windsock.transform,PrimitiveType.Cylinder,new(.2f+j*.38f,5.7f-j*.05f,0),new(.46f-j*.065f,.2f,.46f-j*.065f),j%2==0?MaydayModels.Red:MaydayModels.Cream,false,new(0,0,85));
+        }
+        static void BuildAbandonedRunway(Transform p,int index)
+        {
+            var g=MaydayModels.Root("Abandoned runway 36 / 18",p).transform;
+            var road=MaydayModels.Mat("Weathered runway asphalt",new(.28f,.30f,.26f));
+            var faded=MaydayModels.Mat("Faded airfield markings",new(.64f,.62f,.48f));
+            MaydayModels.Box("Runway 36 / 18",g,new(0,12.1f,0),new(24,.2f,380),road);
+            void Paint(string name,Vector3 position,Vector3 size,Material material,Vector3 rotation=default)
+            {
+                var mark=MaydayModels.Box(name,g,position,size,material,false,rotation);
+                mark.GetComponent<Renderer>().shadowCastingMode=ShadowCastingMode.Off;
+            }
+            // Continuous collision surface; weathering and cracks are visual only.
+            for(int j=-8;j<=8;j++)
+            {
+                if((j+index)%5!=0)Paint("Faded centre dash",new(0,12.203f,j*20),new(.48f,.002f,6+(j+9)%3),faded);
+                Paint("Pavement crack",new((j%3)*3,12.207f,j*21+5),new(7,.002f,.12f),MaydayModels.Dark,new(0,13+(j%4)*12,0));
+            }
+            for(int side=-1;side<=1;side+=2)
+            {
+                for(int j=-8;j<=8;j+=2)Paint("Worn runway edge",new(side*10.8f,12.203f,j*20),new(.2f,.002f,22),faded);
+                for(int j=0;j<4;j++)foreach(int end in new[]{-1,1})
+                    Paint("Weathered threshold",new(side*(2+j*2.1f),12.203f,end*170),new(1,.002f,9),faded);
+            }
+            MaydayModels.Box("Old apron",g,new(-36,12.05f,-107),new(50,.1f,65),road);
         }
         static void BuildHangar(Transform p,Vector3 at,int i)
         {

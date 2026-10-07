@@ -1,0 +1,300 @@
+[
+  {
+    "code": "P01",
+    "title": "해안 야자수",
+    "mesh_objects": 1,
+    "unique_meshes": 1,
+    "vertices_instanced": 135,
+    "triangles_instanced": 220,
+    "dimensions_m": [
+      6.653,
+      6.824,
+      5.79
+    ],
+    "blend": "Models/MAYDAY_P01.blend",
+    "glb": "Exports/MAYDAY_P01.glb"
+  },
+  {
+    "code": "B01",
+    "title": "둥근 활엽수",
+    "mesh_objects": 1,
+    "unique_meshes": 1,
+    "vertices_instanced": 201,
+    "triangles_instanced": 389,
+    "dimensions_m": [
+      6.606,
+      6.485,
+      6.6
+    ],
+    "blend": "Models/MAYDAY_B01.blend",
+    "glb": "Exports/MAYDAY_B01.glb"
+  },
+  {
+    "code": "B02",
+    "title": "키 큰 숲 활엽수",
+    "mesh_objects": 1,
+    "unique_meshes": 1,
+    "vertices_instanced": 154,
+    "triangles_instanced": 294,
+    "dimensions_m": [
+      6.912,
+      4.867,
+      10.65
+    ],
+    "blend": "Models/MAYDAY_B02.blend",
+    "glb": "Exports/MAYDAY_B02.glb"
+  },
+  {
+    "code": "W01",
+    "title": "바람에 휜 해안수",
+    "mesh_objects": 1,
+    "unique_meshes": 1,
+    "vertices_instanced": 143,
+    "triangles_instanced": 276,
+    "dimensions_m": [
+      6.354,
+      3.455,
+      5.25
+    ],
+    "blend": "Models/MAYDAY_W01.blend",
+    "glb": "Exports/MAYDAY_W01.glb"
+  },
+  {
+    "code": "U01",
+    "title": "낮은 관목 군락",
+    "mesh_objects": 1,
+    "unique_meshes": 1,
+    "vertices_instanced": 129,
+    "triangles_instanced": 234,
+    "dimensions_m": [
+      2.646,
+      2.101,
+      1.6
+    ],
+    "blend": "Models/MAYDAY_U01.blend",
+    "glb": "Exports/MAYDAY_U01.glb"
+  },
+  {
+    "code": "U02",
+    "title": "활엽수 어린나무",
+    "mesh_objects": 1,
+    "unique_meshes": 1,
+    "vertices_instanced": 201,
+    "triangles_instanced": 389,
+    "dimensions_m": [
+      2.642,
+      2.594,
+      2.772
+    ],
+    "blend": "Models/MAYDAY_U02.blend",
+    "glb": "Exports/MAYDAY_U02.glb"
+  },
+  {
+    "code": "S01",
+    "title": "울창한 숲섬",
+    "mesh_objects": 145,
+    "unique_meshes": 7,
+    "vertices_instanced": 23267,
+    "triangles_instanced": 43616,
+    "dimensions_m": [
+      85.026,
+      68.749,
+      25.219
+    ],
+    "blend": "Models/MAYDAY_S01.blend",
+    "glb": "Exports/MAYDAY_S01.glb",
+    "terrain_closed_manifold": true
+  },
+  {
+    "code": "S02",
+    "title": "암반·바위섬",
+    "mesh_objects": 16,
+    "unique_meshes": 16,
+    "vertices_instanced": 565,
+    "triangles_instanced": 1066,
+    "dimensions_m": [
+      73.285,
+      54.547,
+      14.665
+    ],
+    "blend": "Models/MAYDAY_S02.blend",
+    "glb": "Exports/MAYDAY_S02.glb",
+    "terrain_closed_manifold": true
+  },
+  {
+    "code": "S03",
+    "title": "모래·자갈 표류섬",
+    "mesh_objects": 62,
+    "unique_meshes": 57,
+    "vertices_instanced": 2483,
+    "triangles_instanced": 4516,
+    "dimensions_m": [
+      104.282,
+      26.443,
+      13.083
+    ],
+    "blend": "Models/MAYDAY_S03.blend",
+    "glb": "Exports/MAYDAY_S03.glb",
+    "terrain_closed_manifold": true
+  },
+  {
+    "code": "S04",
+    "title": "숲과 만의 야영섬",
+    "mesh_objects": 99,
+    "unique_meshes": 9,
+    "vertices_instanced": 15477,
+    "triangles_instanced": 28868,
+    "dimensions_m": [
+      93.73,
+      51.684,
+      22.953
+    ],
+    "blend": "Models/MAYDAY_S04.blend",
+    "glb": "Exports/MAYDAY_S04.glb",
+    "terrain_closed_manifold": true
+  },
+  {
+    "code": "I01",
+    "title": "출발섬",
+    "mesh_objects": 103,
+    "unique_meshes": 30,
+    "vertices_instanced": 12569,
+    "triangles_instanced": 23673,
+    "dimensions_m": [
+      68.021,
+      93.144,
+      23.998
+    ],
+    "blend": "Models/MAYDAY_I01.blend",
+    "glb": "Exports/MAYDAY_I01.glb",
+    "terrain_closed_manifold": true
+  },
+  {
+    "code": "I02",
+    "title": "정비섬",
+    "mesh_objects": 50,
+    "unique_meshes": 23,
+    "vertices_instanced": 5684,
+    "triangles_instanced": 10614,
+    "dimensions_m": [
+      76.245,
+      59.451,
+      21.721
+    ],
+    "blend": "Models/MAYDAY_I02.blend",
+    "glb": "Exports/MAYDAY_I02.glb",
+    "terrain_closed_manifold": true
+  },
+  {
+    "code": "I03",
+    "title": "표류섬",
+    "mesh_objects": 84,
+    "unique_meshes": 74,
+    "vertices_instanced": 3506,
+    "triangles_instanced": 6503,
+    "dimensions_m": [
+      104.282,
+      36.613,
+      18.603
+    ],
+    "blend": "Models/MAYDAY_I03.blend",
+    "glb": "Exports/MAYDAY_I03.glb",
+    "terrain_closed_manifold": true
+  },
+  {
+    "code": "I04",
+    "title": "등대섬",
+    "mesh_objects": 30,
+    "unique_meshes": 21,
+    "vertices_instanced": 2637,
+    "triangles_instanced": 4928,
+    "dimensions_m": [
+      57.03,
+      86.826,
+      21.48
+    ],
+    "blend": "Models/MAYDAY_I04.blend",
+    "glb": "Exports/MAYDAY_I04.glb",
+    "terrain_closed_manifold": true
+  },
+  {
+    "code": "I05",
+    "title": "산호섬",
+    "mesh_objects": 78,
+    "unique_meshes": 20,
+    "vertices_instanced": 10607,
+    "triangles_instanced": 20064,
+    "dimensions_m": [
+      101.891,
+      45.612,
+      23.984
+    ],
+    "blend": "Models/MAYDAY_I05.blend",
+    "glb": "Exports/MAYDAY_I05.glb",
+    "terrain_closed_manifold": true
+  },
+  {
+    "code": "I06",
+    "title": "풍차섬",
+    "mesh_objects": 81,
+    "unique_meshes": 14,
+    "vertices_instanced": 11720,
+    "triangles_instanced": 22017,
+    "dimensions_m": [
+      95.461,
+      59.351,
+      24.752
+    ],
+    "blend": "Models/MAYDAY_I06.blend",
+    "glb": "Exports/MAYDAY_I06.glb",
+    "terrain_closed_manifold": true
+  },
+  {
+    "code": "I07",
+    "title": "채석섬",
+    "mesh_objects": 26,
+    "unique_meshes": 26,
+    "vertices_instanced": 677,
+    "triangles_instanced": 1250,
+    "dimensions_m": [
+      80.588,
+      62.977,
+      14.128
+    ],
+    "blend": "Models/MAYDAY_I07.blend",
+    "glb": "Exports/MAYDAY_I07.glb",
+    "terrain_closed_manifold": true
+  },
+  {
+    "code": "I08",
+    "title": "관측섬",
+    "mesh_objects": 62,
+    "unique_meshes": 22,
+    "vertices_instanced": 7330,
+    "triangles_instanced": 13331,
+    "dimensions_m": [
+      68.691,
+      95.895,
+      19.96
+    ],
+    "blend": "Models/MAYDAY_I08.blend",
+    "glb": "Exports/MAYDAY_I08.glb",
+    "terrain_closed_manifold": true
+  },
+  {
+    "code": "I09",
+    "title": "온실섬",
+    "mesh_objects": 129,
+    "unique_meshes": 25,
+    "vertices_instanced": 17420,
+    "triangles_instanced": 32542,
+    "dimensions_m": [
+      93.838,
+      76.666,
+      22.422
+    ],
+    "blend": "Models/MAYDAY_I09.blend",
+    "glb": "Exports/MAYDAY_I09.glb",
+    "terrain_closed_manifold": true
+  }
+]

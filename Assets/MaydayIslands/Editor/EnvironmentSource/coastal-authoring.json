@@ -1,0 +1,471 @@
+{
+  "models": [
+    {
+      "code": "I01",
+      "verticesBefore": 47422,
+      "verticesAfter": 49513,
+      "coastalVerticesShaped": 5607,
+      "openEdges": 0,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "code": "I02",
+      "verticesBefore": 8138,
+      "verticesAfter": 11902,
+      "coastalVerticesShaped": 5553,
+      "openEdges": 0,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "code": "I03",
+      "verticesBefore": 4988,
+      "verticesAfter": 6446,
+      "coastalVerticesShaped": 2884,
+      "openEdges": 0,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "code": "I04",
+      "verticesBefore": 5728,
+      "verticesAfter": 14062,
+      "coastalVerticesShaped": 9650,
+      "openEdges": 0,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "code": "I05",
+      "verticesBefore": 7384,
+      "verticesAfter": 10119,
+      "coastalVerticesShaped": 4876,
+      "openEdges": 0,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "code": "I06",
+      "verticesBefore": 49382,
+      "verticesAfter": 50447,
+      "coastalVerticesShaped": 3964,
+      "openEdges": 0,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "code": "I07",
+      "verticesBefore": 11648,
+      "verticesAfter": 18625,
+      "coastalVerticesShaped": 8457,
+      "openEdges": 0,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "code": "I08",
+      "verticesBefore": 10190,
+      "verticesAfter": 13175,
+      "coastalVerticesShaped": 4497,
+      "openEdges": 0,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "code": "I09",
+      "verticesBefore": 59536,
+      "verticesAfter": 60794,
+      "coastalVerticesShaped": 6000,
+      "openEdges": 0,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "code": "S01",
+      "verticesBefore": 600,
+      "verticesAfter": 2451,
+      "coastalVerticesShaped": 1699,
+      "openEdges": 0,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "code": "S02",
+      "verticesBefore": 302,
+      "verticesAfter": 5952,
+      "coastalVerticesShaped": 5464,
+      "openEdges": 0,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "code": "S03",
+      "verticesBefore": 322,
+      "verticesAfter": 1078,
+      "coastalVerticesShaped": 864,
+      "openEdges": 0,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "code": "S04",
+      "verticesBefore": 532,
+      "verticesAfter": 3223,
+      "coastalVerticesShaped": 2566,
+      "openEdges": 0,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "code": "S05",
+      "verticesBefore": 902,
+      "verticesAfter": 2394,
+      "coastalVerticesShaped": 1727,
+      "openEdges": 0,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "code": "S06",
+      "verticesBefore": 702,
+      "verticesAfter": 1763,
+      "coastalVerticesShaped": 1337,
+      "openEdges": 0,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "code": "S07",
+      "verticesBefore": 984,
+      "verticesAfter": 2114,
+      "coastalVerticesShaped": 1375,
+      "openEdges": 0,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "code": "S08",
+      "verticesBefore": 842,
+      "verticesAfter": 2325,
+      "coastalVerticesShaped": 1696,
+      "openEdges": 0,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "code": "S09",
+      "verticesBefore": 922,
+      "verticesAfter": 2691,
+      "coastalVerticesShaped": 2085,
+      "openEdges": 0,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "code": "S10",
+      "verticesBefore": 370,
+      "verticesAfter": 929,
+      "coastalVerticesShaped": 729,
+      "openEdges": 0,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "code": "S11",
+      "verticesBefore": 530,
+      "verticesAfter": 1395,
+      "coastalVerticesShaped": 1082,
+      "openEdges": 0,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "code": "S12",
+      "verticesBefore": 476,
+      "verticesAfter": 1768,
+      "coastalVerticesShaped": 1395,
+      "openEdges": 0,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "code": "S13",
+      "verticesBefore": 392,
+      "verticesAfter": 1214,
+      "coastalVerticesShaped": 1004,
+      "openEdges": 0,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "code": "S14",
+      "verticesBefore": 708,
+      "verticesAfter": 1731,
+      "coastalVerticesShaped": 1331,
+      "openEdges": 0,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "code": "S15",
+      "verticesBefore": 460,
+      "verticesAfter": 4783,
+      "coastalVerticesShaped": 4487,
+      "openEdges": 0,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "code": "S16",
+      "verticesBefore": 796,
+      "verticesAfter": 7423,
+      "coastalVerticesShaped": 6592,
+      "openEdges": 0,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "code": "S17",
+      "verticesBefore": 948,
+      "verticesAfter": 9738,
+      "coastalVerticesShaped": 8942,
+      "openEdges": 0,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "code": "S18",
+      "verticesBefore": 710,
+      "verticesAfter": 6502,
+      "coastalVerticesShaped": 5886,
+      "openEdges": 0,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "code": "S19",
+      "verticesBefore": 844,
+      "verticesAfter": 3789,
+      "coastalVerticesShaped": 3180,
+      "openEdges": 0,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "code": "S20",
+      "verticesBefore": 524,
+      "verticesAfter": 1429,
+      "coastalVerticesShaped": 1151,
+      "openEdges": 0,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "code": "S21",
+      "verticesBefore": 644,
+      "verticesAfter": 2742,
+      "coastalVerticesShaped": 1984,
+      "openEdges": 0,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "code": "S23",
+      "verticesBefore": 546,
+      "verticesAfter": 1813,
+      "coastalVerticesShaped": 1526,
+      "openEdges": 0,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "code": "S24",
+      "verticesBefore": 774,
+      "verticesAfter": 1895,
+      "coastalVerticesShaped": 1490,
+      "openEdges": 0,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "code": "S25",
+      "verticesBefore": 520,
+      "verticesAfter": 1878,
+      "coastalVerticesShaped": 1580,
+      "openEdges": 0,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "code": "S26",
+      "verticesBefore": 468,
+      "verticesAfter": 1464,
+      "coastalVerticesShaped": 1186,
+      "openEdges": 0,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "code": "S29",
+      "verticesBefore": 472,
+      "verticesAfter": 1494,
+      "coastalVerticesShaped": 1470,
+      "openEdges": 0,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "code": "S30",
+      "verticesBefore": 346,
+      "verticesAfter": 4796,
+      "coastalVerticesShaped": 4376,
+      "openEdges": 0,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "code": "S32",
+      "verticesBefore": 472,
+      "verticesAfter": 3942,
+      "coastalVerticesShaped": 3924,
+      "openEdges": 0,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "code": "S33",
+      "verticesBefore": 718,
+      "verticesAfter": 8128,
+      "coastalVerticesShaped": 8101,
+      "openEdges": 0,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "code": "S34",
+      "verticesBefore": 620,
+      "verticesAfter": 7594,
+      "coastalVerticesShaped": 7273,
+      "openEdges": 0,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "code": "S35",
+      "verticesBefore": 1062,
+      "verticesAfter": 2538,
+      "coastalVerticesShaped": 1797,
+      "openEdges": 0,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "code": "S36",
+      "verticesBefore": 1162,
+      "verticesAfter": 3090,
+      "coastalVerticesShaped": 2387,
+      "openEdges": 0,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "code": "S37",
+      "verticesBefore": 1000,
+      "verticesAfter": 2312,
+      "coastalVerticesShaped": 1744,
+      "openEdges": 0,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "code": "S38",
+      "verticesBefore": 1152,
+      "verticesAfter": 2897,
+      "coastalVerticesShaped": 2157,
+      "openEdges": 0,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "code": "S39",
+      "verticesBefore": 1148,
+      "verticesAfter": 2754,
+      "coastalVerticesShaped": 2065,
+      "openEdges": 0,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "code": "S40",
+      "verticesBefore": 694,
+      "verticesAfter": 1889,
+      "coastalVerticesShaped": 1508,
+      "openEdges": 0,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "code": "S41",
+      "verticesBefore": 696,
+      "verticesAfter": 1493,
+      "coastalVerticesShaped": 1062,
+      "openEdges": 0,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "code": "S42",
+      "verticesBefore": 498,
+      "verticesAfter": 1562,
+      "coastalVerticesShaped": 1299,
+      "openEdges": 0,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "code": "S43",
+      "verticesBefore": 376,
+      "verticesAfter": 943,
+      "coastalVerticesShaped": 740,
+      "openEdges": 0,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "code": "S44",
+      "verticesBefore": 614,
+      "verticesAfter": 1536,
+      "coastalVerticesShaped": 1212,
+      "openEdges": 0,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "code": "S45",
+      "verticesBefore": 1038,
+      "verticesAfter": 2949,
+      "coastalVerticesShaped": 2366,
+      "openEdges": 0,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "code": "S46",
+      "verticesBefore": 866,
+      "verticesAfter": 2415,
+      "coastalVerticesShaped": 1892,
+      "openEdges": 0,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "code": "S48",
+      "verticesBefore": 872,
+      "verticesAfter": 2217,
+      "coastalVerticesShaped": 1631,
+      "openEdges": 0,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "code": "S49",
+      "verticesBefore": 906,
+      "verticesAfter": 2878,
+      "coastalVerticesShaped": 2305,
+      "openEdges": 0,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "code": "S50",
+      "verticesBefore": 1166,
+      "verticesAfter": 4010,
+      "coastalVerticesShaped": 2892,
+      "openEdges": 0,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "code": "S51",
+      "verticesBefore": 872,
+      "verticesAfter": 3670,
+      "coastalVerticesShaped": 3020,
+      "openEdges": 0,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "code": "S52",
+      "verticesBefore": 992,
+      "verticesAfter": 3240,
+      "coastalVerticesShaped": 2522,
+      "openEdges": 0,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "code": "S53",
+      "verticesBefore": 1022,
+      "verticesAfter": 5019,
+      "coastalVerticesShaped": 4213,
+      "openEdges": 0,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "code": "S54",
+      "verticesBefore": 680,
+      "verticesAfter": 6660,
+      "coastalVerticesShaped": 5902,
+      "openEdges": 0,
+      "nonmanifoldEdges": 0
+    }
+  ],
+  "sourceBlendsChanged": false,
+  "testsExecuted": false,
+  "playModeEntered": false
+}

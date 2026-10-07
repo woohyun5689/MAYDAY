@@ -1,0 +1,203 @@
+{
+  "application": "Adobe Substance 3D Painter",
+  "project": "MAYDAY_SurfaceMasters.spp",
+  "materials": [
+    {
+      "name": "Bark",
+      "foundation": "Wood Bark",
+      "roughness": 0.86,
+      "metallic": 0,
+      "wear": 0.12
+    },
+    {
+      "name": "Leaf",
+      "foundation": "Autumn Leaf",
+      "roughness": 0.61,
+      "metallic": 0,
+      "wear": 0.035
+    },
+    {
+      "name": "Sand",
+      "foundation": "Ground Sand",
+      "roughness": 0.89,
+      "metallic": 0,
+      "wear": 0.065
+    },
+    {
+      "name": "WetSand",
+      "foundation": "Ground Sand",
+      "roughness": 0.66,
+      "metallic": 0,
+      "wear": 0.055
+    },
+    {
+      "name": "Rock",
+      "foundation": "Rock Face",
+      "roughness": 0.88,
+      "metallic": 0,
+      "wear": 0.1
+    },
+    {
+      "name": "Grass",
+      "foundation": "Stylized Natural Ground",
+      "roughness": 0.91,
+      "metallic": 0,
+      "wear": 0.07
+    },
+    {
+      "name": "Wood",
+      "foundation": "Wood Rough",
+      "roughness": 0.83,
+      "metallic": 0,
+      "wear": 0.12
+    },
+    {
+      "name": "Paint",
+      "foundation": "Paint Spray",
+      "roughness": 0.6,
+      "metallic": 0,
+      "wear": 0.065
+    },
+    {
+      "name": "Metal",
+      "foundation": "Metal Brushed",
+      "roughness": 0.43,
+      "metallic": 0.9,
+      "wear": 0.05
+    },
+    {
+      "name": "Fabric",
+      "foundation": "Fabric Cotton Jersey",
+      "roughness": 0.91,
+      "metallic": 0,
+      "wear": 0.03
+    },
+    {
+      "name": "Rubber",
+      "foundation": "Rubber Raw",
+      "roughness": 0.79,
+      "metallic": 0,
+      "wear": 0.025
+    },
+    {
+      "name": "Leather",
+      "foundation": "Leather Grain",
+      "roughness": 0.76,
+      "metallic": 0,
+      "wear": 0.07
+    },
+    {
+      "name": "Skin",
+      "foundation": "Skin Human Flat",
+      "roughness": 0.62,
+      "metallic": 0,
+      "wear": 0.012
+    },
+    {
+      "name": "Concrete",
+      "foundation": "Concrete Coarse",
+      "roughness": 0.9,
+      "metallic": 0,
+      "wear": 0.09
+    },
+    {
+      "name": "Asphalt",
+      "foundation": "Concrete Asphalt",
+      "roughness": 0.92,
+      "metallic": 0,
+      "wear": 0.07
+    },
+    {
+      "name": "Paper",
+      "foundation": "Paper Grainy",
+      "roughness": 0.91,
+      "metallic": 0,
+      "wear": 0.025
+    }
+  ],
+  "textures": [
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/Asphalt_BaseColor.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/Asphalt_Normal.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/Asphalt_Roughness.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/Asphalt_Metallic.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/Asphalt_Height.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/Bark_BaseColor.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/Bark_Normal.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/Bark_Roughness.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/Bark_Metallic.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/Bark_Height.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/Concrete_BaseColor.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/Concrete_Normal.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/Concrete_Roughness.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/Concrete_Metallic.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/Concrete_Height.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/Fabric_BaseColor.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/Fabric_Normal.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/Fabric_Roughness.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/Fabric_Metallic.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/Fabric_Height.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/Grass_BaseColor.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/Grass_Normal.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/Grass_Roughness.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/Grass_Metallic.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/Grass_Height.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/Leaf_BaseColor.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/Leaf_Normal.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/Leaf_Roughness.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/Leaf_Metallic.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/Leaf_Height.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/Leather_BaseColor.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/Leather_Normal.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/Leather_Roughness.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/Leather_Metallic.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/Leather_Height.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/Metal_BaseColor.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/Metal_Normal.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/Metal_Roughness.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/Metal_Metallic.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/Metal_Height.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/Paint_BaseColor.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/Paint_Normal.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/Paint_Roughness.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/Paint_Metallic.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/Paint_Height.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/Paper_BaseColor.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/Paper_Normal.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/Paper_Roughness.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/Paper_Metallic.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/Paper_Height.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/Rock_BaseColor.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/Rock_Normal.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/Rock_Roughness.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/Rock_Metallic.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/Rock_Height.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/Rubber_BaseColor.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/Rubber_Normal.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/Rubber_Roughness.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/Rubber_Metallic.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/Rubber_Height.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/Sand_BaseColor.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/Sand_Normal.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/Sand_Roughness.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/Sand_Metallic.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/Sand_Height.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/Skin_BaseColor.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/Skin_Normal.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/Skin_Roughness.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/Skin_Metallic.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/Skin_Height.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/WetSand_BaseColor.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/WetSand_Normal.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/WetSand_Roughness.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/WetSand_Metallic.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/WetSand_Height.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/Wood_BaseColor.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/Wood_Normal.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/Wood_Roughness.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/Wood_Metallic.png",
+    "C:\\Users\\admin\\Desktop\\mayday_unity\\Assets\\MaydayIslands\\Art\\PainterSurfaces/Wood_Height.png"
+  ],
+  "testsExecuted": false,
+  "previewsRendered": false,
+  "visualReviewPerformed": false
+}

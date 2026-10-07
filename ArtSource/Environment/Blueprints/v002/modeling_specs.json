@@ -1,0 +1,248 @@
+{
+  "version": "v002",
+  "date": "2026-10-07",
+  "purpose": "Blueprint only; not integrated into game",
+  "unit": "metre",
+  "page_size": "A3 landscape",
+  "concept": {
+    "major_islands": "uninhabited with former settlement remnants",
+    "small_islands": "natural coast, palms, rocks, driftwood; occasional abandoned camp",
+    "runway_islands": [
+      "I01"
+    ],
+    "access": "sheltered water landing then shore traversal",
+    "supplies": [
+      "wrecks",
+      "washed-up cargo",
+      "abandoned camps"
+    ],
+    "status": "design only; not applied to game"
+  },
+  "geometry_status": "nominal size from existing game; proposed inlet modification",
+  "islet_representatives": [
+    {
+      "code": "S01",
+      "title": "야자 군락섬",
+      "id": "C01-04",
+      "r": 36,
+      "h": 2.3,
+      "rot": 201,
+      "palms": 9,
+      "rocks": 3,
+      "family": "Grove",
+      "note": [
+        "야자수 9그루 / 군락 안에 빈 공간 확보",
+        "자연 군락 / 건물과 인공 포장 없음",
+        "낮은 만과 완만한 해변으로 수상 접근"
+      ]
+    },
+    {
+      "code": "S02",
+      "title": "바위 여울섬",
+      "id": "C01-02",
+      "r": 33,
+      "h": 2.95,
+      "rot": 67,
+      "palms": 5,
+      "rocks": 5,
+      "family": "Stone",
+      "note": [
+        "바위 5개 / 뒤쪽 해안에 무리를 형성",
+        "야자수 5그루로 열대 군도 분위기 유지",
+        "진입 만의 중앙을 비워 바위를 뒤쪽에 배치"
+      ]
+    },
+    {
+      "code": "S03",
+      "title": "표류 해변섬",
+      "id": "C01-03",
+      "r": 25,
+      "h": 3.6,
+      "rot": 134,
+      "palms": 7,
+      "rocks": 3,
+      "family": "Driftwood",
+      "note": [
+        "표류목 4개 / 기존 길이 2.2-4.0 m",
+        "야자수 7그루 / 바위 3개",
+        "표류목·화물은 접근 동선 옆 해변에 배치"
+      ]
+    },
+    {
+      "code": "S04",
+      "title": "버려진 야영섬",
+      "id": "P01-01",
+      "r": 38,
+      "h": 2.6,
+      "rot": 0,
+      "palms": 5,
+      "rocks": 3,
+      "family": "Rest",
+      "note": [
+        "처진 돛천·기운 기둥·낡은 상자 흔적",
+        "야자수 5그루 / 바위 3개",
+        "만에 착수 후 해변을 따라 야영 흔적으로 이동"
+      ]
+    }
+  ],
+  "main_islands": [
+    [
+      "I01",
+      "출발섬",
+      "SUNRISE AIRFIELD",
+      0,
+      0,
+      "폐비행장"
+    ],
+    [
+      "I02",
+      "정비섬",
+      "COPPER WORKS",
+      0,
+      2100,
+      "정비소 잔해"
+    ],
+    [
+      "I03",
+      "표류섬",
+      "DRIFTWOOD BAY",
+      -1800,
+      1400,
+      "난파선"
+    ],
+    [
+      "I04",
+      "등대섬",
+      "THE LAST LIGHT",
+      900,
+      4400,
+      "버려진 등대"
+    ],
+    [
+      "I05",
+      "산호섬",
+      "CORAL REST",
+      1700,
+      1100,
+      "옛 부두 흔적"
+    ],
+    [
+      "I06",
+      "풍차섬",
+      "WINDWARD",
+      -1200,
+      3300,
+      "낡은 풍차"
+    ],
+    [
+      "I07",
+      "채석섬",
+      "QUARRY",
+      -3200,
+      2700,
+      "채석장 흔적"
+    ],
+    [
+      "I08",
+      "관측섬",
+      "SKYWATCH",
+      2600,
+      3000,
+      "폐관측소"
+    ],
+    [
+      "I09",
+      "온실섬",
+      "GREENHOUSE",
+      -1600,
+      5000,
+      "무너진 온실"
+    ]
+  ],
+  "tree_variants": {
+    "T01": {
+      "status": "proposed geometry",
+      "trunk_height": 5.5,
+      "leaf_length": 3.5,
+      "bend_x": -0.6,
+      "leaf_count": 7,
+      "base_diameter": 0.47,
+      "bounds": {
+        "top": [
+          -3.7533910376669404,
+          2.9,
+          -3.412247692640728,
+          3.412247692640728
+        ],
+        "front": [
+          -3.7533910376669404,
+          2.9,
+          -5.7899873734152925,
+          -0.0
+        ],
+        "side": [
+          -3.412247692640728,
+          3.412247692640728,
+          -5.7899873734152925,
+          -0.0
+        ]
+      }
+    },
+    "T02": {
+      "status": "proposed geometry",
+      "trunk_height": 4.4,
+      "leaf_length": 2.8,
+      "bend_x": -0.4,
+      "leaf_count": 7,
+      "base_diameter": 0.4,
+      "bounds": {
+        "top": [
+          -2.922712830133552,
+          2.4,
+          -2.7297981541125824,
+          2.7297981541125824
+        ],
+        "front": [
+          -2.922712830133552,
+          2.4,
+          -4.689987373415293,
+          -0.0
+        ],
+        "side": [
+          -2.7297981541125824,
+          2.7297981541125824,
+          -4.689987373415293,
+          -0.0
+        ]
+      }
+    },
+    "T03": {
+      "status": "proposed geometry",
+      "trunk_height": 5.8,
+      "leaf_length": 3.5,
+      "bend_x": -1.2,
+      "leaf_count": 7,
+      "base_diameter": 0.49,
+      "bounds": {
+        "top": [
+          -4.35339103766694,
+          2.3,
+          -3.412247692640728,
+          3.412247692640728
+        ],
+        "front": [
+          -4.35339103766694,
+          2.3,
+          -6.089987373415292,
+          -0.0
+        ],
+        "side": [
+          -3.412247692640728,
+          3.412247692640728,
+          -6.089987373415292,
+          -0.0
+        ]
+      }
+    }
+  }
+}

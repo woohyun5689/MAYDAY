@@ -1,0 +1,37 @@
+{
+  "plants": [
+    {
+      "family": "B01",
+      "triangles": 11413,
+      "variants": 4
+    },
+    {
+      "family": "B02",
+      "triangles": 11529,
+      "variants": 4
+    },
+    {
+      "family": "W01",
+      "triangles": 7625,
+      "variants": 4
+    },
+    {
+      "family": "P01",
+      "triangles": 6087,
+      "variants": 4
+    },
+    {
+      "family": "U02",
+      "triangles": 11615,
+      "variants": 4
+    },
+    {
+      "family": "U01",
+      "triangles": 6667,
+      "variants": 4
+    }
+  ],
+  "solidCrownsRemoved": true,
+  "testsExecuted": false,
+  "playModeEntered": false
+}

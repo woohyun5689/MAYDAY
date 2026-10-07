@@ -112,6 +112,7 @@ namespace Mayday
     public class WorldSnapshot
     {
         public string version = MaydayRules.Version;
+        public int lootSeed;
         public int revision;
         public AircraftState aircraft = new();
         public List<ItemState> items = new();

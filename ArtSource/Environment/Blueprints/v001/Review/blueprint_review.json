@@ -1,0 +1,12 @@
+{
+  "pdf_pages": 10,
+  "page_size": "A3 landscape",
+  "svg_files": 11,
+  "png_page_previews": 10,
+  "korean_text_extraction": "passed",
+  "svg_xml": "passed",
+  "render_visual_review": "10 pages and overview inspected",
+  "source_reference_hashes": "match manifest at completion",
+  "game_play_or_build_executed": false,
+  "game_integration": false
+}

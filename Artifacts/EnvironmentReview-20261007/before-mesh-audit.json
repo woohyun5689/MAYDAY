@@ -1,0 +1,524 @@
+[
+  {
+    "code": "I01",
+    "triangles": 25438,
+    "boundary_edges": 8,
+    "nonmanifold_edges": 0,
+    "duplicate_triangles": 0,
+    "degenerate_triangles": 0,
+    "flat_runway_faces": 2384
+  },
+  {
+    "code": "I02",
+    "triangles": 16272,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "duplicate_triangles": 0,
+    "degenerate_triangles": 0,
+    "flat_runway_faces": 0
+  },
+  {
+    "code": "I03",
+    "triangles": 9972,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "duplicate_triangles": 0,
+    "degenerate_triangles": 0,
+    "flat_runway_faces": 0
+  },
+  {
+    "code": "I04",
+    "triangles": 11448,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "duplicate_triangles": 0,
+    "degenerate_triangles": 0,
+    "flat_runway_faces": 0
+  },
+  {
+    "code": "I05",
+    "triangles": 14760,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "duplicate_triangles": 0,
+    "degenerate_triangles": 0,
+    "flat_runway_faces": 0
+  },
+  {
+    "code": "I06",
+    "triangles": 22954,
+    "boundary_edges": 8,
+    "nonmanifold_edges": 0,
+    "duplicate_triangles": 0,
+    "degenerate_triangles": 0,
+    "flat_runway_faces": 1583
+  },
+  {
+    "code": "I07",
+    "triangles": 23292,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "duplicate_triangles": 0,
+    "degenerate_triangles": 0,
+    "flat_runway_faces": 0
+  },
+  {
+    "code": "I08",
+    "triangles": 20376,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "duplicate_triangles": 0,
+    "degenerate_triangles": 0,
+    "flat_runway_faces": 0
+  },
+  {
+    "code": "I09",
+    "triangles": 31450,
+    "boundary_edges": 8,
+    "nonmanifold_edges": 0,
+    "duplicate_triangles": 0,
+    "degenerate_triangles": 0,
+    "flat_runway_faces": 1947
+  },
+  {
+    "code": "S01",
+    "triangles": 1196,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "duplicate_triangles": 0,
+    "degenerate_triangles": 0,
+    "flat_runway_faces": 0
+  },
+  {
+    "code": "S02",
+    "triangles": 592,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "duplicate_triangles": 0,
+    "degenerate_triangles": 0,
+    "flat_runway_faces": 0
+  },
+  {
+    "code": "S03",
+    "triangles": 636,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "duplicate_triangles": 0,
+    "degenerate_triangles": 0,
+    "flat_runway_faces": 0
+  },
+  {
+    "code": "S04",
+    "triangles": 1060,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "duplicate_triangles": 0,
+    "degenerate_triangles": 0,
+    "flat_runway_faces": 0
+  },
+  {
+    "code": "S05",
+    "triangles": 1800,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "duplicate_triangles": 0,
+    "degenerate_triangles": 0,
+    "flat_runway_faces": 0
+  },
+  {
+    "code": "S06",
+    "triangles": 1400,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "duplicate_triangles": 0,
+    "degenerate_triangles": 0,
+    "flat_runway_faces": 0
+  },
+  {
+    "code": "S07",
+    "triangles": 1964,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "duplicate_triangles": 0,
+    "degenerate_triangles": 0,
+    "flat_runway_faces": 0
+  },
+  {
+    "code": "S08",
+    "triangles": 1680,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "duplicate_triangles": 0,
+    "degenerate_triangles": 0,
+    "flat_runway_faces": 0
+  },
+  {
+    "code": "S09",
+    "triangles": 1840,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "duplicate_triangles": 0,
+    "degenerate_triangles": 0,
+    "flat_runway_faces": 0
+  },
+  {
+    "code": "S10",
+    "triangles": 736,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "duplicate_triangles": 0,
+    "degenerate_triangles": 0,
+    "flat_runway_faces": 0
+  },
+  {
+    "code": "S11",
+    "triangles": 1056,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "duplicate_triangles": 0,
+    "degenerate_triangles": 0,
+    "flat_runway_faces": 0
+  },
+  {
+    "code": "S12",
+    "triangles": 948,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "duplicate_triangles": 0,
+    "degenerate_triangles": 0,
+    "flat_runway_faces": 0
+  },
+  {
+    "code": "S13",
+    "triangles": 780,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "duplicate_triangles": 0,
+    "degenerate_triangles": 0,
+    "flat_runway_faces": 0
+  },
+  {
+    "code": "S14",
+    "triangles": 1412,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "duplicate_triangles": 0,
+    "degenerate_triangles": 0,
+    "flat_runway_faces": 0
+  },
+  {
+    "code": "S15",
+    "triangles": 916,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "duplicate_triangles": 0,
+    "degenerate_triangles": 0,
+    "flat_runway_faces": 0
+  },
+  {
+    "code": "S16",
+    "triangles": 1588,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "duplicate_triangles": 0,
+    "degenerate_triangles": 0,
+    "flat_runway_faces": 0
+  },
+  {
+    "code": "S17",
+    "triangles": 1892,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "duplicate_triangles": 0,
+    "degenerate_triangles": 0,
+    "flat_runway_faces": 0
+  },
+  {
+    "code": "S18",
+    "triangles": 1416,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "duplicate_triangles": 0,
+    "degenerate_triangles": 0,
+    "flat_runway_faces": 0
+  },
+  {
+    "code": "S19",
+    "triangles": 1684,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "duplicate_triangles": 0,
+    "degenerate_triangles": 0,
+    "flat_runway_faces": 0
+  },
+  {
+    "code": "S20",
+    "triangles": 1044,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "duplicate_triangles": 0,
+    "degenerate_triangles": 0,
+    "flat_runway_faces": 0
+  },
+  {
+    "code": "S21",
+    "triangles": 1284,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "duplicate_triangles": 0,
+    "degenerate_triangles": 0,
+    "flat_runway_faces": 0
+  },
+  {
+    "code": "S23",
+    "triangles": 1084,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "duplicate_triangles": 0,
+    "degenerate_triangles": 0,
+    "flat_runway_faces": 0
+  },
+  {
+    "code": "S24",
+    "triangles": 1536,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "duplicate_triangles": 0,
+    "degenerate_triangles": 0,
+    "flat_runway_faces": 0
+  },
+  {
+    "code": "S25",
+    "triangles": 1036,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "duplicate_triangles": 0,
+    "degenerate_triangles": 0,
+    "flat_runway_faces": 0
+  },
+  {
+    "code": "S26",
+    "triangles": 932,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "duplicate_triangles": 0,
+    "degenerate_triangles": 0,
+    "flat_runway_faces": 0
+  },
+  {
+    "code": "S29",
+    "triangles": 940,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "duplicate_triangles": 0,
+    "degenerate_triangles": 0,
+    "flat_runway_faces": 0
+  },
+  {
+    "code": "S30",
+    "triangles": 684,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "duplicate_triangles": 0,
+    "degenerate_triangles": 0,
+    "flat_runway_faces": 0
+  },
+  {
+    "code": "S32",
+    "triangles": 928,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "duplicate_triangles": 0,
+    "degenerate_triangles": 0,
+    "flat_runway_faces": 0
+  },
+  {
+    "code": "S33",
+    "triangles": 1416,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "duplicate_triangles": 0,
+    "degenerate_triangles": 0,
+    "flat_runway_faces": 0
+  },
+  {
+    "code": "S34",
+    "triangles": 1212,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "duplicate_triangles": 0,
+    "degenerate_triangles": 0,
+    "flat_runway_faces": 0
+  },
+  {
+    "code": "S35",
+    "triangles": 2120,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "duplicate_triangles": 0,
+    "degenerate_triangles": 0,
+    "flat_runway_faces": 0
+  },
+  {
+    "code": "S36",
+    "triangles": 2320,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "duplicate_triangles": 0,
+    "degenerate_triangles": 0,
+    "flat_runway_faces": 0
+  },
+  {
+    "code": "S37",
+    "triangles": 1996,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "duplicate_triangles": 0,
+    "degenerate_triangles": 0,
+    "flat_runway_faces": 0
+  },
+  {
+    "code": "S38",
+    "triangles": 2300,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "duplicate_triangles": 0,
+    "degenerate_triangles": 0,
+    "flat_runway_faces": 0
+  },
+  {
+    "code": "S39",
+    "triangles": 2292,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "duplicate_triangles": 0,
+    "degenerate_triangles": 0,
+    "flat_runway_faces": 0
+  },
+  {
+    "code": "S40",
+    "triangles": 1380,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "duplicate_triangles": 0,
+    "degenerate_triangles": 0,
+    "flat_runway_faces": 0
+  },
+  {
+    "code": "S41",
+    "triangles": 1388,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "duplicate_triangles": 0,
+    "degenerate_triangles": 0,
+    "flat_runway_faces": 0
+  },
+  {
+    "code": "S42",
+    "triangles": 984,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "duplicate_triangles": 0,
+    "degenerate_triangles": 0,
+    "flat_runway_faces": 0
+  },
+  {
+    "code": "S43",
+    "triangles": 736,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "duplicate_triangles": 0,
+    "degenerate_triangles": 0,
+    "flat_runway_faces": 0
+  },
+  {
+    "code": "S44",
+    "triangles": 1224,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "duplicate_triangles": 0,
+    "degenerate_triangles": 0,
+    "flat_runway_faces": 0
+  },
+  {
+    "code": "S45",
+    "triangles": 2072,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "duplicate_triangles": 0,
+    "degenerate_triangles": 0,
+    "flat_runway_faces": 0
+  },
+  {
+    "code": "S46",
+    "triangles": 1728,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "duplicate_triangles": 0,
+    "degenerate_triangles": 0,
+    "flat_runway_faces": 0
+  },
+  {
+    "code": "S48",
+    "triangles": 1740,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "duplicate_triangles": 0,
+    "degenerate_triangles": 0,
+    "flat_runway_faces": 0
+  },
+  {
+    "code": "S49",
+    "triangles": 1808,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "duplicate_triangles": 0,
+    "degenerate_triangles": 0,
+    "flat_runway_faces": 0
+  },
+  {
+    "code": "S50",
+    "triangles": 2328,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "duplicate_triangles": 0,
+    "degenerate_triangles": 0,
+    "flat_runway_faces": 0
+  },
+  {
+    "code": "S51",
+    "triangles": 1740,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "duplicate_triangles": 0,
+    "degenerate_triangles": 0,
+    "flat_runway_faces": 0
+  },
+  {
+    "code": "S52",
+    "triangles": 1980,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "duplicate_triangles": 0,
+    "degenerate_triangles": 0,
+    "flat_runway_faces": 0
+  },
+  {
+    "code": "S53",
+    "triangles": 2040,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "duplicate_triangles": 0,
+    "degenerate_triangles": 0,
+    "flat_runway_faces": 0
+  },
+  {
+    "code": "S54",
+    "triangles": 1356,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "duplicate_triangles": 0,
+    "degenerate_triangles": 0,
+    "flat_runway_faces": 0
+  }
+]

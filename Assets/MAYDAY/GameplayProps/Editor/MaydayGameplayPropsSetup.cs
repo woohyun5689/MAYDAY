@@ -204,6 +204,7 @@ namespace Mayday.GameplayProps.Editor
                 material.SetFloat("_Surface", 0); material.SetFloat("_Cull", (float)CullMode.Back);
                 material.SetFloat("_ZWrite", 1); material.renderQueue = (int)RenderQueue.Geometry;
                 material.enableInstancing = true;
+                global::Mayday.Editor.MaydayAllModelSurfaces.ConfigureModeled(material,path);
                 EditorUtility.SetDirty(material); result.Add(spec.name, material);
             }
             return result;

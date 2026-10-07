@@ -1,0 +1,50 @@
+﻿코드,이름,지형 계열,교목 수,육지 조각 수,전체 폭 m,전체 깊이 m,전체 높이 m (수중 받침 포함),삼각형 수 (배치 포함),Blender,GLB
+S01,쌍둔덕 숲섬,확정 원본 4종,80,1,81.054,45.0,31.848,37191,Models/MAYDAY_S01.blend,Exports/MAYDAY_S01.glb
+S02,세 기둥 암초섬,확정 원본 4종,0,3,65.0,36.0,36.198,592,Models/MAYDAY_S02.blend,Exports/MAYDAY_S02.glb
+S03,갈고리 모래톱,확정 원본 4종,3,2,102.0,29.0,14.262,2207,Models/MAYDAY_S03.blend,Exports/MAYDAY_S03.glb
+S04,초승달 야영섬,확정 원본 4종,49,1,79.028,53.0,28.466,22055,Models/MAYDAY_S04.blend,Exports/MAYDAY_S04.glb
+S05,세곶 숲섬,숲섬,68,1,79.0,69.0,24.828,34609,Models/MAYDAY_S05.blend,Exports/MAYDAY_S05.glb
+S06,긴등 숲섬,숲섬,60,1,98.0,38.0,30.305,29754,Models/MAYDAY_S06.blend,Exports/MAYDAY_S06.glb
+S07,부채 숲섬,숲섬,74,1,75.0,63.0,27.167,37832,Models/MAYDAY_S07.blend,Exports/MAYDAY_S07.glb
+S08,한쪽턱 숲섬,숲섬,63,1,75.0,54.0,32.488,31633,Models/MAYDAY_S08.blend,Exports/MAYDAY_S08.glb
+S09,갈래잎 숲섬,숲섬,56,1,78.0,66.194,27.698,26815,Models/MAYDAY_S09.blend,Exports/MAYDAY_S09.glb
+S10,굽이 사주,모래·자갈 사주,4,1,90.991,37.003,12.407,2523,Models/MAYDAY_S10.blend,Exports/MAYDAY_S10.glb
+S11,새부리 모래섬,모래·자갈 사주,7,1,80.0,45.0,14.778,4812,Models/MAYDAY_S11.blend,Exports/MAYDAY_S11.glb
+S12,쌍꼬리 모래섬,모래·자갈 사주,6,1,66.0,47.0,14.041,3795,Models/MAYDAY_S12.blend,Exports/MAYDAY_S12.glb
+S13,세마디 자갈톱,모래·자갈 사주,5,1,88.956,31.351,14.071,3166,Models/MAYDAY_S13.blend,Exports/MAYDAY_S13.glb
+S14,부채꼬리 사주,모래·자갈 사주,3,1,84.0,62.0,14.643,3096,Models/MAYDAY_S14.blend,Exports/MAYDAY_S14.glb
+S15,칼날 암벽섬,절벽·암반,0,1,84.0,30.0,31.85,916,Models/MAYDAY_S15.blend,Exports/MAYDAY_S15.glb
+S16,두 단 절벽섬,절벽·암반,4,1,68.0,60.0,28.0,3577,Models/MAYDAY_S16.blend,Exports/MAYDAY_S16.glb
+S17,방패 바위섬,절벽·암반,0,1,72.0,67.0,30.467,1892,Models/MAYDAY_S17.blend,Exports/MAYDAY_S17.glb
+S18,톱니 능선섬,절벽·암반,2,1,70.0,60.0,32.939,2414,Models/MAYDAY_S18.blend,Exports/MAYDAY_S18.glb
+S19,경사 암반섬,절벽·암반,6,1,83.0,52.0,31.644,4780,Models/MAYDAY_S19.blend,Exports/MAYDAY_S19.glb
+S20,낮은 돌출곶 만섬,석호·산호 만,38,1,87.86,55.242,16.349,17482,Models/MAYDAY_S20.blend,Exports/MAYDAY_S20.glb
+S21,좁은 입구 만섬,석호·산호 만,42,1,70.205,68.56,15.034,17368,Models/MAYDAY_S21.blend,Exports/MAYDAY_S21.glb
+S23,엇갈린 두 만섬,석호·산호 만,34,2,80.911,50.088,15.01,14471,Models/MAYDAY_S23.blend,Exports/MAYDAY_S23.glb
+S24,쐐기곶 석호섬,석호·산호 만,48,3,91.337,67.201,23.48,22653,Models/MAYDAY_S24.blend,Exports/MAYDAY_S24.glb
+S25,세 언덕 연결섬,좁은 목으로 연결된 섬,60,1,84.557,45.615,24.918,28339,Models/MAYDAY_S25.blend,Exports/MAYDAY_S25.glb
+S26,굽은 목 숲섬,좁은 목으로 연결된 섬,54,1,70.259,61.712,16.88,23131,Models/MAYDAY_S26.blend,Exports/MAYDAY_S26.glb
+S29,길쭉한 구슬섬,좁은 목으로 연결된 섬,45,1,102.05,27.971,23.025,20764,Models/MAYDAY_S29.blend,Exports/MAYDAY_S29.glb
+S30,쌍봉 암초,분리된 암주 군도,0,2,59.854,35.279,25.522,684,Models/MAYDAY_S30.blend,Exports/MAYDAY_S30.glb
+S32,사선 네 암주,분리된 암주 군도,0,4,82.621,61.426,28.907,928,Models/MAYDAY_S32.blend,Exports/MAYDAY_S32.glb
+S33,갈라진 암벽 군도,분리된 암주 군도,0,5,87.0,67.0,36.6,1416,Models/MAYDAY_S33.blend,Exports/MAYDAY_S33.glb
+S34,일곱 바위 군도,분리된 암주 군도,0,7,86.691,53.678,31.936,1212,Models/MAYDAY_S34.blend,Exports/MAYDAY_S34.glb
+S35,갈라진 물길섬,수로·습지,65,1,81.602,64.176,24.765,31497,Models/MAYDAY_S35.blend,Exports/MAYDAY_S35.glb
+S36,세갈래 습지섬,수로·습지,74,1,80.0,68.575,17.777,35499,Models/MAYDAY_S36.blend,Exports/MAYDAY_S36.glb
+S37,굽이 수로섬,수로·습지,68,1,88.242,52.114,22.041,32490,Models/MAYDAY_S37.blend,Exports/MAYDAY_S37.glb
+S38,굽은 횡단 물길섬,수로·습지,76,1,83.0,65.0,22.109,36941,Models/MAYDAY_S38.blend,Exports/MAYDAY_S38.glb
+S39,물길 삼각주섬,수로·습지,60,1,77.0,72.0,22.448,29587,Models/MAYDAY_S39.blend,Exports/MAYDAY_S39.glb
+S40,깎인 돌판 여울,낮은 여울,0,2,84.673,49.0,6.37,1380,Models/MAYDAY_S40.blend,Exports/MAYDAY_S40.glb
+S41,길쭉한 돌판 여울,낮은 여울,1,1,93.0,34.0,10.862,1997,Models/MAYDAY_S41.blend,Exports/MAYDAY_S41.glb
+S42,부서진 산호 띠,낮은 여울,0,3,78.424,52.798,6.213,984,Models/MAYDAY_S42.blend,Exports/MAYDAY_S42.glb
+S43,발자국 자갈 군도,낮은 여울,0,4,85.384,49.485,6.607,736,Models/MAYDAY_S43.blend,Exports/MAYDAY_S43.glb
+S44,빗살 산호 여울,낮은 여울,2,1,82.0,45.0,14.108,2222,Models/MAYDAY_S44.blend,Exports/MAYDAY_S44.glb
+S45,세 손가락 만섬,깊은 만·곶,46,1,84.641,69.0,30.622,22707,Models/MAYDAY_S45.blend,Exports/MAYDAY_S45.glb
+S46,쌍갈래 협만섬,깊은 만·곶,51,1,79.346,69.23,26.306,24433,Models/MAYDAY_S46.blend,Exports/MAYDAY_S46.glb
+S48,지그재그 곶섬,깊은 만·곶,48,1,82.0,60.0,24.693,23832,Models/MAYDAY_S48.blend,Exports/MAYDAY_S48.glb
+S49,게발 해안섬,깊은 만·곶,57,1,79.0,68.0,29.028,28126,Models/MAYDAY_S49.blend,Exports/MAYDAY_S49.glb
+S50,작은 분화구섬,봉우리·분화구,8,1,79.0,71.0,30.377,6115,Models/MAYDAY_S50.blend,Exports/MAYDAY_S50.glb
+S51,안부 두 봉우리섬,봉우리·분화구,29,1,86.0,50.0,34.905,15243,Models/MAYDAY_S51.blend,Exports/MAYDAY_S51.glb
+S52,세 능선 봉우리섬,봉우리·분화구,32,1,83.0,71.0,36.825,17318,Models/MAYDAY_S52.blend,Exports/MAYDAY_S52.glb
+S53,한쪽 절벽 산섬,봉우리·분화구,19,1,78.0,71.0,40.329,11387,Models/MAYDAY_S53.blend,Exports/MAYDAY_S53.glb
+S54,무너진 분화구섬,봉우리·분화구,12,1,73.48,64.168,33.486,6757,Models/MAYDAY_S54.blend,Exports/MAYDAY_S54.glb

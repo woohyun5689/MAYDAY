@@ -1,0 +1,235 @@
+{
+  "small_islands": 54,
+  "new_islands": 50,
+  "approved_preserved": [
+    "S01",
+    "S02",
+    "S03",
+    "S04"
+  ],
+  "blender_files": 54,
+  "glb_files": 54,
+  "renders": 108,
+  "terrain_closed_manifold": 54,
+  "glb_reimport_pass": 54,
+  "game_integration": false,
+  "large_islands": "Approved v002 unchanged",
+  "files": [
+    {
+      "code": "S01",
+      "glb_sha256": "9a6ed048390379428ad199520ac9bf7ace883744b64c663917999d3fe519f897"
+    },
+    {
+      "code": "S02",
+      "glb_sha256": "0698dc995b7c04f365aeef653419a22a9077452bfa4fb5ed15a16eb84a08c127"
+    },
+    {
+      "code": "S03",
+      "glb_sha256": "5a9b5215563681bf9d6c9e4532d8a7fe85cdbf67d8b891472c0e15adccaea84e"
+    },
+    {
+      "code": "S04",
+      "glb_sha256": "1b5b80b72b61e9b46b9c4c874751ce3bd6604506ab2cb165c9accea96b64e167"
+    },
+    {
+      "code": "S05",
+      "glb_sha256": "ab8fb5c7275061568f258dfa6bcd535a75e426b8ef8080d26b4505e948365fe9"
+    },
+    {
+      "code": "S06",
+      "glb_sha256": "4e1a4fccb8f8d18d88738942c9f062d04c083985ec9b7834c2e17d3032386bd2"
+    },
+    {
+      "code": "S07",
+      "glb_sha256": "e3c61e05b8283ab763491c127cd7b2ab1c902497a155e37688d02abb0cfa55a2"
+    },
+    {
+      "code": "S08",
+      "glb_sha256": "de3b3239f4dbef5bd06790c86ff32f26ce640bbce95cd7c2b65d70196d93db70"
+    },
+    {
+      "code": "S09",
+      "glb_sha256": "1d152d1a1f953f36f78350f3ac3fa4ef34cc1c4fb910e25c73095fe67ef2295c"
+    },
+    {
+      "code": "S10",
+      "glb_sha256": "ba09e74bbe6a850c4b9a8773cb941c03f6b68a7431ef69cd52b1b37a7a1b9aec"
+    },
+    {
+      "code": "S11",
+      "glb_sha256": "fdebab4e6204a2a7df87bf49380bd2b8a54be4e761d365e60f913ad081039653"
+    },
+    {
+      "code": "S12",
+      "glb_sha256": "a5523f56ab987126cc4cc5537f7f018f26fd3f3e5ad183e49cdbc2ffcd9e4ac1"
+    },
+    {
+      "code": "S13",
+      "glb_sha256": "111d1245c68bc35a8dd9ea2eedc5199f8db7f2566f6dd51a104d76af4cc1644c"
+    },
+    {
+      "code": "S14",
+      "glb_sha256": "b772e32355e156c691ff24f44f7ceec60495799654db7c7c4af870e63101386c"
+    },
+    {
+      "code": "S15",
+      "glb_sha256": "103cb72c32ac6c45246e5c152bdf2ec1e00bc043821655504b603cd646f42d5d"
+    },
+    {
+      "code": "S16",
+      "glb_sha256": "e7a8304cdf8c51faf38b667eb96afd663e699139ad611bae59547dd0d2d57c67"
+    },
+    {
+      "code": "S17",
+      "glb_sha256": "b9c54219b07d32042c46fb1ba57e8d6b7f63561f432d4b9d4ab59244332ce0e7"
+    },
+    {
+      "code": "S18",
+      "glb_sha256": "74209537165fedaa660adbede75ed576a847fef44019284e0c9f48566f8ca3c6"
+    },
+    {
+      "code": "S19",
+      "glb_sha256": "9a99827d2528f396ad441470cbf5fc25b3686457e492db7dff8241b3275718e7"
+    },
+    {
+      "code": "S20",
+      "glb_sha256": "f6bb985fd515cc719ee6b7d5f5edeb850557e99c55a4957e9059c4555e3077ef"
+    },
+    {
+      "code": "S21",
+      "glb_sha256": "97f7ca61f6fe21ec0e8b32fc47be0150c0cef02b9320e405604da475f026c21b"
+    },
+    {
+      "code": "S22",
+      "glb_sha256": "6aa0d6d184c3d3ec46f39a55b586ace683b67b70989c049c1447e69657c436ec"
+    },
+    {
+      "code": "S23",
+      "glb_sha256": "8121f42e7b447a9165d78f05f8794fc1d4de0c05b170420d777af80303b6e6a9"
+    },
+    {
+      "code": "S24",
+      "glb_sha256": "7a2a1e94854f02b369d3a9199e635f3b0dee0c9406b371fed08dae1a2e15de44"
+    },
+    {
+      "code": "S25",
+      "glb_sha256": "09edbe0e37a3686274911878a2e90f1fdd22d05b6e077eefd2dd50248d9d10e0"
+    },
+    {
+      "code": "S26",
+      "glb_sha256": "514d76f6fb62280a1f801a5b2f84d52f57c84c65677b066cd35e1a1b0e73d20c"
+    },
+    {
+      "code": "S27",
+      "glb_sha256": "8e276780e888590191a623b756d120146773b914b82ff0f8fb000ea77bf6c474"
+    },
+    {
+      "code": "S28",
+      "glb_sha256": "1459d43cae0e4400faa954d36f4d19da8abbd3376e80b1a56790a66176cbd419"
+    },
+    {
+      "code": "S29",
+      "glb_sha256": "0e867b5b129a25523aca6c556fc5cd7e29fb97fe837da18854dc9244eeb6b4e9"
+    },
+    {
+      "code": "S30",
+      "glb_sha256": "214c73bff3f4ad1890cebf8322639b57adb79f556e14bea9dc4fcde17159793d"
+    },
+    {
+      "code": "S31",
+      "glb_sha256": "bf0957f1e7b67e7d86303c0a935069a50965714c35339ad534edb808343f489b"
+    },
+    {
+      "code": "S32",
+      "glb_sha256": "0e6b2ab9e169f077f850a23b8e3a79f6f366926be6cd1b4712d5215368ce6cc0"
+    },
+    {
+      "code": "S33",
+      "glb_sha256": "f0fbd0bb44cc9999c2f96665507a9ef34a82c2e6a4a5c38471ae7ef651fc95b2"
+    },
+    {
+      "code": "S34",
+      "glb_sha256": "1ac81713cb70fb2f67983e44007e8f90f882f61189ef72a28da6afae57e1a6b3"
+    },
+    {
+      "code": "S35",
+      "glb_sha256": "87ac7bad147caedbc19ac1e8367c651eebb707dceedcc47ccdb5284c86486287"
+    },
+    {
+      "code": "S36",
+      "glb_sha256": "83ba763a7b7b03400a8d060b3d51fc306a85ca3fbc93184f7d863fad0af1cc31"
+    },
+    {
+      "code": "S37",
+      "glb_sha256": "0a79bf1fb05d1932a6e77100ec2648d577c832267eb376ffe38ef8b3d06edba3"
+    },
+    {
+      "code": "S38",
+      "glb_sha256": "fe7b2d148ea4e13fdc829dc605fbc77812d2b41e68eba655f78c222901670ced"
+    },
+    {
+      "code": "S39",
+      "glb_sha256": "940cb79d30fd887acbd4653d9f4aec5784a78caa1166c31c54857cd7890df0eb"
+    },
+    {
+      "code": "S40",
+      "glb_sha256": "034fea5b14aa588ee9015a048a6aed16f7f7b35e5ac880aa93b582c60fffbad9"
+    },
+    {
+      "code": "S41",
+      "glb_sha256": "72c183dc7be75d1b6b75b606981e3ed2e6066e19cad562896f5e109b545509e8"
+    },
+    {
+      "code": "S42",
+      "glb_sha256": "0fffd7e197d319e53af92b0854d893f5bc427a2c276c7f145982270761b84367"
+    },
+    {
+      "code": "S43",
+      "glb_sha256": "14a352812ec5e22baac15ee4b71c5979007ec2ff0bfc70f83b626818f98d4802"
+    },
+    {
+      "code": "S44",
+      "glb_sha256": "7f750750aaa825a8772d9321e1ab9180157aec4a273d1212e4b35660ec0148c2"
+    },
+    {
+      "code": "S45",
+      "glb_sha256": "fe65662440b495fc6fc535e50f6dcb629ef6797b3f045b59f6c06641801dba8c"
+    },
+    {
+      "code": "S46",
+      "glb_sha256": "595ccb2a118a295e73d289881beafbf96bfc30ecc736eb3a56ab8217cdecec92"
+    },
+    {
+      "code": "S47",
+      "glb_sha256": "d8fa161e984e24369963f492b40fdfdd07ffa47a2b65a9b81e685ba5f5d16107"
+    },
+    {
+      "code": "S48",
+      "glb_sha256": "7b2e66f7875e86f661a30ea95a2147beabad50b9887cd924b81e2649d0c5f3bd"
+    },
+    {
+      "code": "S49",
+      "glb_sha256": "2229ec6fb8eddf0b25db0ebcaad8d005a591e4071eda2ab371b048dcca83bbde"
+    },
+    {
+      "code": "S50",
+      "glb_sha256": "d20a3800be36ec226c79a68b97901d1155fb7be91b870aec649e8f01cfcd333b"
+    },
+    {
+      "code": "S51",
+      "glb_sha256": "0d20e9a9567fbca41d375921175b283614852f5046232d11b98f260c3931879d"
+    },
+    {
+      "code": "S52",
+      "glb_sha256": "79350a048596e99f8a01830d9559a279e47e2aaf36e63eb207036b9ad163ed62"
+    },
+    {
+      "code": "S53",
+      "glb_sha256": "5e625d607c45a43921a62f0f82fd02efa4fc78f2f2c3ea3438d3e79aa203fc56"
+    },
+    {
+      "code": "S54",
+      "glb_sha256": "b493bdc97011c2961b04aa30b873a5adcc51f315ea9e7af7b8055d94f580d564"
+    }
+  ]
+}

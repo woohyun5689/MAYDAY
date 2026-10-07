@@ -1,0 +1,16 @@
+{
+  "saved": true,
+  "saveMethod": "Unity lighting source authoring",
+  "lightsAuthored": 4,
+  "foliageMaterialsAuthored": 1,
+  "sunHeight": 500,
+  "sunIntensity": 1.3,
+  "bloomIntensity": 0.015,
+  "bloomThreshold": 1.8,
+  "tonemapping": "ACES",
+  "testsExecuted": false,
+  "previewsRendered": false,
+  "visualReviewPerformed": false,
+  "playModeEntered": false,
+  "completedUtc": "2026-10-07T07:36:16.248508+00:00"
+}

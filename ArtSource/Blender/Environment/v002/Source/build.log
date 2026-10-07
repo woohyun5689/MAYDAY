@@ -1,0 +1,666 @@
+C:\Users\admin\Desktop\MAYDAY\ArtSource\Blender\Environment\v002\Source\build_models.py:18: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m=bpy.data.materials.new('ENV_'+h[1:]);m.diffuse_color=rgba;m.use_nodes=True
+Reloading external rigs...
+Reloading external metarigs...
+INFO Draco mesh compression is available, use library at C:\Program Files\Blender Foundation\Blender 5.1\5.1\scripts\addons_core\io_scene_gltf2\extern_draco.dll
+10:49:47 | INFO: Starting glTF 2.0 export
+10:49:47 | INFO: Extracting primitive: VEG_P01
+10:49:47 | INFO: Primitives created: 4
+10:49:47 | INFO: Finished glTF 2.0 export in 0.06340551376342773 s
+00:04.344  render           | Saved: 'C:\Users\admin\Desktop\MAYDAY\ArtSource\Blender\Environment\v002\Preview\P01.png'
+
+Info: Saved as "MAYDAY_P01.blend"
+ASSET_COMPLETE P01
+10:49:48 | INFO: Starting glTF 2.0 export
+10:49:48 | INFO: Extracting primitive: VEG_B01
+10:49:48 | INFO: Primitives created: 20
+10:49:48 | INFO: Finished glTF 2.0 export in 0.037073612213134766 s
+00:04.469  render           | Saved: 'C:\Users\admin\Desktop\MAYDAY\ArtSource\Blender\Environment\v002\Preview\B01.png'
+
+Info: Saved as "MAYDAY_B01.blend"
+ASSET_COMPLETE B01
+10:49:48 | INFO: Starting glTF 2.0 export
+10:49:48 | INFO: Extracting primitive: VEG_B02
+10:49:48 | INFO: Primitives created: 20
+10:49:48 | INFO: Finished glTF 2.0 export in 0.03755044937133789 s
+00:04.594  render           | Saved: 'C:\Users\admin\Desktop\MAYDAY\ArtSource\Blender\Environment\v002\Preview\B02.png'
+
+Info: Saved as "MAYDAY_B02.blend"
+ASSET_COMPLETE B02
+10:49:49 | INFO: Starting glTF 2.0 export
+10:49:49 | INFO: Extracting primitive: VEG_W01
+10:49:49 | INFO: Primitives created: 20
+10:49:49 | INFO: Finished glTF 2.0 export in 0.037593841552734375 s
+00:04.735  render           | Saved: 'C:\Users\admin\Desktop\MAYDAY\ArtSource\Blender\Environment\v002\Preview\W01.png'
+
+Info: Saved as "MAYDAY_W01.blend"
+ASSET_COMPLETE W01
+10:49:49 | INFO: Starting glTF 2.0 export
+10:49:49 | INFO: Extracting primitive: VEG_U01
+10:49:49 | INFO: Primitives created: 21
+10:49:49 | INFO: Finished glTF 2.0 export in 0.040567636489868164 s
+00:04.860  render           | Saved: 'C:\Users\admin\Desktop\MAYDAY\ArtSource\Blender\Environment\v002\Preview\U01.png'
+
+Info: Saved as "MAYDAY_U01.blend"
+ASSET_COMPLETE U01
+10:49:49 | INFO: Starting glTF 2.0 export
+10:49:49 | INFO: Extracting primitive: VEG_U02
+10:49:49 | INFO: Primitives created: 12
+10:49:49 | INFO: Finished glTF 2.0 export in 0.02329730987548828 s
+00:04.985  render           | Saved: 'C:\Users\admin\Desktop\MAYDAY\ArtSource\Blender\Environment\v002\Preview\U02.png'
+
+Info: Saved as "MAYDAY_U02.blend"
+ASSET_COMPLETE U02
+10:49:49 | INFO: Starting glTF 2.0 export
+10:49:49 | INFO: Extracting primitive: VEG_B01
+10:49:49 | INFO: Primitives created: 20
+10:49:49 | INFO: Extracting primitive: VEG_B02
+10:49:49 | INFO: Primitives created: 20
+10:49:49 | INFO: Extracting primitive: VEG_P01
+10:49:49 | INFO: Primitives created: 4
+10:49:49 | INFO: Extracting primitive: S01_Terrain
+10:49:49 | INFO: Primitives created: 7
+10:49:49 | INFO: Extracting primitive: VEG_U01
+10:49:49 | INFO: Primitives created: 21
+10:49:49 | INFO: Extracting primitive: VEG_U02
+10:49:49 | INFO: Primitives created: 12
+10:49:49 | INFO: Extracting primitive: VEG_W01
+10:49:49 | INFO: Primitives created: 20
+10:49:49 | INFO: Finished glTF 2.0 export in 0.2509639263153076 s
+00:05.469  render           | Saved: 'C:\Users\admin\Desktop\MAYDAY\ArtSource\Blender\Environment\v002\Preview\S01.png'
+00:05.610  render           | Saved: 'C:\Users\admin\Desktop\MAYDAY\ArtSource\Blender\Environment\v002\Preview\S01_Top.png'
+
+Info: Saved as "MAYDAY_S01.blend"
+ASSET_COMPLETE S01
+10:49:50 | INFO: Starting glTF 2.0 export
+10:49:50 | INFO: Extracting primitive: S02_Terrain
+10:49:50 | INFO: Primitives created: 4
+10:49:50 | INFO: Finished glTF 2.0 export in 0.011044502258300781 s
+00:05.781  render           | Saved: 'C:\Users\admin\Desktop\MAYDAY\ArtSource\Blender\Environment\v002\Preview\S02.png'
+00:05.891  render           | Saved: 'C:\Users\admin\Desktop\MAYDAY\ArtSource\Blender\Environment\v002\Preview\S02_Top.png'
+
+Info: Saved as "MAYDAY_S02.blend"
+ASSET_COMPLETE S02
+10:49:50 | INFO: Starting glTF 2.0 export
+10:49:50 | INFO: Extracting primitive: Icosphere
+10:49:50 | INFO: Primitives created: 1
+10:49:50 | INFO: Extracting primitive: Icosphere.001
+10:49:50 | INFO: Primitives created: 1
+10:49:50 | INFO: Extracting primitive: Icosphere.002
+10:49:50 | INFO: Primitives created: 1
+10:49:50 | INFO: Extracting primitive: Icosphere.003
+10:49:50 | INFO: Primitives created: 1
+10:49:50 | INFO: Extracting primitive: Icosphere.004
+10:49:50 | INFO: Primitives created: 1
+10:49:50 | INFO: Extracting primitive: Icosphere.005
+10:49:50 | INFO: Primitives created: 1
+10:49:50 | INFO: Extracting primitive: S03_Terrain
+10:49:50 | INFO: Primitives created: 4
+10:49:50 | INFO: Extracting primitive: VEG_U01
+10:49:50 | INFO: Primitives created: 21
+10:49:50 | INFO: Extracting primitive: VEG_U02
+10:49:50 | INFO: Primitives created: 12
+10:49:50 | INFO: Extracting primitive: VEG_W01
+10:49:50 | INFO: Primitives created: 20
+10:49:50 | INFO: Finished glTF 2.0 export in 0.11061406135559082 s
+00:06.156  render           | Saved: 'C:\Users\admin\Desktop\MAYDAY\ArtSource\Blender\Environment\v002\Preview\S03.png'
+00:06.266  render           | Saved: 'C:\Users\admin\Desktop\MAYDAY\ArtSource\Blender\Environment\v002\Preview\S03_Top.png'
+
+Info: Saved as "MAYDAY_S03.blend"
+ASSET_COMPLETE S03
+10:49:50 | INFO: Starting glTF 2.0 export
+10:49:50 | INFO: Extracting primitive: Cylinder
+10:49:50 | INFO: Primitives created: 1
+10:49:50 | INFO: Extracting primitive: Torn_camp_tarp
+10:49:50 | INFO: Primitives created: 2
+10:49:50 | INFO: Extracting primitive: VEG_B01
+10:49:50 | INFO: Primitives created: 20
+10:49:50 | INFO: Extracting primitive: VEG_B02
+10:49:50 | INFO: Primitives created: 20
+10:49:50 | INFO: Extracting primitive: S04_Terrain
+10:49:50 | INFO: Primitives created: 7
+10:49:50 | INFO: Extracting primitive: VEG_U01
+10:49:50 | INFO: Primitives created: 21
+10:49:50 | INFO: Extracting primitive: VEG_U02
+10:49:50 | INFO: Primitives created: 12
+10:49:50 | INFO: Extracting primitive: VEG_W01
+10:49:50 | INFO: Primitives created: 20
+10:49:50 | INFO: Finished glTF 2.0 export in 0.20092129707336426 s
+00:06.688  render           | Saved: 'C:\Users\admin\Desktop\MAYDAY\ArtSource\Blender\Environment\v002\Preview\S04.png'
+00:06.813  render           | Saved: 'C:\Users\admin\Desktop\MAYDAY\ArtSource\Blender\Environment\v002\Preview\S04_Top.png'
+
+Info: Saved as "MAYDAY_S04.blend"
+ASSET_COMPLETE S04
+10:49:52 | INFO: Starting glTF 2.0 export
+10:49:52 | INFO: Extracting primitive: VEG_B01
+10:49:52 | INFO: Primitives created: 20
+10:49:52 | INFO: Extracting primitive: VEG_B02
+10:49:52 | INFO: Primitives created: 20
+10:49:52 | INFO: Extracting primitive: Cube.001
+10:49:52 | INFO: Primitives created: 1
+10:49:52 | INFO: Extracting primitive: Cube.002
+10:49:52 | INFO: Primitives created: 1
+10:49:52 | INFO: Extracting primitive: Cube.003
+10:49:52 | INFO: Primitives created: 1
+10:49:52 | INFO: Extracting primitive: Cube.004
+10:49:52 | INFO: Primitives created: 1
+10:49:52 | INFO: Extracting primitive: Cube.005
+10:49:52 | INFO: Primitives created: 1
+10:49:52 | INFO: Extracting primitive: Cube.006
+10:49:52 | INFO: Primitives created: 1
+10:49:52 | INFO: Extracting primitive: Cube.007
+10:49:52 | INFO: Primitives created: 1
+10:49:52 | INFO: Extracting primitive: Cube.008
+10:49:52 | INFO: Primitives created: 1
+10:49:52 | INFO: Extracting primitive: Cube.009
+10:49:52 | INFO: Primitives created: 1
+10:49:52 | INFO: Extracting primitive: Cube.010
+10:49:52 | INFO: Primitives created: 1
+10:49:52 | INFO: Extracting primitive: Cube.011
+10:49:52 | INFO: Primitives created: 1
+10:49:52 | INFO: Extracting primitive: Broken_pavement
+10:49:52 | INFO: Primitives created: 1
+10:49:52 | INFO: Extracting primitive: Broken_pavement.001
+10:49:52 | INFO: Primitives created: 1
+10:49:52 | INFO: Extracting primitive: Broken_pavement.002
+10:49:52 | INFO: Primitives created: 1
+10:49:52 | INFO: Extracting primitive: Broken_pavement.003
+10:49:52 | INFO: Primitives created: 1
+10:49:52 | INFO: Extracting primitive: Broken_pavement.004
+10:49:52 | INFO: Primitives created: 1
+10:49:52 | INFO: Extracting primitive: Broken_pavement.005
+10:49:52 | INFO: Primitives created: 1
+10:49:52 | INFO: Extracting primitive: Broken_pavement.006
+10:49:52 | INFO: Primitives created: 1
+10:49:52 | INFO: Extracting primitive: Broken_pavement.007
+10:49:52 | INFO: Primitives created: 1
+10:49:52 | INFO: Extracting primitive: Broken_pavement.008
+10:49:52 | INFO: Primitives created: 1
+10:49:52 | INFO: Extracting primitive: Broken_pavement.009
+10:49:52 | INFO: Primitives created: 1
+10:49:52 | INFO: Extracting primitive: Broken_pavement.010
+10:49:52 | INFO: Primitives created: 1
+10:49:52 | INFO: Extracting primitive: I01_Terrain
+10:49:52 | INFO: Primitives created: 7
+10:49:52 | INFO: Extracting primitive: VEG_P01
+10:49:52 | INFO: Primitives created: 4
+10:49:52 | INFO: Extracting primitive: Icosphere.006
+10:49:52 | INFO: Primitives created: 1
+10:49:52 | INFO: Extracting primitive: Icosphere.007
+10:49:52 | INFO: Primitives created: 1
+10:49:52 | INFO: Extracting primitive: VEG_U01
+10:49:52 | INFO: Primitives created: 21
+10:49:52 | INFO: Extracting primitive: VEG_U02
+10:49:52 | INFO: Primitives created: 12
+10:49:52 | INFO: Extracting primitive: VEG_W01
+10:49:52 | INFO: Primitives created: 20
+10:49:52 | INFO: Finished glTF 2.0 export in 0.42881035804748535 s
+00:08.578  render           | Saved: 'C:\Users\admin\Desktop\MAYDAY\ArtSource\Blender\Environment\v002\Preview\I01.png'
+00:08.828  render           | Saved: 'C:\Users\admin\Desktop\MAYDAY\ArtSource\Blender\Environment\v002\Preview\I01_Top.png'
+
+Info: Saved as "MAYDAY_I01.blend"
+ASSET_COMPLETE I01
+10:49:53 | INFO: Starting glTF 2.0 export
+10:49:53 | INFO: Extracting primitive: VEG_B01
+10:49:53 | INFO: Primitives created: 20
+10:49:54 | INFO: Extracting primitive: VEG_B02
+10:49:54 | INFO: Primitives created: 20
+10:49:54 | INFO: Extracting primitive: Cylinder.001
+10:49:54 | INFO: Primitives created: 1
+10:49:54 | INFO: Extracting primitive: Cylinder.002
+10:49:54 | INFO: Primitives created: 1
+10:49:54 | INFO: Extracting primitive: Cube.013
+10:49:54 | INFO: Primitives created: 1
+10:49:54 | INFO: Extracting primitive: Cube.014
+10:49:54 | INFO: Primitives created: 1
+10:49:54 | INFO: Extracting primitive: Cube.015
+10:49:54 | INFO: Primitives created: 1
+10:49:54 | INFO: Extracting primitive: Cube.016
+10:49:54 | INFO: Primitives created: 1
+10:49:54 | INFO: Extracting primitive: Icosphere.008
+10:49:54 | INFO: Primitives created: 1
+10:49:54 | INFO: Extracting primitive: Icosphere.009
+10:49:54 | INFO: Primitives created: 1
+10:49:54 | INFO: Extracting primitive: Icosphere.010
+10:49:54 | INFO: Primitives created: 1
+10:49:54 | INFO: Extracting primitive: I02_Terrain
+10:49:54 | INFO: Primitives created: 7
+10:49:54 | INFO: Extracting primitive: Cube.017
+10:49:54 | INFO: Primitives created: 1
+10:49:54 | INFO: Extracting primitive: Cube.018
+10:49:54 | INFO: Primitives created: 1
+10:49:54 | INFO: Extracting primitive: VEG_P01
+10:49:54 | INFO: Primitives created: 4
+10:49:54 | INFO: Extracting primitive: Cube.012
+10:49:54 | INFO: Primitives created: 1
+10:49:54 | INFO: Extracting primitive: Cube.019
+10:49:54 | INFO: Primitives created: 1
+10:49:54 | INFO: Extracting primitive: VEG_U01
+10:49:54 | INFO: Primitives created: 21
+10:49:54 | INFO: Extracting primitive: VEG_U02
+10:49:54 | INFO: Primitives created: 12
+10:49:54 | INFO: Extracting primitive: VEG_W01
+10:49:54 | INFO: Primitives created: 20
+10:49:54 | INFO: Finished glTF 2.0 export in 0.32336974143981934 s
+00:09.985  render           | Saved: 'C:\Users\admin\Desktop\MAYDAY\ArtSource\Blender\Environment\v002\Preview\I02.png'
+00:10.156  render           | Saved: 'C:\Users\admin\Desktop\MAYDAY\ArtSource\Blender\Environment\v002\Preview\I02_Top.png'
+
+Info: Saved as "MAYDAY_I02.blend"
+ASSET_COMPLETE I02
+10:49:55 | INFO: Starting glTF 2.0 export
+10:49:55 | INFO: Extracting primitive: VEG_B01
+10:49:55 | INFO: Primitives created: 20
+10:49:55 | INFO: Extracting primitive: Cylinder.018
+10:49:55 | INFO: Primitives created: 1
+10:49:55 | INFO: Extracting primitive: Cylinder.003
+10:49:55 | INFO: Primitives created: 1
+10:49:55 | INFO: Extracting primitive: Cylinder.004
+10:49:55 | INFO: Primitives created: 1
+10:49:55 | INFO: Extracting primitive: Cylinder.005
+10:49:55 | INFO: Primitives created: 1
+10:49:55 | INFO: Extracting primitive: Icosphere.011
+10:49:55 | INFO: Primitives created: 1
+10:49:55 | INFO: Extracting primitive: Icosphere.012
+10:49:55 | INFO: Primitives created: 1
+10:49:55 | INFO: Extracting primitive: Icosphere.013
+10:49:55 | INFO: Primitives created: 1
+10:49:55 | INFO: Extracting primitive: Icosphere.014
+10:49:55 | INFO: Primitives created: 1
+10:49:55 | INFO: Extracting primitive: Icosphere.015
+10:49:55 | INFO: Primitives created: 1
+10:49:55 | INFO: Extracting primitive: Icosphere.016
+10:49:55 | INFO: Primitives created: 1
+10:49:55 | INFO: Extracting primitive: Icosphere.017
+10:49:55 | INFO: Primitives created: 1
+10:49:55 | INFO: Extracting primitive: Icosphere.018
+10:49:55 | INFO: Primitives created: 1
+10:49:55 | INFO: Extracting primitive: Icosphere.019
+10:49:55 | INFO: Primitives created: 1
+10:49:55 | INFO: Extracting primitive: Icosphere.020
+10:49:55 | INFO: Primitives created: 1
+10:49:55 | INFO: Extracting primitive: Icosphere.021
+10:49:55 | INFO: Primitives created: 1
+10:49:55 | INFO: Extracting primitive: Icosphere.022
+10:49:55 | INFO: Primitives created: 1
+10:49:55 | INFO: Extracting primitive: Icosphere.023
+10:49:55 | INFO: Primitives created: 1
+10:49:55 | INFO: Extracting primitive: Icosphere.024
+10:49:55 | INFO: Primitives created: 1
+10:49:55 | INFO: Extracting primitive: Icosphere.025
+10:49:55 | INFO: Primitives created: 1
+10:49:55 | INFO: Extracting primitive: Icosphere.026
+10:49:55 | INFO: Primitives created: 1
+10:49:55 | INFO: Extracting primitive: Icosphere.027
+10:49:55 | INFO: Primitives created: 1
+10:49:55 | INFO: Extracting primitive: Icosphere.028
+10:49:55 | INFO: Primitives created: 1
+10:49:55 | INFO: Extracting primitive: Icosphere.029
+10:49:55 | INFO: Primitives created: 1
+10:49:55 | INFO: Extracting primitive: Icosphere.030
+10:49:55 | INFO: Primitives created: 1
+10:49:55 | INFO: Extracting primitive: Icosphere.031
+10:49:55 | INFO: Primitives created: 1
+10:49:55 | INFO: Extracting primitive: Cylinder.019
+10:49:55 | INFO: Primitives created: 1
+10:49:55 | INFO: Extracting primitive: Cylinder.020
+10:49:55 | INFO: Primitives created: 1
+10:49:55 | INFO: Extracting primitive: I03_Terrain
+10:49:55 | INFO: Primitives created: 5
+10:49:55 | INFO: Extracting primitive: VEG_P01
+10:49:55 | INFO: Primitives created: 4
+10:49:55 | INFO: Extracting primitive: VEG_U01
+10:49:55 | INFO: Primitives created: 21
+10:49:55 | INFO: Extracting primitive: VEG_U02
+10:49:55 | INFO: Primitives created: 12
+10:49:55 | INFO: Extracting primitive: VEG_W01
+10:49:55 | INFO: Primitives created: 20
+10:49:55 | INFO: Extracting primitive: Cube.020
+10:49:55 | INFO: Primitives created: 1
+10:49:55 | INFO: Extracting primitive: Cube.021
+10:49:55 | INFO: Primitives created: 1
+10:49:55 | INFO: Extracting primitive: Cube.022
+10:49:55 | INFO: Primitives created: 1
+10:49:55 | INFO: Extracting primitive: Cylinder.006
+10:49:55 | INFO: Primitives created: 1
+10:49:55 | INFO: Extracting primitive: Cylinder.008
+10:49:55 | INFO: Primitives created: 1
+10:49:55 | INFO: Extracting primitive: Cylinder.010
+10:49:55 | INFO: Primitives created: 1
+10:49:55 | INFO: Extracting primitive: Cylinder.012
+10:49:55 | INFO: Primitives created: 1
+10:49:55 | INFO: Extracting primitive: Cylinder.014
+10:49:55 | INFO: Primitives created: 1
+10:49:55 | INFO: Extracting primitive: Cylinder.016
+10:49:55 | INFO: Primitives created: 1
+10:49:55 | INFO: Extracting primitive: Cylinder.007
+10:49:55 | INFO: Primitives created: 1
+10:49:55 | INFO: Extracting primitive: Cylinder.009
+10:49:55 | INFO: Primitives created: 1
+10:49:55 | INFO: Extracting primitive: Cylinder.011
+10:49:55 | INFO: Primitives created: 1
+10:49:55 | INFO: Extracting primitive: Cylinder.013
+10:49:55 | INFO: Primitives created: 1
+10:49:55 | INFO: Extracting primitive: Cylinder.015
+10:49:55 | INFO: Primitives created: 1
+10:49:55 | INFO: Extracting primitive: Cylinder.017
+10:49:55 | INFO: Primitives created: 1
+10:49:55 | INFO: Finished glTF 2.0 export in 0.2241678237915039 s
+00:11.047  render           | Saved: 'C:\Users\admin\Desktop\MAYDAY\ArtSource\Blender\Environment\v002\Preview\I03.png'
+00:11.188  render           | Saved: 'C:\Users\admin\Desktop\MAYDAY\ArtSource\Blender\Environment\v002\Preview\I03_Top.png'
+
+Info: Saved as "MAYDAY_I03.blend"
+ASSET_COMPLETE I03
+10:49:55 | INFO: Starting glTF 2.0 export
+10:49:55 | INFO: Extracting primitive: Cone
+10:49:55 | INFO: Primitives created: 1
+10:49:55 | INFO: Extracting primitive: VEG_B01
+10:49:55 | INFO: Primitives created: 20
+10:49:55 | INFO: Extracting primitive: VEG_B02
+10:49:55 | INFO: Primitives created: 20
+10:49:55 | INFO: Extracting primitive: Cylinder.023
+10:49:55 | INFO: Primitives created: 1
+10:49:55 | INFO: Extracting primitive: Cylinder.024
+10:49:55 | INFO: Primitives created: 1
+10:49:55 | INFO: Extracting primitive: Cylinder.025
+10:49:55 | INFO: Primitives created: 1
+10:49:55 | INFO: Extracting primitive: Cylinder.026
+10:49:55 | INFO: Primitives created: 1
+10:49:55 | INFO: Extracting primitive: Cylinder.027
+10:49:55 | INFO: Primitives created: 1
+10:49:55 | INFO: Extracting primitive: Cylinder.028
+10:49:55 | INFO: Primitives created: 1
+10:49:55 | INFO: Extracting primitive: Icosphere.032
+10:49:55 | INFO: Primitives created: 1
+10:49:55 | INFO: Extracting primitive: Icosphere.033
+10:49:55 | INFO: Primitives created: 1
+10:49:55 | INFO: Extracting primitive: Icosphere.034
+10:49:55 | INFO: Primitives created: 1
+10:49:55 | INFO: Extracting primitive: Icosphere.035
+10:49:55 | INFO: Primitives created: 1
+10:49:55 | INFO: Extracting primitive: Icosphere.036
+10:49:55 | INFO: Primitives created: 1
+10:49:55 | INFO: Extracting primitive: I04_Terrain
+10:49:55 | INFO: Primitives created: 7
+10:49:55 | INFO: Extracting primitive: Cone.001
+10:49:55 | INFO: Primitives created: 1
+10:49:55 | INFO: Extracting primitive: VEG_U01
+10:49:55 | INFO: Primitives created: 21
+10:49:55 | INFO: Extracting primitive: VEG_U02
+10:49:55 | INFO: Primitives created: 12
+10:49:55 | INFO: Extracting primitive: VEG_W01
+10:49:55 | INFO: Primitives created: 20
+10:49:55 | INFO: Extracting primitive: Cylinder.021
+10:49:55 | INFO: Primitives created: 1
+10:49:55 | INFO: Extracting primitive: Cylinder.022
+10:49:55 | INFO: Primitives created: 1
+10:49:56 | INFO: Finished glTF 2.0 export in 0.24847769737243652 s
+00:11.766  render           | Saved: 'C:\Users\admin\Desktop\MAYDAY\ArtSource\Blender\Environment\v002\Preview\I04.png'
+00:11.922  render           | Saved: 'C:\Users\admin\Desktop\MAYDAY\ArtSource\Blender\Environment\v002\Preview\I04_Top.png'
+
+Info: Saved as "MAYDAY_I04.blend"
+ASSET_COMPLETE I04
+10:49:56 | INFO: Starting glTF 2.0 export
+10:49:56 | INFO: Extracting primitive: VEG_B01
+10:49:56 | INFO: Primitives created: 20
+10:49:56 | INFO: Extracting primitive: Cube.023
+10:49:56 | INFO: Primitives created: 1
+10:49:56 | INFO: Extracting primitive: Cube.024
+10:49:56 | INFO: Primitives created: 1
+10:49:56 | INFO: Extracting primitive: Cube.025
+10:49:56 | INFO: Primitives created: 1
+10:49:56 | INFO: Extracting primitive: Cube.026
+10:49:56 | INFO: Primitives created: 1
+10:49:56 | INFO: Extracting primitive: Cube.027
+10:49:56 | INFO: Primitives created: 1
+10:49:56 | INFO: Extracting primitive: Cube.028
+10:49:56 | INFO: Primitives created: 1
+10:49:56 | INFO: Extracting primitive: Cube.029
+10:49:56 | INFO: Primitives created: 1
+10:49:56 | INFO: Extracting primitive: I05_Terrain
+10:49:56 | INFO: Primitives created: 4
+10:49:56 | INFO: Extracting primitive: Cylinder.029
+10:49:56 | INFO: Primitives created: 1
+10:49:56 | INFO: Extracting primitive: Cylinder.030
+10:49:56 | INFO: Primitives created: 1
+10:49:56 | INFO: Extracting primitive: Cylinder.031
+10:49:56 | INFO: Primitives created: 1
+10:49:56 | INFO: Extracting primitive: Cylinder.032
+10:49:56 | INFO: Primitives created: 1
+10:49:56 | INFO: Extracting primitive: Cylinder.033
+10:49:56 | INFO: Primitives created: 1
+10:49:56 | INFO: Extracting primitive: Cylinder.034
+10:49:56 | INFO: Primitives created: 1
+10:49:56 | INFO: Extracting primitive: Cylinder.035
+10:49:56 | INFO: Primitives created: 1
+10:49:56 | INFO: Extracting primitive: Cylinder.036
+10:49:56 | INFO: Primitives created: 1
+10:49:56 | INFO: Extracting primitive: Cylinder.037
+10:49:56 | INFO: Primitives created: 1
+10:49:56 | INFO: Extracting primitive: Cylinder.038
+10:49:56 | INFO: Primitives created: 1
+10:49:56 | INFO: Extracting primitive: Cylinder.039
+10:49:56 | INFO: Primitives created: 1
+10:49:56 | INFO: Extracting primitive: Cylinder.040
+10:49:56 | INFO: Primitives created: 1
+10:49:56 | INFO: Extracting primitive: Cylinder.041
+10:49:56 | INFO: Primitives created: 1
+10:49:56 | INFO: Extracting primitive: Cylinder.042
+10:49:56 | INFO: Primitives created: 1
+10:49:56 | INFO: Extracting primitive: Cylinder.043
+10:49:56 | INFO: Primitives created: 1
+10:49:56 | INFO: Extracting primitive: Cylinder.044
+10:49:56 | INFO: Primitives created: 1
+10:49:56 | INFO: Extracting primitive: VEG_P01
+10:49:56 | INFO: Primitives created: 4
+10:49:56 | INFO: Extracting primitive: VEG_U01
+10:49:56 | INFO: Primitives created: 21
+10:49:56 | INFO: Extracting primitive: VEG_U02
+10:49:56 | INFO: Primitives created: 12
+10:49:56 | INFO: Extracting primitive: VEG_W01
+10:49:56 | INFO: Primitives created: 20
+10:49:57 | INFO: Finished glTF 2.0 export in 0.21700429916381836 s
+00:12.860  render           | Saved: 'C:\Users\admin\Desktop\MAYDAY\ArtSource\Blender\Environment\v002\Preview\I05.png'
+00:13.031  render           | Saved: 'C:\Users\admin\Desktop\MAYDAY\ArtSource\Blender\Environment\v002\Preview\I05_Top.png'
+
+Info: Saved as "MAYDAY_I05.blend"
+ASSET_COMPLETE I05
+10:49:57 | INFO: Starting glTF 2.0 export
+10:49:57 | INFO: Extracting primitive: VEG_B01
+10:49:57 | INFO: Primitives created: 20
+10:49:57 | INFO: Extracting primitive: VEG_B02
+10:49:57 | INFO: Primitives created: 20
+10:49:57 | INFO: Extracting primitive: I06_Terrain
+10:49:58 | INFO: Primitives created: 9
+10:49:58 | INFO: Extracting primitive: VEG_P01
+10:49:58 | INFO: Primitives created: 4
+10:49:58 | INFO: Extracting primitive: Cylinder.050
+10:49:58 | INFO: Primitives created: 1
+10:49:58 | INFO: Extracting primitive: Cylinder.051
+10:49:58 | INFO: Primitives created: 1
+10:49:58 | INFO: Extracting primitive: Cylinder.052
+10:49:58 | INFO: Primitives created: 1
+10:49:58 | INFO: Extracting primitive: Cylinder.049
+10:49:58 | INFO: Primitives created: 1
+10:49:58 | INFO: Extracting primitive: VEG_U01
+10:49:58 | INFO: Primitives created: 21
+10:49:58 | INFO: Extracting primitive: VEG_U02
+10:49:58 | INFO: Primitives created: 12
+10:49:58 | INFO: Extracting primitive: VEG_W01
+10:49:58 | INFO: Primitives created: 20
+10:49:58 | INFO: Extracting primitive: Cylinder.045
+10:49:58 | INFO: Primitives created: 1
+10:49:58 | INFO: Extracting primitive: Cylinder.046
+10:49:58 | INFO: Primitives created: 1
+10:49:58 | INFO: Extracting primitive: Cylinder.047
+10:49:58 | INFO: Primitives created: 1
+10:49:58 | INFO: Extracting primitive: Cylinder.048
+10:49:58 | INFO: Primitives created: 1
+10:49:58 | INFO: Finished glTF 2.0 export in 0.3213777542114258 s
+00:14.031  render           | Saved: 'C:\Users\admin\Desktop\MAYDAY\ArtSource\Blender\Environment\v002\Preview\I06.png'
+00:14.219  render           | Saved: 'C:\Users\admin\Desktop\MAYDAY\ArtSource\Blender\Environment\v002\Preview\I06_Top.png'
+
+Info: Saved as "MAYDAY_I06.blend"
+ASSET_COMPLETE I06
+10:49:58 | INFO: Starting glTF 2.0 export
+10:49:58 | INFO: Extracting primitive: Cylinder.053
+10:49:58 | INFO: Primitives created: 1
+10:49:58 | INFO: Extracting primitive: Cylinder.054
+10:49:58 | INFO: Primitives created: 1
+10:49:58 | INFO: Extracting primitive: VEG_B01
+10:49:58 | INFO: Primitives created: 20
+10:49:58 | INFO: Extracting primitive: VEG_B02
+10:49:58 | INFO: Primitives created: 20
+10:49:58 | INFO: Extracting primitive: Icosphere.037
+10:49:58 | INFO: Primitives created: 1
+10:49:58 | INFO: Extracting primitive: Icosphere.038
+10:49:58 | INFO: Primitives created: 1
+10:49:58 | INFO: Extracting primitive: Icosphere.039
+10:49:58 | INFO: Primitives created: 1
+10:49:58 | INFO: Extracting primitive: I07_Terrain
+10:49:58 | INFO: Primitives created: 5
+10:49:58 | INFO: Extracting primitive: Cube.030
+10:49:58 | INFO: Primitives created: 1
+10:49:58 | INFO: Extracting primitive: Cube.031
+10:49:58 | INFO: Primitives created: 1
+10:49:58 | INFO: Extracting primitive: Cube.032
+10:49:58 | INFO: Primitives created: 1
+10:49:58 | INFO: Extracting primitive: Cube.033
+10:49:58 | INFO: Primitives created: 1
+10:49:58 | INFO: Extracting primitive: Icosphere.040
+10:49:58 | INFO: Primitives created: 1
+10:49:58 | INFO: Extracting primitive: Icosphere.041
+10:49:58 | INFO: Primitives created: 1
+10:49:58 | INFO: Extracting primitive: Icosphere.042
+10:49:58 | INFO: Primitives created: 1
+10:49:58 | INFO: Extracting primitive: Icosphere.043
+10:49:58 | INFO: Primitives created: 1
+10:49:58 | INFO: Extracting primitive: Icosphere.044
+10:49:58 | INFO: Primitives created: 1
+10:49:58 | INFO: Extracting primitive: Icosphere.045
+10:49:58 | INFO: Primitives created: 1
+10:49:58 | INFO: Extracting primitive: Icosphere.046
+10:49:58 | INFO: Primitives created: 1
+10:49:58 | INFO: Extracting primitive: Icosphere.047
+10:49:58 | INFO: Primitives created: 1
+10:49:58 | INFO: Extracting primitive: Icosphere.048
+10:49:58 | INFO: Primitives created: 1
+10:49:58 | INFO: Extracting primitive: Icosphere.049
+10:49:58 | INFO: Primitives created: 1
+10:49:58 | INFO: Extracting primitive: Icosphere.050
+10:49:58 | INFO: Primitives created: 1
+10:49:58 | INFO: Extracting primitive: Icosphere.051
+10:49:58 | INFO: Primitives created: 1
+10:49:58 | INFO: Extracting primitive: VEG_U01
+10:49:58 | INFO: Primitives created: 21
+10:49:58 | INFO: Extracting primitive: VEG_U02
+10:49:58 | INFO: Primitives created: 12
+10:49:59 | INFO: Finished glTF 2.0 export in 0.19473671913146973 s
+00:14.735  render           | Saved: 'C:\Users\admin\Desktop\MAYDAY\ArtSource\Blender\Environment\v002\Preview\I07.png'
+00:14.844  render           | Saved: 'C:\Users\admin\Desktop\MAYDAY\ArtSource\Blender\Environment\v002\Preview\I07_Top.png'
+
+Info: Saved as "MAYDAY_I07.blend"
+ASSET_COMPLETE I07
+10:49:59 | INFO: Starting glTF 2.0 export
+10:49:59 | INFO: Extracting primitive: Cylinder.056
+10:49:59 | INFO: Primitives created: 1
+10:49:59 | INFO: Extracting primitive: VEG_B01
+10:49:59 | INFO: Primitives created: 20
+10:49:59 | INFO: Extracting primitive: VEG_B02
+10:49:59 | INFO: Primitives created: 20
+10:49:59 | INFO: Extracting primitive: Cylinder.055
+10:49:59 | INFO: Primitives created: 1
+10:49:59 | INFO: Extracting primitive: Cube.035
+10:49:59 | INFO: Primitives created: 1
+10:49:59 | INFO: Extracting primitive: Cube.036
+10:49:59 | INFO: Primitives created: 1
+10:49:59 | INFO: Extracting primitive: Cube.037
+10:49:59 | INFO: Primitives created: 1
+10:49:59 | INFO: Extracting primitive: Cube.038
+10:49:59 | INFO: Primitives created: 1
+10:49:59 | INFO: Extracting primitive: Icosphere.052
+10:49:59 | INFO: Primitives created: 1
+10:49:59 | INFO: Extracting primitive: Icosphere.053
+10:49:59 | INFO: Primitives created: 1
+10:49:59 | INFO: Extracting primitive: I08_Terrain
+10:49:59 | INFO: Primitives created: 7
+10:49:59 | INFO: Extracting primitive: Cube.039
+10:49:59 | INFO: Primitives created: 1
+10:49:59 | INFO: Extracting primitive: Cube.040
+10:49:59 | INFO: Primitives created: 1
+10:49:59 | INFO: Extracting primitive: Cube.034
+10:49:59 | INFO: Primitives created: 1
+10:49:59 | INFO: Extracting primitive: VEG_U01
+10:49:59 | INFO: Primitives created: 21
+10:49:59 | INFO: Extracting primitive: VEG_U02
+10:49:59 | INFO: Primitives created: 12
+10:49:59 | INFO: Extracting primitive: VEG_W01
+10:49:59 | INFO: Primitives created: 20
+10:50:00 | INFO: Finished glTF 2.0 export in 0.2667868137359619 s
+00:15.735  render           | Saved: 'C:\Users\admin\Desktop\MAYDAY\ArtSource\Blender\Environment\v002\Preview\I08.png'
+00:15.891  render           | Saved: 'C:\Users\admin\Desktop\MAYDAY\ArtSource\Blender\Environment\v002\Preview\I08_Top.png'
+
+Info: Saved as "MAYDAY_I08.blend"
+ASSET_COMPLETE I08
+10:50:01 | INFO: Starting glTF 2.0 export
+10:50:01 | INFO: Extracting primitive: VEG_B01
+10:50:01 | INFO: Primitives created: 20
+10:50:01 | INFO: Extracting primitive: VEG_B02
+10:50:01 | INFO: Primitives created: 20
+10:50:01 | INFO: Extracting primitive: Cylinder.057
+10:50:01 | INFO: Primitives created: 1
+10:50:01 | INFO: Extracting primitive: Cylinder.059
+10:50:01 | INFO: Primitives created: 1
+10:50:01 | INFO: Extracting primitive: Cylinder.061
+10:50:01 | INFO: Primitives created: 1
+10:50:01 | INFO: Extracting primitive: Cylinder.063
+10:50:01 | INFO: Primitives created: 1
+10:50:01 | INFO: Extracting primitive: Cylinder.065
+10:50:01 | INFO: Primitives created: 1
+10:50:01 | INFO: Extracting primitive: Cylinder.067
+10:50:01 | INFO: Primitives created: 1
+10:50:01 | INFO: Extracting primitive: Cylinder.069
+10:50:01 | INFO: Primitives created: 1
+10:50:01 | INFO: Extracting primitive: Cylinder.071
+10:50:01 | INFO: Primitives created: 1
+10:50:01 | INFO: Extracting primitive: Cylinder.075
+10:50:01 | INFO: Primitives created: 1
+10:50:01 | INFO: Extracting primitive: Cylinder.058
+10:50:01 | INFO: Primitives created: 1
+10:50:01 | INFO: Extracting primitive: Cylinder.060
+10:50:01 | INFO: Primitives created: 1
+10:50:01 | INFO: Extracting primitive: Cylinder.062
+10:50:01 | INFO: Primitives created: 1
+10:50:01 | INFO: Extracting primitive: Cylinder.064
+10:50:01 | INFO: Primitives created: 1
+10:50:01 | INFO: Extracting primitive: Cylinder.066
+10:50:01 | INFO: Primitives created: 1
+10:50:01 | INFO: Extracting primitive: Cylinder.068
+10:50:01 | INFO: Primitives created: 1
+10:50:01 | INFO: Extracting primitive: Cylinder.070
+10:50:01 | INFO: Primitives created: 1
+10:50:01 | INFO: Extracting primitive: Cylinder.072
+10:50:01 | INFO: Primitives created: 1
+10:50:01 | INFO: Extracting primitive: Cylinder.073
+10:50:01 | INFO: Primitives created: 1
+10:50:01 | INFO: Extracting primitive: Cylinder.074
+10:50:01 | INFO: Primitives created: 1
+10:50:01 | INFO: Extracting primitive: I09_Terrain
+10:50:01 | INFO: Primitives created: 8
+10:50:01 | INFO: Extracting primitive: VEG_U01
+10:50:01 | INFO: Primitives created: 21
+10:50:01 | INFO: Extracting primitive: VEG_P01
+10:50:01 | INFO: Primitives created: 4
+10:50:01 | INFO: Extracting primitive: VEG_U02
+10:50:01 | INFO: Primitives created: 12
+10:50:01 | INFO: Extracting primitive: VEG_W01
+10:50:01 | INFO: Primitives created: 20
+10:50:02 | INFO: Finished glTF 2.0 export in 0.4565854072570801 s
+00:18.047  render           | Saved: 'C:\Users\admin\Desktop\MAYDAY\ArtSource\Blender\Environment\v002\Preview\I09.png'
+00:18.235  render           | Saved: 'C:\Users\admin\Desktop\MAYDAY\ArtSource\Blender\Environment\v002\Preview\I09_Top.png'
+
+Info: Saved as "MAYDAY_I09.blend"
+ASSET_COMPLETE I09
+ALL_MODELS_COMPLETE 19
+Blender 5.1.2 (hash ec6e62d40fa9 built 2026-05-19 01:37:34)
+
+Blender quit

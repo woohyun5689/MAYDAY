@@ -63,14 +63,15 @@ namespace Mayday
             InitializeFreeFlight(State,true);
             for(int i=4;i<MaydayRules.Islands.Length;i++)
             {
-                var home=MaydayRules.Islands[i].center+new Vector3(-107,13,-75);
+                var home=MaydayRules.Islands[i].center+MaydayArchipelago.MainSupplyAnchor(i)+new Vector3(-4,1,4);
                 State.enemies.Add(new EnemyState{id=i,island=i,home=home,position=home});
             }
-            aircraft.Initialize(this);player.Initialize(this);
+            aircraft.Initialize(this);NormalizeCabinExtinguishers(State);player.Initialize(this);
             InitializeRepairSites();
             damageVisuals=gameObject.AddComponent<MaydayDamageVisuals>();
             damageVisuals.Initialize(this);damageVisuals.Present(0);
             gameObject.AddComponent<MaydayRepairMotion>().Initialize(this);
+            ScatterNewJourneyLoot();
             initialSnapshot=JsonUtility.ToJson(State);
             gameObject.AddComponent<MaydayVisibility>();
             QualitySettings.vSyncCount=1;Application.targetFrameRate=60;Application.runInBackground=true;
@@ -83,7 +84,7 @@ namespace Mayday
             // A crew member joining a parked aircraft at sea boards that aircraft,
             // rather than appearing thousands of metres away on the previous island.
             bool cabin=a.afloat;
-            Vector3 spawn=cabin?aircraft.GetDoorSpawn(true):MaydayRules.Islands[a.island].center+new Vector3(-8-id*1.1f,12.3f,-112);
+            Vector3 spawn=cabin?aircraft.GetDoorSpawn(true):MaydayArchipelago.CrewSpawn(a.island,id);
             State.actors.Add(new ActorState{id=id,name=name,position=spawn,cabin=cabin});
         }
         public void RemoveActor(int id)
@@ -109,6 +110,7 @@ namespace Mayday
             var ids=Network.ConnectedActorIds();State=JsonUtility.FromJson<WorldSnapshot>(initialSnapshot);jobs.Clear();rescues.Clear();ResetPilotControls();
             InitializeFreeFlight(State,true);
             foreach(int id in ids)AddActor(id,"CREW "+(id+1));
+            ScatterNewJourneyLoot();PresentItems();
             LastError="";Started=true;MenuOpen=MapOpen=HelpOpen=CraftingOpen=false;aircraft.Present(0);player.SnapToState();Network.TeleportAll();Notify("새 여정 · 금속을 모아 TAB에서 엔진 수리 키트를 만드세요.");
         }
         public void Notify(string text)
@@ -324,6 +326,14 @@ namespace Mayday
             if(amount>0)InvalidateReady();return amount>0;
         }
         bool Reserved(string id)=>jobs.Values.Any(j=>j.resources.Contains(id));
+        void NormalizeCabinExtinguishers(WorldSnapshot snapshot)
+        {
+            foreach(var item in snapshot.items)
+            {
+                if(item.kind!=(int)ItemKind.Extinguisher||item.consumed||!item.cabin||item.owner>=0||item.slot>=0||item.tray>=0)continue;
+                if(ItemViews.TryGetValue(item.id,out var view))item.position=aircraft.ExtinguisherCabinPosition(view,item.position);
+            }
+        }
         void Drop(ActorState actor,ItemState held)
         {
             held.owner=-1;held.slot=-1;held.tray=-1;held.cabin=actor.cabin;
@@ -333,6 +343,8 @@ namespace Mayday
             {
                 held.position=new(Mathf.Clamp(held.position.x,-1.25f,1.25f),0,Mathf.Clamp(held.position.z,-5.45f,3.45f));
                 held.position.y=aircraft.CabinFloorHeight(held.position)+.06f;
+                if(held.kind==(int)ItemKind.Extinguisher&&ItemViews.TryGetValue(held.id,out var view))
+                    held.position=aircraft.ExtinguisherCabinPosition(view,held.position);
             }
             else if(Physics.Raycast(held.position+Vector3.up*2,Vector3.down,out var hit,6,1))held.position=hit.point+Vector3.up*.03f;
             else held.position=actor.position;
@@ -677,6 +689,7 @@ namespace Mayday
                 {
                     var saved=JsonUtility.FromJson<SaveEnvelope>(File.ReadAllText(candidate));if(saved.checksum!=Hash(saved.payload))throw new IOException("저장 체크섬 오류");
                     var snapshot=JsonUtility.FromJson<WorldSnapshot>(saved.payload);if(!ValidateSnapshot(snapshot))throw new IOException("저장 상태 검증 실패");
+                    NormalizeCabinExtinguishers(snapshot);
                     MigrateCraftingState(snapshot);InitializeFreeFlight(snapshot);State=snapshot;State.aircraft.pilot=-1;State.aircraft.countdown=-1;State.aircraft.ignition=false;ResetPilotControls();jobs.Clear();rescues.Clear();
                     // Reconcile connected identities, never retain a disconnected actor's held ownership.
                     var ids=Network.ConnectedActorIds();ids.Add(LocalActorId);
@@ -763,6 +776,7 @@ namespace Mayday
         public void ApplySnapshot(WorldSnapshot state,bool teleport=false)
         {
             if(!ValidateSnapshot(state))return;
+            NormalizeCabinExtinguishers(state);
             var local=LocalActor;
             var next=state.actors.Find(x=>x.id==LocalActorId);
             bool repairStarted=next!=null&&next.repairingSystem>=0&&

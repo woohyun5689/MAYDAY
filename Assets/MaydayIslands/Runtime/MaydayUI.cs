@@ -225,10 +225,10 @@ namespace Mayday
                 _=>new(.98f,.81f,.46f)
             };
             int passageCount=MaydayArchipelago.Islets.Count(x=>x.passage);
-            Rect(214,237,14,14,muted);Text(239,228,170,35,"활주로섬 "+MaydayRules.Islands.Length,19,cream);
+            Rect(214,237,14,14,muted);Text(239,228,170,35,"활주로섬 "+Enumerable.Range(0,MaydayRules.Islands.Length).Count(MaydayArchipelago.HasRunway),19,cream);
             Rect(433,241,6,6,green);Text(452,228,165,35,"작은섬 "+(MaydayArchipelago.Islets.Length-passageCount),19,cream);
             Rect(634,238,11,11,new(.98f,.81f,.46f));Rect(637,241,5,5,ink);
-            Text(659,228,220,35,"경유쉼터 "+passageCount,19,cream);
+            Text(659,228,220,35,"길목 작은섬 "+passageCount,19,cream);
             Text(214,266,1045,31,"작은 점에 마우스를 올려 섬 이름과 해안 정보를 확인하세요. 흰 점은 내 비행기입니다.",16,muted);
             const string isletTooltip="mayday-islet:";
             foreach(var islet in MaydayArchipelago.Islets)
@@ -243,15 +243,15 @@ namespace Mayday
             for(int i=0;i<MaydayRules.Islands.Length;i++)
             {
                 var d=MaydayRules.Islands[i];var p=MapPoint(d.center);Color c=i==s.State.aircraft.destination?orange:s.State.visited.Contains(i)?green:muted;
-                Rect(p.x-7,p.y-7,14,14,c);Text(p.x+13,p.y-12,156,35,d.id+" "+d.title,17,c,true);
+                Rect(p.x-7,p.y-7,14,14,c);Text(p.x+13,p.y-12,156,35,d.id+" "+d.title+(MaydayArchipelago.HasRunway(i)?" ▰":""),17,c,true);
             }
             var aircraft=MapPoint(s.State.aircraft.position);Rect(aircraft.x-5,aircraft.y-5,10,10,Color.white);
             Text(212,890,1060,29,(plane.afloat?"해상 착수 중":plane.airborne?"비행 중":"지상 정차 / 활주")+"   ·   위치 X "+plane.position.x.ToString("0")+" m  /  Z "+plane.position.z.ToString("0")+" m",17,muted);
-            Rect(1300,234,432,683,new(.07f,.15f,.17f));Text(1325,251,380,36,"활주로섬 · 참고 지점 선택",23,cream,true);
+            Rect(1300,234,432,683,new(.07f,.15f,.17f));Text(1325,251,380,36,"큰 섬 · 참고 지점 선택",23,cream,true);
             for(int dest=0;dest<MaydayRules.Islands.Length;dest++)
             {
                 float y=301+dest*53;
-                if(Button(1325,y,380,45,MaydayRules.Islands[dest].id+"  "+MaydayRules.Islands[dest].title,dest==plane.destination))s.Submit(new PlayerCommand{action="route",value=dest});
+                if(Button(1325,y,380,45,MaydayRules.Islands[dest].id+"  "+MaydayRules.Islands[dest].title+(MaydayArchipelago.HasRunway(dest)?" · 활주로":" · 해안"),dest==plane.destination))s.Submit(new PlayerCommand{action="route",value=dest});
             }
             var hovered=MaydayArchipelago.Islets.FirstOrDefault(x=>GUI.tooltip==isletTooltip+x.id);
             if(hovered!=null)
@@ -265,7 +265,7 @@ namespace Mayday
             {
                 float cost=s.aircraft.EstimateFuel(plane.destination);
                 Text(1325,792,375,35,"선택 지점까지 예상 연료 "+cost.ToString("F1")+" L",18,green);
-                Text(1325,834,375,68,"주황은 선택한 활주로섬, 녹색은 방문한 활주로섬입니다. 작은 섬과 쉼터도 자유롭게 들를 수 있습니다.",17,muted);
+                Text(1325,834,375,68,"주황은 선택한 섬, 녹색은 방문한 섬입니다. 활주로는 I01·I06·I09에 있습니다. 나머지는 착수 후 해안으로 이동하세요.",17,muted);
             }
             Text(190,941,1080,37,"기체 상태와 자원은 유지됩니다. 온라인에서는 지도를 열어도 세계가 진행됩니다.",17,muted);
         }

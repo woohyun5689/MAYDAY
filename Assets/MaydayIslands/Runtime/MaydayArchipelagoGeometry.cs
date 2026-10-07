@@ -12,6 +12,8 @@ namespace Mayday
 
         public static void BuildMain(Transform mainRoot, int index)
         {
+            var approved=MaydayEnvironmentCatalog.Place(MaydayRules.Islands[index].id,mainRoot);
+            if(approved){approved.name=MaydayArchipelago.MainTerrainName;return;}
             var landscape = MaydayModels.Root(MaydayArchipelago.MainTerrainName, mainRoot).transform;
             Vector2 plateau = MaydayArchipelago.MainPlateau(index);
             Vector2 shore = MaydayArchipelago.MainShore(index);
@@ -70,6 +72,12 @@ namespace Mayday
         {
             var island = MaydayModels.Root(definition.id + " • " + definition.title, isletParent, definition.center);
             island.transform.localRotation = Quaternion.Euler(0, definition.rotation, 0);
+            var approved=MaydayEnvironmentCatalog.Place(definition.modelCode,island.transform);
+            if(approved)
+            {
+                approved.transform.localScale=Vector3.one*(definition.radius/40);
+                return island;
+            }
             var terrain = MaydayModels.Root("Low shore and walkable beach", island.transform).transform;
             float radius = definition.radius;
             float phase = definition.rotation * Mathf.Deg2Rad;

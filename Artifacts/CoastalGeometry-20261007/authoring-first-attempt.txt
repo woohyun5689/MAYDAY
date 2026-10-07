@@ -1,0 +1,3 @@
+System.InvalidOperationException: Unexpected placed island count; leave layout intact.
+  at Mayday.Editor.MaydayApprovedEnvironmentEditor.ApplyCoastalGeometry () [0x000e7] in C:\Users\admin\Desktop\mayday_unity\Assets\MaydayIslands\Editor\MaydayApprovedEnvironmentEditor.cs:73 
+  at Mayday.Editor.MaydayApprovedEnvironmentEditor.Poll () [0x0016c] in C:\Users\admin\Desktop\mayday_unity\Assets\MaydayIslands\Editor\MaydayApprovedEnvironmentEditor.cs:54 

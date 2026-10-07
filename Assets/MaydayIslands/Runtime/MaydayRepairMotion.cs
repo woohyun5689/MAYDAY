@@ -184,10 +184,16 @@ namespace Mayday
             Vector3 contact, Vector3 normal, Quaternion body)
         {
             if (!session.ActorViews.TryGetValue(actor.id, out var view) || !view) return;
+            // The local first-person avatar is hidden. Avoid constructing a
+            // second hammer and binding its arm rig when repair first starts.
+            if (!view.activeInHierarchy)
+            {
+                if (pose.tools != null) pose.tools.root.gameObject.SetActive(false);
+                return;
+            }
             BindCrewArms(pose, view);
             if (pose.tools == null) pose.tools = BuildTools(false);
-            pose.tools.root.gameObject.SetActive(view.activeInHierarchy);
-            if (!view.activeInHierarchy) return;
+            pose.tools.root.gameObject.SetActive(true);
             if (pose.actorRig) pose.actorRig.SetPropMode(0);
             AnimateTools(pose.tools, phase, enter, contact, normal, session.ActorWorld(actor), body);
             Vector3 rightGrip = pose.tools.hammer.position;

@@ -105,7 +105,7 @@ namespace Mayday
             Box("Ceiling",p,new(0,2.86f,.25f),new(3.5f,.20f,12.4f),Cream);
             for(int i=0;i<3;i++)
             {
-                var lamp=Root("Cabin warm light",p,new(0,2.5f,-3+i*3.4f)).AddComponent<Light>();lamp.type=LightType.Point;lamp.color=new(1,.88f,.67f);lamp.intensity=1.4f;lamp.range=5;lamp.shadows=LightShadows.None;
+                var lamp=Root("Cabin warm light",p,new(0,2.5f,-3+i*3.4f)).AddComponent<Light>();lamp.type=LightType.Point;lamp.color=new(1,.88f,.67f);lamp.intensity=.75f;lamp.range=3.8f;lamp.shadows=LightShadows.Soft;lamp.shadowStrength=.8f;lamp.shadowBias=.04f;lamp.shadowNormalBias=.2f;
                 Box("Cabin ceiling lamp",p,new(0,2.72f,-3+i*3.4f),new(.4f,.06f,.6f),Gold,false);
             }
             var nose=MeshObject("Faceted round nose",p,Tapered("MD09 nose",new[]{6.35f,7.2f,8.3f,8.75f},new[]{1.78f,1.65f,.85f,.02f},new[]{.76f,.68f,.38f,.02f},.35f),Cream,false);

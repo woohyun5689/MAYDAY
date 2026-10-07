@@ -1,0 +1,32 @@
+{
+  "source": "Native Adobe Substance 3D Painter exports",
+  "surfaceChannels": [
+    "Metallic",
+    "Roughness",
+    "Height",
+    "Opaque"
+  ],
+  "terrainChannels": [
+    "Sand",
+    "Rock",
+    "Grass",
+    "Bark"
+  ],
+  "barkChannels": [
+    "Height",
+    "Ridge response from height",
+    "Base color luminance",
+    "Roughness"
+  ],
+  "leafChannels": [
+    "Pigment variation",
+    "Painter height plus blade veins",
+    "Roughness",
+    "Blade transmission"
+  ],
+  "sourceHeightBitDepth": 16,
+  "runtimePackedBitDepth": 8,
+  "testsExecuted": false,
+  "previewsRendered": false,
+  "visualReviewPerformed": false
+}
