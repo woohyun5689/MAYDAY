@@ -143,3 +143,4 @@ Assets/MaydayIslands/Editor/EnvironmentSource/I08.bytes filter=lfs diff=lfs merg
 Assets/MaydayIslands/Editor/EnvironmentSource/I09.bytes filter=lfs diff=lfs merge=lfs -text
 Assets/MaydayIslands/Editor/EnvironmentSource/S05.bytes filter=lfs diff=lfs merge=lfs -text
 Assets/MaydayIslands/Editor/EnvironmentSource/S07.bytes filter=lfs diff=lfs merge=lfs -text
+Assets/_Recovery/*.unity filter=lfs diff=lfs merge=lfs -text

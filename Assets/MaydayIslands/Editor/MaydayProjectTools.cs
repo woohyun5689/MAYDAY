@@ -47,6 +47,7 @@ namespace Mayday.Editor
                 {
                     case "build":BuildWindows();break;
                     case "tests":RunDomainTests();break;
+                    case "water-tests":MaydayWaterChecks.Run();break;
                     case "interaction-tests":RunInteractionTests();break;
                     case "crafting-tests":RunCraftingTests();break;
                     case "refresh":AssetDatabase.Refresh();break;

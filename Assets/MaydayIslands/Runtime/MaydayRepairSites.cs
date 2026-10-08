@@ -19,6 +19,7 @@ namespace Mayday
         readonly List<RepairSurface> repairSurfaces=new();
         readonly Dictionary<int,RepairSurface> repairProjectionSurfaces=new();
         Transform repairStands,repairFloats;
+        BoxCollider[] repairFloatSupports;
         const float RepairReach=1.35f;
 
         sealed class RepairSurface
@@ -165,6 +166,7 @@ namespace Mayday
                     }
                 MaydayModels.Label(raft,"RESCUE / REPAIR",new(0,.13f,-length*.5f+.17f),.09f,Color.white,new(90,0,0));
             }
+            repairFloatSupports=repairFloats.GetComponentsInChildren<BoxCollider>(true);
             repairFloats.gameObject.SetActive(false);
         }
 
@@ -180,13 +182,53 @@ namespace Mayday
             if(available)repairStands.SetPositionAndRotation(new Vector3(position.x,MaydayRules.GroundHeight,position.z),rotation);
             if(repairFloats)
             {
+                var oldFrame=repairFloats.worldToLocalMatrix;
+                var nextPosition=position-aircraft.transform.up*MaydayRules.WaterHeight;
+                var nextFrame=Matrix4x4.TRS(nextPosition,aircraft.transform.rotation,repairFloats.lossyScale);
+                // Moving colliders do not carry a CharacterController automatically.
+                // Carry supported feet even while UI/hammering pauses walking input.
+                bool carry=waterAvailable&&repairFloats.gameObject.activeSelf&&
+                    Vector3.Distance(repairFloats.position,nextPosition)<2;
+                if(carry)
+                {
+                    foreach(var actor in State.actors)
+                    {
+                        if(actor.cabin||(!IsHost&&actor.id!=LocalActorId)||!IsOnRepairFloat(actor))continue;
+                        var carried=nextFrame.MultiplyPoint3x4(oldFrame.MultiplyPoint3x4(actor.position));
+                        if((carried-actor.position).sqrMagnitude<.00000001f)continue;
+                        actor.position=carried;
+                        if(actor.id==LocalActorId)player.FollowRepairFloat(actor.position);
+                    }
+                    if(IsHost)foreach(var item in State.items)
+                        if(!item.consumed&&!item.cabin&&item.owner<0&&HasRepairFloatSupport(item.position))
+                            item.position=nextFrame.MultiplyPoint3x4(oldFrame.MultiplyPoint3x4(item.position));
+                }
                 if(repairFloats.gameObject.activeSelf!=waterAvailable)repairFloats.gameObject.SetActive(waterAvailable);
-                if(waterAvailable)repairFloats.SetPositionAndRotation(new Vector3(position.x,MaydayRules.SeaLevel,position.z),rotation);
+                // Rescue equipment is tethered to the hull and follows its heave
+                // and tilt, keeping repair treads within reach on moving water.
+                if(waterAvailable)repairFloats.SetPositionAndRotation(nextPosition,aircraft.transform.rotation);
             }
         }
 
+        bool HasRepairFloatSupport(Vector3 feet)
+        {
+            if(!repairFloats||!repairFloats.gameObject.activeInHierarchy||repairFloatSupports==null)return false;
+            foreach(var box in repairFloatSupports)
+            {
+                if(!box||!box.enabled||!box.gameObject.activeInHierarchy)continue;
+                var local=box.transform.InverseTransformPoint(feet)-box.center;
+                var half=box.size*.5f;
+                if(Mathf.Abs(local.x)<=half.x+.08f&&Mathf.Abs(local.z)<=half.z+.08f&&
+                    local.y>=half.y-.16f&&local.y<=half.y+.22f)return true;
+            }
+            return false;
+        }
+
+        public bool IsOnRepairFloat(ActorState actor)=>actor!=null&&!actor.cabin&&State.aircraft.afloat&&
+            IsParked&&HasRepairFloatSupport(actor.position);
+
         public bool IsSwimming(ActorState actor)=>actor!=null&&!actor.cabin&&!actor.down&&
-            actor.position.y<MaydayRules.SeaLevel+.06f&&!IsRepairing(actor);
+            actor.position.y<MaydayWaterPhysics.Height(actor.position,State.elapsed)+.06f&&!IsRepairing(actor)&&!IsOnRepairFloat(actor);
 
         void CacheRepairSurfaces()
         {
@@ -380,7 +422,7 @@ namespace Mayday
                 var support=State.aircraft.afloat?repairFloats:repairStands;
                 if(!IsParked||!support||!support.gameObject.activeInHierarchy||feet<-.50f)return false;
             }
-            if(!site.cabin&&State.aircraft.afloat&&actor.position.y<MaydayRules.SeaLevel+.07f)return false;
+            if(!site.cabin&&State.aircraft.afloat&&!IsOnRepairFloat(actor))return false;
             var eye=RepairActorEyeLocal(actor);
             var toEye=eye-site.point;
             if(toEye.sqrMagnitude>RepairReach*RepairReach||toEye.sqrMagnitude<.0001f)return false;

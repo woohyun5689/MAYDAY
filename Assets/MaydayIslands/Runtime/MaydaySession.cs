@@ -67,6 +67,7 @@ namespace Mayday
                 State.enemies.Add(new EnemyState{id=i,island=i,home=home,position=home});
             }
             aircraft.Initialize(this);NormalizeCabinExtinguishers(State);player.Initialize(this);
+            MaydayOcean.Ensure(this);
             InitializeRepairSites();
             damageVisuals=gameObject.AddComponent<MaydayDamageVisuals>();
             damageVisuals.Initialize(this);damageVisuals.Present(0);
@@ -231,6 +232,12 @@ namespace Mayday
             return station.kind==StationKind.FuelPort?!actor.cabin:actor.cabin;
         }
         public bool CanReach(ActorState actor,Transform targetRoot)=>Reach(actor,targetRoot.position,targetRoot);
+        public WorldStation FuelPortForCollider(Collider collider)
+        {
+            if(!collider||!Stations.TryGetValue("fuel-port",out var station))return null;
+            var cap=aircraft.transform.Find("Fuel cap");
+            return cap&&(collider.transform==cap||collider.transform.IsChildOf(cap))?station:null;
+        }
         public bool InteractionRaycast(ActorState actor,Vector3 origin,Vector3 direction,float distance,out RaycastHit nearest)
         {
             nearest=default;float closest=float.PositiveInfinity;bool found=false;
@@ -241,6 +248,7 @@ namespace Mayday
                 var item=hit.collider.GetComponentInParent<WorldItem>();
                 if(item){var state=Item(item.id);if(state==null||state.owner>=0)continue;}
                 var station=hit.collider.GetComponentInParent<WorldStation>();
+                if(!station)station=FuelPortForCollider(hit.collider);
                 if(station&&!CanUseStation(actor,station))continue;
                 if(hit.distance>=closest)continue;
                 nearest=hit;closest=hit.distance;found=true;
@@ -260,6 +268,8 @@ namespace Mayday
                 if(delta.sqrMagnitude<.0001f)return true;
                 if(!InteractionRaycast(actor,origin,delta.normalized,delta.magnitude+.06f,out var hit))return true;
                 if(hit.transform==targetRoot||hit.transform.IsChildOf(targetRoot))return true;
+                var port=FuelPortForCollider(hit.collider);
+                if(port&&port.transform==targetRoot)return true;
             }
             return false;
         }
@@ -304,7 +314,7 @@ namespace Mayday
                     Notify(RepairDescription(station.index));return true;
                 case StationKind.FuelPort:
                     if(held==null||held.kind!=(int)ItemKind.Fuel)return Reject("연료통을 들고 E를 누르세요.");
-                    Notify("E를 누르고 있으면 초당 5 L가 주입됩니다. 공급 차단이 필요합니다.");return Refuel(actor,.02f);
+                    Notify("E 유지 · 초당 5 L 주유 · 해상 정차 시 꺼진 엔진은 자동 차단합니다.");return Refuel(actor,.02f);
                 case StationKind.Supply:
                     a.isolated[0]=!a.isolated[0];a.isolated[1]=a.isolated[0];InvalidateReady();Notify(a.isolated[0]?"엔진·연료 공급 차단":"엔진·연료 공급 재개");return true;
                 case StationKind.Navigation:if(actor.id==LocalActorId){CloseCrafting();MapOpen=true;MenuOpen=HelpOpen=false;}return true;
@@ -321,7 +331,13 @@ namespace Mayday
         public bool Refuel(ActorState actor,float dt)
         {
             var a=State.aircraft;var item=Item(actor.held);
-            if(!IsParked||!a.isolated[0]||item==null||item.kind!=3)return Reject("주유 조건: 정차 + 엔진 공급 차단 + 연료통");
+            if(!IsParked||a.countdown>=0||item==null||item.kind!=(int)ItemKind.Fuel)
+                return Reject("주유 조건: 완전히 정차한 뒤 연료통을 들고 주입구에서 E 유지");
+            if(a.afloat&&!a.ignition&&a.throttle<=.01f&&!a.isolated[0])
+            {a.isolated[0]=true;InvalidateReady();}
+            if(!a.isolated[0])return Reject("TAB 정비에서 엔진 공급을 차단한 뒤 주유하세요.");
+            if(item.amount<=0)return Reject("연료통이 비었습니다. 다른 연료통을 가져오세요.");
+            if(a.fuel>=MaydayRules.TankCapacity)return Reject("연료 탱크가 가득 찼습니다.");
             float amount=MaydayRules.TransferFuel(ref item.amount,ref a.fuel,dt);
             if(amount>0)InvalidateReady();return amount>0;
         }
@@ -464,6 +480,9 @@ namespace Mayday
             float dt=Time.fixedDeltaTime;State.elapsed+=dt;State.revision++;
             aircraft.Simulate(dt);
             if(State.aircraft.failed||State.aircraft.won)return;
+            // Reconcile buoyant hull, support equipment and crew before reach
+            // validation can cancel a repair for a wave-induced relative offset.
+            if(State.aircraft.afloat){aircraft.Present(0);UpdateRepairSites();}
             TickFlightIncidents(dt);TickRepairs(dt);TickSurvival(dt);TickRescues(dt);TickEnemies(dt);saveCooldown-=dt;
         }
         void TickSurvival(float dt)
@@ -710,7 +729,8 @@ namespace Mayday
             if(!float.IsFinite(a.flightTime)||a.flightTime<0||!float.IsFinite(a.incidentStress)||a.incidentStress<0||
                 !float.IsFinite(a.incidentWarning)||a.incidentWarning<0||!float.IsFinite(a.nextIncidentAt)||a.nextIncidentAt<0||
                 a.incidentSystem< -1||a.incidentSystem>3||(a.incidentWarning>0&&a.incidentSystem<0)||
-                a.incidentCount<0||(a.afloat&&a.airborne))return false;
+                a.incidentCount<0||(a.afloat&&a.airborne)||!float.IsFinite(s.elapsed)||s.elapsed<0||
+                !float.IsFinite(a.waterVerticalSpeed)||!float.IsFinite(a.waterPitchSpeed)||!float.IsFinite(a.waterRollSpeed))return false;
             if(s.items.Count!=ItemViews.Count||s.actors.Count==0)return false;
             var actors=new Dictionary<int,ActorState>();
             foreach(var actor in s.actors)

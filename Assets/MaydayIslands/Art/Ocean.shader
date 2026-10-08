@@ -28,12 +28,22 @@ Shader "Mayday/Ocean"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareDepthTexture.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareOpaqueTexture.hlsl"
-            struct A { float4 positionOS:POSITION; };
+            struct A { float4 positionOS:POSITION; float2 stitch:TEXCOORD0; };
             struct V {float4 pos:SV_POSITION;float3 world:TEXCOORD0;float fog:TEXCOORD1;};
             CBUFFER_START(UnityPerMaterial)
             float4 _BaseColor, _ShallowColor, _FoamColor;
             float _WaveStrength, _FoamWidth, _DepthRange;
             CBUFFER_END
+            float4 _MaydayWave0,_MaydayWave1,_MaydayWave2,_MaydayWake;
+            float _MaydayOceanTime;
+            float3 OceanWave(float2 p,float4 wave)
+            {
+                float k=6.2831853/max(wave.w,1),omega=sqrt(9.81*k);
+                float phase=k*dot(p,wave.xz)-omega*_MaydayOceanTime;
+                return float3(wave.y*sin(phase),wave.y*k*cos(phase)*wave.xz);
+            }
+            float3 OceanSurface(float2 p)
+            {return OceanWave(p,_MaydayWave0)+OceanWave(p,_MaydayWave1)+OceanWave(p,_MaydayWave2);}
             float WaterHash(float2 p){return frac(sin(dot(p,float2(127.1,311.7)))*43758.5453);}
             float WaterNoise(float2 p)
             {
@@ -42,16 +52,25 @@ Shader "Mayday/Ocean"
             }
             float WaterHeight(float2 p,float t)
             {return WaterNoise(p*.19+float2(t*.065,-t*.04))+.22*WaterNoise(p*.71+float2(-t*.09,t*.05));}
-            V vert(A a){V o;o.world=TransformObjectToWorld(a.positionOS.xyz);o.pos=TransformWorldToHClip(o.world);o.fog=ComputeFogFactor(o.pos.z);return o;}
+            V vert(A a)
+            {
+                V o;o.world=TransformObjectToWorld(a.positionOS.xyz);
+                float height=OceanSurface(o.world.xz).x;
+                if(dot(a.stitch,a.stitch)>0)
+                    height=(OceanSurface(o.world.xz-a.stitch).x+OceanSurface(o.world.xz+a.stitch).x)*.5;
+                o.world.y+=height;
+                o.pos=TransformWorldToHClip(o.world);o.fog=ComputeFogFactor(o.pos.z);return o;
+            }
             half4 frag(V i):SV_Target
             {
-                float2 p=i.world.xz;float t=_Time.y;
+                float2 p=i.world.xz;float t=_MaydayOceanTime;
                 float dist=distance(_WorldSpaceCameraPos,i.world);float detail=1-smoothstep(100,700,dist);
                 float swell=sin(dot(p,float2(.019,.031))+t*.23);
                 float wave=WaterHeight(p,t);
                 float2 slope=float2(WaterHeight(p+float2(.35,0),t)-wave,WaterHeight(p+float2(0,.35),t)-wave)*2.8;
                 slope*=1-smoothstep(65,420,dist);
-                half3 n=normalize(float3(-slope.x*_WaveStrength,1,-slope.y*_WaveStrength));
+                float2 surfaceSlope=OceanSurface(p).yz;
+                half3 n=normalize(float3(-surfaceSlope.x-slope.x*_WaveStrength,1,-surfaceSlope.y-slope.y*_WaveStrength));
                 half3 view=GetWorldSpaceNormalizeViewDir(i.world);
                 float2 uv=GetNormalizedScreenSpaceUV(i.pos);float raw=SampleSceneDepth(uv);
                 #if UNITY_REVERSED_Z
@@ -92,6 +111,15 @@ Shader "Mayday/Ocean"
                 float shore=1-smoothstep(.015,width,depth);
                 float breakup=WaterNoise(p*1.15+float2(-t*.065,t*.04));
                 float foam=shore*(.24+.24*breakup);
+                // Broad whitecaps and a widening V wake connect hull motion to
+                // the water. Wake fades automatically when parked or airborne.
+                foam+=smoothstep(.39,.62,OceanSurface(p).x)*(.12+.12*breakup)*detail;
+                float2 offset=p-_MaydayWake.xy;
+                float2 forward=float2(sin(_MaydayWake.w),cos(_MaydayWake.w));
+                float along=-dot(offset,forward),across=abs(dot(offset,float2(forward.y,-forward.x)));
+                float trail=exp(-abs(across-(2.6+along*.24))*2)*exp(-max(0,along)*.055);
+                foam+=trail*smoothstep(0,3,along)*(1-smoothstep(30,48,along))*_MaydayWake.z*(.35+.25*breakup);
+                foam=saturate(foam);
                 color=lerp(color,_FoamColor.rgb*(SampleSH(n)+sun.color*.45),foam);
                 return half4(MixFog(color,i.fog),1);
             }

@@ -7,7 +7,9 @@ namespace Mayday
     {
         MaydaySession session;
         readonly List<Transform> propellers=new();
+        readonly List<GameObject> boardingSteps=new();
         ParticleSystem smoke,flames,sparks;
+        readonly List<ParticleSystem> waterSpray=new();
         Transform weatherVisual;
         Transform collisionEnvironment;
         float heatTime,lightningTimer,tornadoDamage;
@@ -189,7 +191,17 @@ namespace Mayday
         // Local aircraft coordinates; the session converts the exterior point to world space.
         public Vector3 GetDoorSpawn(bool cabin)
         {
-            if(!cabin)return new Vector3(-4.05f,session!=null&&session.State.aircraft.afloat?MaydayRules.SeaLevel-MaydayRules.WaterHeight-.85f:-1.1f,doorZ);
+            if(!cabin)
+            {
+                var exteriorPoint=new Vector3(-4.05f,-1.1f,doorZ);
+                if(session!=null&&session.State.aircraft.afloat)
+                {
+                    var world=transform.TransformPoint(exteriorPoint);
+                    world.y=MaydayWaterPhysics.Height(world,session.State.elapsed)-.85f;
+                    exteriorPoint=transform.InverseTransformPoint(world);
+                }
+                return exteriorPoint;
+            }
             var point=deliveredDoor?new Vector3(0,0,3.2f):new Vector3(-.7f,0,-4.7f);
             point.y=CabinFloorHeight(point)+.09f;return point;
         }
@@ -279,9 +291,23 @@ namespace Mayday
                 // Saved scenes may still contain the old rectangular wing marks.
                 if(tr.name.StartsWith("Damage crack"))tr.gameObject.SetActive(false);
             }
+            // Both the imported stairs (including their handrails) and the old
+            // boarding treads are ground equipment, not part of the flying hull.
+            boardingSteps.Clear();
+            foreach(var tr in GetComponentsInChildren<Transform>(true))
+                if(tr.name=="Entry_Steps"||tr.name=="Entry_Steps_Mesh"||tr.name=="Boarding step")
+                    boardingSteps.Add(tr.gameObject);
+            UpdateBoardingSteps();
             smoke=Effect("Engine smoke",new(-4.25f,2.6f,1),new(.18f,.20f,.22f,.55f),1.2f,4.5f,2);
             flames=Effect("Engine fire",new(-4.25f,2.6f,1),new(1,.32f,.02f,.85f),.55f,1,2);
             sparks=Effect("Electrical sparks",new(1.45f,1.3f,-.29f),new(1,.75f,.2f),.07f,.45f,2);
+            foreach(int side in new[]{-1,1})
+            {
+                var spray=Effect("Hull water spray "+side,new(side*2.6f,-MaydayRules.WaterHeight,3),new(.83f,.93f,.91f,.8f),.16f,.8f,2);
+                var main=spray.main;main.gravityModifier=1.1f;main.maxParticles=220;
+                main.startSize=new ParticleSystem.MinMaxCurve(.07f,.23f);
+                waterSpray.Add(spray);
+            }
             weatherVisual=MaydayModels.Root("Visible weather warning zone",session.transform).transform;
             for(int i=0;i<7;i++)MaydayModels.Shape("Storm cloud",weatherVisual,PrimitiveType.Sphere,new((i%3-1)*105,65+(i/3)*30,(i/3-1)*75),new(185,60,135),MaydayModels.Mat("Storm blue",new(.22f,.31f,.35f)),false);
             weatherVisual.gameObject.SetActive(false);
@@ -358,8 +384,11 @@ namespace Mayday
             if(a.departed)
             {
                 float pitchTarget=brake>0&&!a.airborne?0:controls.y<0?controls.y*18:controls.y*25;
-                a.pitch=Mathf.MoveTowards(a.pitch,pitchTarget,20*dt);
-                a.roll=a.airborne?Mathf.MoveTowards(a.roll,-controls.x*35,40*dt):0;
+                if(!a.afloat)
+                {
+                    a.pitch=Mathf.MoveTowards(a.pitch,pitchTarget,20*dt);
+                    a.roll=a.airborne?Mathf.MoveTowards(a.roll,-controls.x*35,40*dt):0;
+                }
                 float turnAuthority=a.afloat?Mathf.Clamp01(a.speed/8+(MaydayFlightDynamics.Powered(a)?a.throttle*.7f:0)):Mathf.Clamp01(a.speed/15);
                 a.heading=Mathf.Repeat(a.heading+controls.x*(a.airborne?25:a.afloat?9:15)*turnAuthority*dt,360);
             }
@@ -380,7 +409,7 @@ namespace Mayday
             if(!a.departed)
             {
                 a.speed=0;
-                if(a.afloat){a.position.y=MaydayRules.SeaLevel+MaydayRules.WaterHeight;a.pitch=a.roll=0;}
+                if(a.afloat)MaydayWaterPhysics.Step(a,session.State.elapsed,dt);
                 return;
             }
             // Integrate forces instead of forcing speed toward a throttle-only
@@ -394,10 +423,11 @@ namespace Mayday
                 float takeoffSpeed=a.afloat?20:18;
                 // Holding the landing flare and SPACE through touchdown must
                 // not immediately launch the aircraft again before it can stop.
-                if(brake<=0&&a.speed>=takeoffSpeed&&a.pitch < -3)
+                if(brake<=0&&a.speed>=takeoffSpeed&&(a.afloat?controls.y<-.12f:a.pitch < -3))
                 {
                     bool water=a.afloat;
                     a.airborne=true;a.afloat=false;a.arrival=-1;
+                    if(water){a.pitch=Mathf.Min(a.pitch,-5);MaydayWaterPhysics.Reset(a);}
                     session.Notify(water?"수상 재이륙 · 자유 비행을 계속하세요":"이륙 · 원하는 방향으로 비행하세요");
                 }
                 else if(!a.afloat&&!OnRunway(a.position,out _))a.airborne=true;
@@ -421,14 +451,17 @@ namespace Mayday
                 a.island=landingIsland;a.arrival=landingIsland;
                 if(!session.State.visited.Contains(landingIsland))session.State.visited.Add(landingIsland);
             }
-            if(!obstructed&&a.airborne&&next.y<=MaydayRules.SeaLevel+MaydayRules.WaterHeight)
+            // A lifting float starts partially immersed. Let an ascending hull
+            // clear the wave instead of immediately ditching it again at liftoff.
+            if(!obstructed&&a.airborne&&velocity.y<=Mathf.Max(0,MaydayWaterPhysics.Sample(next,session.State.elapsed).y)&&
+                next.y<=MaydayWaterPhysics.ContactHeight(a,next,session.State.elapsed))
             {
                 // The water plane must not turn terrain or a building into a
                 // floating landing surface, including when below an island mesh.
                 if(!OverOpenWater(next)){session.Fail("해안 지형 충돌 · 바다 쪽으로 접근해 착수하세요.");return;}
                 if(!Ditch(a,velocity,ref next))return;
             }
-            if(!a.airborne)next.y=a.afloat?MaydayRules.SeaLevel+MaydayRules.WaterHeight:groundContact;
+            if(!a.airborne&&!a.afloat)next.y=groundContact;
             if(a.afloat&&!OverOpenWater(next))
             {
                 // Keep a taxiing floatplane offshore instead of driving it through
@@ -437,6 +470,7 @@ namespace Mayday
                 a.speed=0;next=a.position;
             }
             a.position=next;
+            if(a.afloat)MaydayWaterPhysics.Step(a,session.State.elapsed,dt);
             if(!a.airborne&&a.speed<.5f&&(a.afloat||OnRunway(a.position,out _)))
             {
                 a.parkedTime+=dt;
@@ -450,7 +484,8 @@ namespace Mayday
         }
         bool Ditch(AircraftState a,Vector3 velocity,ref Vector3 next)
         {
-            float descent=Mathf.Max(0,-velocity.y),bank=Mathf.Abs(a.roll),pitch=Mathf.Abs(a.pitch);
+            var surface=MaydayWaterPhysics.Sample(next,session.State.elapsed);
+            float descent=Mathf.Max(0,surface.y-velocity.y),bank=Mathf.Abs(a.roll),pitch=Mathf.Abs(a.pitch);
             if(descent>12||a.speed>52||bank>55||pitch>35)
             {session.Fail("강한 수면 충격 · 12–24 m/s, 완만한 하강과 수평 날개로 비상착수하세요.");return false;}
             float damage=Mathf.Clamp(4+Mathf.Max(0,descent-1.5f)*2.2f+Mathf.Max(0,a.speed-20)*.55f+
@@ -458,8 +493,11 @@ namespace Mayday
             session.Damage(4,damage);
             if(a.failed)return false;
             a.speed=new Vector2(velocity.x,velocity.z).magnitude*.72f;
-            a.afloat=true;a.airborne=false;a.pitch=a.roll=0;a.ignition=false;a.throttle=0;a.arrival=-1;a.parkedTime=0;
-            next.y=MaydayRules.SeaLevel+MaydayRules.WaterHeight;
+            a.afloat=true;a.airborne=false;a.ignition=false;a.throttle=0;a.arrival=-1;a.parkedTime=0;
+            next.y=MaydayWaterPhysics.ContactHeight(a,next,session.State.elapsed);
+            MaydayWaterPhysics.Reset(a);a.waterVerticalSpeed=Mathf.Max(-8,velocity.y);
+            PositionWaterSpray(a,next);
+            foreach(var spray in waterSpray)spray.Emit(Mathf.RoundToInt(25+descent*5+a.speed));
             session.Notify("비상착수 · 엔진 정지, 감속 후 기체를 수리하고 다시 이륙하세요");
             return true;
         }
@@ -538,14 +576,35 @@ namespace Mayday
         {
             var a=session.State.aircraft;
             transform.SetPositionAndRotation(a.position,Quaternion.Euler(a.pitch,a.heading,a.roll));
+            UpdateBoardingSteps();
             bool powered=MaydayFlightDynamics.Powered(a);
             if(deliveredPlaneAnimator)
                 deliveredPlaneAnimator.speed=powered?1f+2f*a.throttle:.04f;
             foreach(var prop in propellers)prop.Rotate(0,0,(powered?900+1800*a.throttle:30)*dt,Space.Self);
             SetEmission(smoke,a.health[0]<61||a.engineFault||a.fire>0?12:0);SetEmission(flames,a.fire>0?25:0);SetEmission(sparks,a.health[2]<40||a.electricalFault?8:0);
+            PositionWaterSpray(a,a.position);
+            foreach(var spray in waterSpray)SetEmission(spray,a.afloat?Mathf.Clamp((a.speed-2)*3,0,65):0);
             bool exposed=session.State.weatherExposure>0;
             RenderSettings.fogDensity=exposed&&session.State.weather==WeatherKind.Fog?.007f:exposed&&session.State.weather==WeatherKind.Thunderstorm?.0018f:.00014f;
             if(weatherVisual){weatherVisual.gameObject.SetActive(session.State.weatherWarning>0||session.State.weather!=WeatherKind.Clear);weatherVisual.position=session.State.weatherCenter;}
+        }
+        void UpdateBoardingSteps()
+        {
+            var a=session.State.aircraft;
+            bool deployed=session.IsParked&&!a.afloat&&!a.failed&&a.countdown<0&&
+                OnRunway(a.position,out _)&&
+                Mathf.Abs(a.position.y-(MaydayRules.GroundHeight+MaydayRules.GearHeight))<.15f;
+            foreach(var step in boardingSteps)
+                if(step&&step.activeSelf!=deployed)step.SetActive(deployed);
+        }
+        void PositionWaterSpray(AircraftState a,Vector3 position)
+        {
+            for(int i=0;i<waterSpray.Count;i++)
+            {
+                Vector3 point=position+Quaternion.Euler(0,a.heading,0)*new Vector3(i==0?-2.6f:2.6f,0,3);
+                point.y=MaydayWaterPhysics.Height(point,session.State.elapsed)+.06f;
+                waterSpray[i].transform.position=point;
+            }
         }
         static void SetEmission(ParticleSystem p,float rate){if(!p)return;var e=p.emission;e.rateOverTime=rate;}
     }

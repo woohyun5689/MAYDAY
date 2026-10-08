@@ -56,6 +56,12 @@ namespace Mayday
             if(actor.cabin)cabinMotor.enabled=session.State.aircraft.pilot!=actor.id;else exterior.enabled=true;
             Physics.SyncTransforms();
         }
+        public void FollowRepairFloat(Vector3 position)
+        {
+            if(!exterior||session.LocalActor==null||session.LocalActor.cabin)return;
+            bool enabled=exterior.enabled;
+            exterior.enabled=false;transform.position=position;exterior.enabled=enabled;
+        }
         static bool Down(Key k)=>Keyboard.current!=null&&Keyboard.current[k].wasPressedThisFrame;
         static bool Held(Key k)=>Keyboard.current!=null&&Keyboard.current[k].isPressed;
         public static float FlightPitch(bool w,bool s)=>(w?1:0)-(s?1:0);
@@ -208,9 +214,11 @@ namespace Mayday
             float speed=(Held(Key.LeftShift)?MaydayRules.RunSpeed:MaydayRules.WalkSpeed)*(string.IsNullOrEmpty(actor.held)?1:.8f);
             var cc=actor.cabin?cabinMotor:exterior;
             if(!cc.enabled)cc.enabled=true;
-            bool grounded=cc.isGrounded;
-            bool swimming=!actor.cabin&&cc.transform.position.y<MaydayRules.SeaLevel+.10f&&
-                (!grounded||cc.transform.position.y<MaydayRules.SeaLevel-.85f);
+            bool onFloat=!actor.cabin&&session.IsOnRepairFloat(actor);
+            bool grounded=cc.isGrounded||onFloat;
+            float waterHeight=MaydayWaterPhysics.Height(cc.transform.position,session.State.elapsed);
+            bool swimming=!actor.cabin&&!onFloat&&cc.transform.position.y<waterHeight+.10f&&
+                (!grounded||cc.transform.position.y<waterHeight-.85f);
             if(swimming)
             {
                 speed=(Held(Key.LeftShift)?3.4f:2.4f)*(string.IsNullOrEmpty(actor.held)?1:.8f);
@@ -218,7 +226,7 @@ namespace Mayday
                 // deliberate kick lets the capsule climb a rescue float's edge.
                 if(Down(Key.Space)){vertical=5.8f;swimJumpUntil=Time.time+.9f;}
                 if(Time.time<swimJumpUntil)vertical-=14*Time.deltaTime;
-                else vertical=Mathf.Clamp((MaydayRules.SeaLevel-.85f-cc.transform.position.y)*5,-2.5f,3);
+                else vertical=Mathf.Clamp((waterHeight-.85f-cc.transform.position.y)*5,-2.5f,3);
             }
             else
             {
@@ -273,7 +281,8 @@ namespace Mayday
                 Vector3 point=candidate.collider.ClosestPoint(origin+direction*candidate.distance);
                 Vector3 toPoint=point-origin;
                 if(session.InteractionRaycast(actor,origin,toPoint.normalized,toPoint.magnitude+.01f,out var obstruction)&&
-                    obstruction.transform!=root&&!obstruction.transform.IsChildOf(root))continue;
+                    obstruction.transform!=root&&!obstruction.transform.IsChildOf(root)&&
+                    session.FuelPortForCollider(obstruction.collider)?.transform!=root)continue;
                 if(SelectTarget(candidate.collider))return;
             }
             // Direct items and stations take priority over the wider repair cone,
@@ -294,10 +303,12 @@ namespace Mayday
             }
             return false;
         }
-        static Transform InteractionRoot(Collider collider)
+        Transform InteractionRoot(Collider collider)
         {
             var item=collider.GetComponentInParent<WorldItem>();if(item)return item.transform;
-            var station=collider.GetComponentInParent<WorldStation>();return station?station.transform:null;
+            var station=collider.GetComponentInParent<WorldStation>();
+            if(!station)station=session.FuelPortForCollider(collider);
+            return station?station.transform:null;
         }
         bool SelectTarget(Collider collider)
         {
@@ -312,6 +323,7 @@ namespace Mayday
                 return true;
             }
             var station=collider.GetComponentInParent<WorldStation>();
+            if(!station)station=session.FuelPortForCollider(collider);
             if(station&&session.CanUseStation(session.LocalActor,station)&&session.CanReach(session.LocalActor,station.transform))
             {
                 // The fuel cap is both a refill control and a repair location.

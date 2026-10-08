@@ -26,7 +26,9 @@ namespace Mayday
         public const float TankCapacity = 120, RefuelRate = 5, FuelCanCapacity = 20;
         public const float InitialAssist = 7, WalkSpeed = 4.5f, RunSpeed = 6.5f;
         public const float GroundHeight = 12f, GearHeight = 1.55f;
-        public const float SeaLevel = 0, WaterHeight = 1.2f;
+        // Seat the lower fuselage in the water, rather than balancing its wheels
+        // on the surface. The authored cabin floor stays above the waterline.
+        public const float SeaLevel = 0, WaterHeight = .45f;
         public static readonly string[] Systems = { "엔진", "연료", "전기", "항법", "동체" };
         public static readonly string[] Items = { "금속 부품", "전자 부품", "밀봉재", "연료통", "다목적 공구", "소화기", "비상 식량", "식수", "신호탄 발사기" };
         public static readonly float[] RepairSeconds = { 8, 6, 5, 7, 10 };
@@ -63,6 +65,8 @@ namespace Mayday
         public float fire;
         public bool leak, airborne, departed, failed, won;
         public bool afloat, engineFault, electricalFault;
+        // Host-owned spring velocities survive checkpoints and LAN snapshots.
+        public float waterVerticalSpeed, waterPitchSpeed, waterRollSpeed;
         // Saved by the host so loading or joining cannot reset an approaching fault.
         public float flightTime, incidentStress, incidentWarning, nextIncidentAt = 90;
         public int incidentSystem = -1, incidentCount, incidentSeed;

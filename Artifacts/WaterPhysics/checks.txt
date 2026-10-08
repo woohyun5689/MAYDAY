@@ -1,0 +1,21 @@
+PASS Analytic wave velocity matches height derivative
+PASS Wave normal matches geometry slope
+PASS Travelling waves change the actual surface height
+PASS Parked aircraft heaves and tilts for two minutes
+PASS Buoyancy remains stable and follows the visible surface
+MEASURE heave=0.957m maxTilt=4.418deg maxSurfaceError=0.203m
+PASS Submerged impact recovers through restoring forces
+PASS 10ms and 40ms integration remain consistent
+PASS Checkpoint roundtrip preserves buoyancy velocities
+PASS Older checkpoint loads with zero spring velocities
+PASS Approach lands on moving water and cuts ignition
+PASS Water drag reaches repair and checkpoint parking state
+PASS Parked simulation continues buoyancy after engine shutdown
+PASS Held water brake prevents takeoff and reduces speed
+MEASURE takeoff speed=20.026m/s airborne=True afloat=False failed=False ignition=True departure=True fuel=119.191 pitch=-5.000 health=100.0/100.0
+PASS Floatplane accelerates past 20m/s and takes off with S
+PASS Takeoff clears water spring velocities
+PASS Water takeoff continues climbing without a repeated ditch
+PASS High speed water impact still fails safely
+PASS Island terrain is never treated as an ocean landing surface
+PASS Ocean shader compiles and renders on the active graphics API
